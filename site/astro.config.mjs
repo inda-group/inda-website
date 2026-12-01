@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import baseLinks from '@inda/ui/base-links.mjs';
+import brand from '@inda/ui/brand.mjs';
 
 // SITE_BASE is the folder the site is uploaded to: "/dev/" for the review copy, "/" at launch.
 export default defineConfig({
@@ -7,5 +8,5 @@ export default defineConfig({
   base: process.env.SITE_BASE || '/',
   trailingSlash: 'always',
   build: { format: 'directory', assets: 'assets' },
-  integrations: [baseLinks()],
+  integrations: [brand(), baseLinks()],
 });

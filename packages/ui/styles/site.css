@@ -8700,3 +8700,14 @@ html[data-theme="dark"] .regions-map--light .l-rg {
 .case-body__aside {
   padding-top: 0;
 }
+
+/* Classic brand variant (BRAND=classic): INDA's current logo */
+.inda-logo--v1 {
+  color: #6d6e70;
+}
+.site-header[data-tone="dark"] .inda-logo--v1,
+.site-footer .inda-logo--v1,
+.section--dark .inda-logo--v1,
+html[data-theme="dark"] .inda-logo--v1 {
+  color: #fff;
+}
