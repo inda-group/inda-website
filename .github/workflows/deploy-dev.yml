@@ -3,7 +3,7 @@
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   FTP account that lands in /dev on the server
 #   HUB_USER, HUB_PASSWORD                    login for the hub at /dev/hub/
 # Variables (same page → Variables), optional:
-#   GA4_ID, META_PIXEL_ID, LINKEDIN_PARTNER_ID   tracking, loaded only after cookie consent
+#   GTM_ID, GA4_ID, META_PIXEL_ID, LINKEDIN_PARTNER_ID   tracking, loaded only after cookie consent
 name: Deploy to /dev
 
 on:
@@ -93,6 +93,7 @@ jobs:
           HUB_BASE: /dev/hub/
           HUB_USER: ${{ secrets.HUB_USER }}
           HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
+          PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
           PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
           PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}

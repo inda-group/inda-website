@@ -2,7 +2,8 @@
 // Site footer, cookie banner and the site-wide scripts (menu, theme, text size, consent).
 // The markup lives in src/partials/footer.<lang>.html.
 // Tracking IDs come from build variables (GitHub → Settings → Secrets and variables → Actions → Variables):
-//   PUBLIC_GA4_ID (G-…), PUBLIC_META_PIXEL_ID, PUBLIC_LINKEDIN_PARTNER_ID.
+//   PUBLIC_GTM_ID (GTM-…), PUBLIC_GA4_ID (G-…), PUBLIC_META_PIXEL_ID, PUBLIC_LINKEDIN_PARTNER_ID.
+// With a GTM ID, Tag Manager runs all tags and the direct GA4/Meta/LinkedIn tags are skipped.
 // Nothing loads until the visitor accepts the matching cookie category.
 import en from '../partials/footer.en.html?raw';
 import de from '../partials/footer.de.html?raw';
@@ -12,6 +13,7 @@ import fr from '../partials/footer.fr.html?raw';
 const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' };
 const env = import.meta.env;
 const cfg = JSON.stringify(JSON.stringify({
+  gtm: env.PUBLIC_GTM_ID || '',
   ga4: env.PUBLIC_GA4_ID || '',
   meta: env.PUBLIC_META_PIXEL_ID || '',
   li: env.PUBLIC_LINKEDIN_PARTNER_ID || '',

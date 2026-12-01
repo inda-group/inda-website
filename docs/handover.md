@@ -31,11 +31,15 @@ If the build fails, nothing is uploaded and the old version stays online. The Ac
 | --- | --- | --- |
 | `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` | Secret | FTP account of the `/dev` folder |
 | `HUB_USER`, `HUB_PASSWORD` | Secret | Login for the hub. Change it here; it applies on the next upload. |
+| `GTM_ID` | Variable | Google Tag Manager container (`GTM-…`). When set, all tags run through GTM and the three below are not loaded directly: add them as tags in GTM. |
 | `GA4_ID` | Variable | Google Analytics 4 Measurement ID (`G-…`) |
 | `META_PIXEL_ID` | Variable | Meta Pixel ID |
 | `LINKEDIN_PARTNER_ID` | Variable | LinkedIn Insight Tag Partner ID |
 
 Tracking loads only after a visitor accepts it in the cookie banner (Google Consent Mode v2).
+With GTM, the site sends the visitor's choice to GTM as the `consent_update` event with
+`consent_analytics` and `consent_marketing` (true/false); use them as triggers for Meta and LinkedIn tags.
+GA4 tags in GTM follow Consent Mode on their own.
 
 ## Forms
 

@@ -15,7 +15,7 @@
   window.gtag = window.gtag || gtag;
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
 
-  let loaded = { analytics: false, marketing: false };
+  let loaded = { analytics: false, marketing: false, gtm: false };
   const apply = (v) => {
     gtag('consent', 'update', {
       analytics_storage: v.analytics ? 'granted' : 'denied',
@@ -23,6 +23,17 @@
       ad_user_data: v.marketing ? 'granted' : 'denied',
       ad_personalization: v.marketing ? 'granted' : 'denied',
     });
+    // Google Tag Manager: when a container ID is set, GTM manages all tags (GA4, Meta, LinkedIn…)
+    // and the direct tags below are skipped, so nothing is counted twice. It loads only after consent.
+    if (c.gtm) {
+      if ((v.analytics || v.marketing) && !loaded.gtm) {
+        loaded.gtm = true;
+        dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        add('https://www.googletagmanager.com/gtm.js?id=' + c.gtm);
+      }
+      dataLayer.push({ event: 'consent_update', consent_analytics: !!v.analytics, consent_marketing: !!v.marketing });
+      return;
+    }
     if (v.analytics && c.ga4 && !loaded.analytics) {
       loaded.analytics = true;
       add('https://www.googletagmanager.com/gtag/js?id=' + c.ga4);
