@@ -45,8 +45,6 @@ jobs:
           echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
           # Shared hosting: the TLS certificate carries the server's own name, not ftp.<domain>.
           # Use that name (found via reverse DNS) so the encrypted connection can be verified.
-          # The FTP greeting usually names the real server (shown in the log, not secret)
-          curl -sv --max-time 20 "ftp://$FTP_SERVER/" -o /dev/null 2>&1 | grep -E '^< 220' | sed 's/^/FTP greeting: /' || true
           IP=$(getent ahostsv4 "$FTP_SERVER" | awk 'NR==1{print $1}')
           PTR=$(getent hosts "$IP" | awk '{print $2}' || true)
           if [ -n "$PTR" ] && curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$PTR/" -o /dev/null; then
