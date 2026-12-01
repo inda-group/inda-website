@@ -39,6 +39,11 @@ export default function brand() {
           let html = readFileSync(file, 'utf8');
           // the INDA wordmark logo (header, mobile menu, footer)
           html = html.replace(/<svg[^>]*aria-label="INDA Group"[^>]*>[\s\S]*?<\/svg>/g, logo);
+          // INDA's logo has three colours (blue, cyan, green). The shape grids carry blue and cyan
+          // already, so in Classic their cyan cells take the green: hero grids, product marks.
+          html = html.replace(/--fill:#00F0FF/gi, '--fill:#A6CE38')
+                     .replace(/(<svg class="glyph glyph--product"[\s\S]*?<\/svg>)/g, (g) => g.replace(/fill="#00F0FF"/gi, 'fill="#A6CE38"'))
+                     .replace(/(<b class="pt__mark">[\s\S]*?<\/b>)/, (g) => g.replace(/fill="#00F0FF"/gi, 'fill="#A6CE38"'));
           html = recolour(html);
           writeFileSync(file, html);
         }
