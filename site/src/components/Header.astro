@@ -24,7 +24,7 @@ const at = html.indexOf(mark, drawer);
 if (path && at > -1) html = html.slice(0, at) + `<li><a href="${self}" aria-current="page">` + html.slice(at + mark.length);
 
 // Top menu: Services / Clients / Company
-const section = path.startsWith('services/') || path === 'banking/' ? 'services/'
+const section = path.startsWith('services/') || path.startsWith('products/') || path === 'banking/' ? 'services/'
   : path.startsWith('who-we-work-with/') ? 'who-we-work-with/banks/'
   : /^(about|approach|careers|contact|insights|track-record)\//.test(path) ? 'approach/'
   : '';
