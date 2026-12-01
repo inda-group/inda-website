@@ -8740,3 +8740,41 @@ html[data-theme="dark"] .inda-logo--v1 {
 .mega li a small {
   line-height: 1.35;
 }
+
+/* Page transition: vertical blinds (see site/public/js/page-transition.js) */
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  pointer-events: none;
+}
+.pt span {
+  flex: 1 1 0;
+  margin-right: -1px; /* no hairline gaps between stripes */
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.25)),
+    var(--dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+html.pt-enter .pt span {
+  transform: scaleX(1);
+}
+html.pt-close .pt span {
+  transform: scaleX(1);
+  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 10ms);
+}
+html.pt-open .pt span {
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 10ms);
+}
+html.pt-close {
+  cursor: progress;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt {
+    display: none;
+  }
+}
