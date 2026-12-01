@@ -8817,3 +8817,95 @@ html.pt-close {
 .site-header[data-tone="dark"] .mega__info-lead {
   color: var(--on-dark);
 }
+
+/* Booking modal ("Book a call" / "Book a demo") */
+.bk {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper, #fff);
+  color: var(--ink);
+  box-shadow: 0 40px 120px -20px #0d0e1280;
+}
+.bk::backdrop {
+  background: rgba(13, 14, 18, 0.62);
+  backdrop-filter: blur(4px);
+}
+.bk[open] {
+  animation: bk-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bk-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+.bk__box {
+  position: relative;
+  padding: 40px 44px 36px;
+}
+.bk h2 {
+  margin: 0 40px 8px 0;
+  font-size: clamp(26px, 3vw, 34px);
+}
+.bk__intro {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+.bk__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bk__close:hover,
+.bk__close:focus-visible {
+  background: var(--surface);
+}
+.bk .form textarea {
+  min-height: 84px;
+}
+.bk__error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 14px;
+}
+.bk__done {
+  padding: 24px 0 8px;
+}
+.bk__done:focus {
+  outline: none;
+}
+html.bk-open {
+  overflow: hidden;
+}
+html[data-theme="dark"] .bk {
+  background: var(--dark-2, #181b22);
+  color: var(--on-dark);
+}
+@media (max-width: 640px) {
+  .bk {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bk__box {
+    padding: 28px 20px 32px;
+  }
+}
+.bk .form input:not([type="checkbox"]),
+.bk .form select {
+  height: 56px;
+  box-sizing: border-box;
+  width: 100%;
+}

@@ -1,0 +1,102 @@
+---
+// "Book a call" / "Book a demo" modal. Any link with data-book="call" or data-book="demo" opens it
+// (without JavaScript the link still goes to the contact page). The topic is pre-selected from the
+// page the visitor is on. Sends to the same contact.php as the contact page (snp@inda-group.com).
+const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' };
+const pre = lang === 'en' ? '' : `${lang}/`;
+const T = {
+  en: {
+    call: 'Book a call', demo: 'Book a demo',
+    introCall: 'Tell us briefly what you need. We will confirm a time within one working day.',
+    introDemo: 'Tell us about your market and portfolio, and we will set up a demo. We reply within one working day.',
+    name: 'Name', company: 'Company', email: 'Work email', phone: 'Phone (optional)', topic: 'Topic', choose: 'Choose one',
+    when: 'Preferred day and time', whenPh: 'e.g. Tuesday afternoon (CET)', note: 'Note (optional)', notePh: 'Systems, scope, timeline',
+    consent: 'I agree that my details are used to answer this request, as described in the <a href="/privacy/">privacy policy</a>.',
+    send: 'Send request', sending: 'Sending…', okT: 'Thank you.', okP: 'We will get back to you within one working day.',
+    err: 'Something went wrong. Please try again, or email us at info@inda-group.com.', close: 'Close', other: 'Other',
+    services: ['Temenos T24/Transact', 'SAP Consulting', 'PMaaS: Project Management as a Service', 'IT Outsourcing'], demoOf: '{p} demo',
+  },
+  de: {
+    call: 'Gespräch vereinbaren', demo: 'Demo vereinbaren',
+    introCall: 'Sagen Sie uns kurz, worum es geht. Wir bestätigen einen Termin innerhalb eines Werktags.',
+    introDemo: 'Erzählen Sie uns von Ihrem Markt und Portfolio, und wir richten eine Demo ein. Wir antworten innerhalb eines Werktags.',
+    name: 'Name', company: 'Unternehmen', email: 'Geschäftliche E-Mail', phone: 'Telefon (optional)', topic: 'Thema', choose: 'Bitte wählen',
+    when: 'Gewünschter Tag und Uhrzeit', whenPh: 'z. B. Dienstagnachmittag (MEZ)', note: 'Anmerkung (optional)', notePh: 'Systeme, Umfang, Zeitplan',
+    consent: 'Ich bin einverstanden, dass meine Angaben zur Beantwortung dieser Anfrage verwendet werden, wie in der <a href="/de/privacy/">Datenschutzerklärung</a> beschrieben.',
+    send: 'Anfrage senden', sending: 'Wird gesendet…', okT: 'Vielen Dank.', okP: 'Wir melden uns innerhalb eines Werktags bei Ihnen.',
+    err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an info@inda-group.com.', close: 'Schließen', other: 'Sonstiges',
+    services: ['Temenos T24/Transact', 'SAP-Beratung', 'PMaaS: Projektmanagement als Service', 'IT-Outsourcing'], demoOf: 'Demo: {p}',
+  },
+  es: {
+    call: 'Agendar una llamada', demo: 'Reservar una demo',
+    introCall: 'Cuéntenos brevemente qué necesita. Confirmaremos una hora en un día laborable.',
+    introDemo: 'Cuéntenos sobre su mercado y su cartera, y prepararemos una demo. Respondemos en un día laborable.',
+    name: 'Nombre', company: 'Empresa', email: 'Correo profesional', phone: 'Teléfono (opcional)', topic: 'Tema', choose: 'Elija una opción',
+    when: 'Día y hora preferidos', whenPh: 'p. ej. martes por la tarde (CET)', note: 'Nota (opcional)', notePh: 'Sistemas, alcance, plazos',
+    consent: 'Acepto que mis datos se utilicen para responder a esta solicitud, tal como se describe en la <a href="/es/privacy/">política de privacidad</a>.',
+    send: 'Enviar solicitud', sending: 'Enviando…', okT: 'Gracias.', okP: 'Le responderemos en un día laborable.',
+    err: 'Algo ha fallado. Inténtelo de nuevo o escríbanos a info@inda-group.com.', close: 'Cerrar', other: 'Otro',
+    services: ['Temenos T24/Transact', 'Consultoría SAP', 'PMaaS: gestión de proyectos como servicio', 'Outsourcing de TI'], demoOf: 'Demo de {p}',
+  },
+  fr: {
+    call: 'Planifier un échange', demo: 'Réserver une démo',
+    introCall: 'Dites-nous en quelques mots ce dont vous avez besoin. Nous confirmons un créneau sous un jour ouvré.',
+    introDemo: 'Parlez-nous de votre marché et de votre portefeuille, et nous organiserons une démo. Nous répondons sous un jour ouvré.',
+    name: 'Nom', company: 'Entreprise', email: 'E-mail professionnel', phone: 'Téléphone (facultatif)', topic: 'Sujet', choose: 'Choisissez',
+    when: 'Jour et heure souhaités', whenPh: 'p. ex. mardi après-midi (CET)', note: 'Remarque (facultatif)', notePh: 'Systèmes, périmètre, calendrier',
+    consent: 'J’accepte que mes données soient utilisées pour répondre à cette demande, comme décrit dans la <a href="/fr/privacy/">politique de confidentialité</a>.',
+    send: 'Envoyer la demande', sending: 'Envoi…', okT: 'Merci.', okP: 'Nous revenons vers vous sous un jour ouvré.',
+    err: 'Une erreur s’est produite. Réessayez ou écrivez-nous à info@inda-group.com.', close: 'Fermer', other: 'Autre',
+    services: ['Temenos T24/Transact', 'Conseil SAP', 'PMaaS : gestion de projet en tant que service', 'Externalisation IT'], demoOf: 'Démo {p}',
+  },
+}[lang];
+const products = ['INFactoring', 'INShipping', 'Retail Assistant'];
+// option value → which pages pre-select it
+const serviceKeys = ['core-banking', 'sap', 'pmaas', 'outsourcing'];
+const productKeys = ['infactoring', 'inshipping', 'retail-assistant'];
+---
+<dialog class="bk" id="book" aria-labelledby="bk-title" data-book-dialog>
+  <div class="bk__box">
+    <button type="button" class="bk__close" data-book-close aria-label={T.close}>×</button>
+    <div class="bk__body" data-book-form-wrap>
+      <h2 id="bk-title" data-title-call={T.call} data-title-demo={T.demo}>{T.call}</h2>
+      <p class="bk__intro" data-intro-call={T.introCall} data-intro-demo={T.introDemo}>{T.introCall}</p>
+      <form class="form" method="post" action="/contact.php" data-book-form novalidate>
+        <input type="hidden" name="site" value="inda-group.com">
+        <input type="hidden" name="lang" value={lang}>
+        <input type="hidden" name="type" value="call">
+        <input type="hidden" name="ajax" value="1">
+        <div class="row">
+          <label>{T.name}<input name="name" autocomplete="name" required></label>
+          <label>{T.company}<input name="company" autocomplete="organization" required></label>
+        </div>
+        <div class="row">
+          <label>{T.email}<input type="email" name="email" autocomplete="email" required></label>
+          <label>{T.phone}<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>{T.topic}
+            <select name="interest" required>
+              <option value="">{T.choose}</option>
+              {T.services.map((s, i) => <option data-key={serviceKeys[i]}>{s}</option>)}
+              {products.map((p, i) => <option data-key={productKeys[i]}>{T.demoOf.replace('{p}', p)}</option>)}
+              <option>{T.other}</option>
+            </select>
+          </label>
+          <label>{T.when}<input name="start" placeholder={T.whenPh}></label>
+        </div>
+        <label>{T.note}<textarea name="message" rows="3" placeholder={T.notePh}></textarea></label>
+        <label class="check"><input type="checkbox" name="consent" required> <span set:html={T.consent} /></label>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="bk__error" role="alert" hidden data-book-error>{T.err}</p>
+        <div><button class="btn" type="submit" data-send={T.send} data-sending={T.sending}>{T.send}</button></div>
+      </form>
+    </div>
+    <div class="bk__done" hidden data-book-done tabindex="-1">
+      <h2>{T.okT}</h2>
+      <p>{T.okP}</p>
+      <button type="button" class="btn btn--ghost" data-book-close>{T.close}</button>
+    </div>
+  </div>
+</dialog>
+<script is:inline src="/js/booking.js"></script>

@@ -7,22 +7,29 @@ $TO   = '{{TO}}';
 $FROM = 'no-reply@{{DOMAIN}}';   // must be an address on this domain so the mail passes SPF
 $SITE = '{{SITE}}';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Method not allowed'); }
+// The booking modal ("Book a call" / "Book a demo") posts with ajax=1 and expects JSON.
+$AJAX = ($_POST['ajax'] ?? '') === '1';
+function done_ok($location) { global $AJAX; if ($AJAX) { header('Content-Type: application/json'); exit('{"ok":true}'); } header('Location: ' . $location, true, 303); exit; }
+function fail($code, $msg) { global $AJAX; http_response_code($code); if ($AJAX) { header('Content-Type: application/json'); exit(json_encode(['ok' => false, 'error' => $msg])); } exit($msg); }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { fail(405, 'Method not allowed'); }
 
 // Spam guards: hidden honeypot field and a simple per-IP rate limit.
-if (!empty($_POST['website'])) { header('Location: /'); exit; }
+if (!empty($_POST['website'])) { done_ok('/'); }
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
 $lock = sys_get_temp_dir() . '/form_' . md5($SITE . $ip);
-if (file_exists($lock) && time() - filemtime($lock) < 30) { http_response_code(429); exit('Please wait a moment and try again.'); }
+if (file_exists($lock) && time() - filemtime($lock) < 30) { fail(429, 'Please wait a moment and try again.'); }
 @touch($lock);
 
 $clean = fn($k, $max = 2000) => trim(mb_substr(str_replace(["\r", "\n"], ' ', strip_tags($_POST[$k] ?? '')), 0, $max));
 $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
-if (!$email) { http_response_code(400); exit('Please go back and enter a valid email address.'); }
-$type = $clean('type', 30) === 'newsletter' ? 'newsletter' : 'contact';
+if (!$email) { fail(400, 'Please go back and enter a valid email address.'); }
+$rawType = $clean('type', 30);
+$type = $rawType === 'newsletter' ? 'newsletter' : 'contact';
+$booking = in_array($rawType, ['call', 'demo'], true) ? $rawType : '';
 
 if ($type === 'contact' && (empty($_POST['consent']) || $clean('name') === '' || $clean('company') === '')) {
-  http_response_code(400); exit('Please go back and fill in name, company and the consent box.');
+  fail(400, 'Please go back and fill in name, company and the consent box.');
 }
 
 // Newsletter: Brevo double opt-in. The API key lives OUTSIDE the web root in brevo-config.php:
@@ -30,7 +37,7 @@ if ($type === 'contact' && (empty($_POST['consent']) || $clean('name') === '' ||
 //                 'redirect' => 'https://inda-group.com/insights/?confirmed=1'];
 // Without that file the signup is emailed to $TO instead, as before.
 if ($type === 'newsletter' && empty($_POST['consent'])) {
-  http_response_code(400); exit('Please go back and tick the newsletter box.');
+  fail(400, 'Please go back and tick the newsletter box.');
 }
 if ($type === 'newsletter') {
   $cfg = null;
@@ -68,7 +75,8 @@ if ($type === 'newsletter') {
   $body = "New newsletter subscriber\n\nEmail: $email\nSite: $SITE\nTime: " . date('c') . "\n";
   $back = 'subscribed=1';
 } else {
-  $subject = "[$SITE] " . ($clean('interest', 120) ?: 'Contact request') . ' — ' . $clean('company', 120);
+  $kind = $booking === 'demo' ? 'Demo request' : ($booking === 'call' ? 'Call request' : '');
+  $subject = "[$SITE] " . ($kind ? "$kind: " : '') . ($clean('interest', 120) ?: 'Contact request') . ' — ' . $clean('company', 120);
   $message = trim(mb_substr(strip_tags($_POST['message'] ?? ''), 0, 5000));
   $body  = "New request from $SITE\n\n";
   $body .= "Name:      " . $clean('name') . "\n";
@@ -76,7 +84,7 @@ if ($type === 'newsletter') {
   $body .= "Email:     $email\n";
   $body .= "Phone:     " . $clean('phone') . "\n";
   $body .= "Interest:  " . $clean('interest') . "\n";
-  $body .= "Start:     " . $clean('start') . "\n\n";
+  $body .= ($booking ? "Preferred: " : "Start:     ") . $clean('start') . "\n\n";
   $body .= "Message:\n$message\n\n";
   $body .= "Consent given: yes\nTime: " . date('c') . "\n";
   $back = 'sent=1';
@@ -84,7 +92,7 @@ if ($type === 'newsletter') {
 
 $headers = "From: $SITE <$FROM>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $ok = mail($TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, "-f$FROM");
-if (!$ok) { http_response_code(500); exit('Sorry, the message could not be sent. Please email us directly.'); }
+if (!$ok) { fail(500, 'Sorry, the message could not be sent. Please email us directly.'); }
 // Send the visitor back to the page they came from (works on staging subfolders too).
 $ref = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '/contact/';
-header('Location: ' . $ref . '?' . $back, true, 303);
+done_ok($ref . '?' . $back);
