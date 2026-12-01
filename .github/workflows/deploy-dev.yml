@@ -37,6 +37,13 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           set -euo pipefail
+          # Tidy the secrets: no spaces or line breaks, server without ftp:// or a path
+          FTP_SERVER=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
+          FTP_USERNAME=$(printf '%s' "$FTP_USERNAME" | tr -d '[:space:]')
+          echo "::add-mask::$FTP_SERVER"
+          echo "::add-mask::$FTP_USERNAME"
+          echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
+          echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
           KEY=$(openssl rand -hex 16)
           NAME="_where_$KEY.php"
           printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
@@ -63,8 +70,8 @@ jobs:
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.FTP_HOST }}
+          username: ${{ env.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./out/dev/
@@ -74,8 +81,8 @@ jobs:
         if: steps.ftps.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.FTP_HOST }}
+          username: ${{ env.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: ./out/dev/
