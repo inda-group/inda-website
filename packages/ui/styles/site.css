@@ -8778,3 +8778,42 @@ html.pt-close {
     display: none;
   }
 }
+
+/* Mega menu: information block next to a single service (SAP, PMaaS, IT Outsourcing) */
+.mega__info {
+  max-width: 46ch;
+}
+.mega__info-lead {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.mega__info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.mega .mega__info-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  opacity: 1;
+  transform: none;
+}
+.mega .mega__info-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent-2);
+}
+.site-header[data-tone="dark"] .mega__info-lead {
+  color: var(--on-dark);
+}
