@@ -1,10 +1,10 @@
-// Page transition: vertical "blinds" (24 equal stripes, like the reeded glass on the home page)
+// Page transition: vertical "blinds" (40 equal ribs, the same count as the reeded glass in the home hero)
 // close over the page on an internal link click and open again on the next page.
 // Skipped for reduced motion, new tabs, downloads, anchors on the same page and modifier clicks.
 (() => {
   const d = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const OUT = 320 + 23 * 10; // longest stripe: duration + last delay
+  const OUT = 340 + 39 * 8; // longest stripe: duration + last delay
 
   const open = () => {
     if (!d.classList.contains('pt-enter')) return;
@@ -25,7 +25,7 @@
     if (a.target && a.target !== '_self') return;
     if (a.hasAttribute('download') || a.dataset.noTransition !== undefined) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    if (url.origin !== location.origin || !/^(https?|file):$/.test(url.protocol)) return; // file: = local preview
     if (url.pathname === location.pathname && url.search === location.search) return; // same page / anchor
     if (/\.(pdf|zip|vcf|docx?|xlsx?|pptx?|png|jpe?g|mp4)$/i.test(url.pathname)) return;
     e.preventDefault();

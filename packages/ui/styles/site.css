@@ -8741,7 +8741,9 @@ html[data-theme="dark"] .inda-logo--v1 {
   line-height: 1.35;
 }
 
-/* Page transition: vertical blinds (see site/public/js/page-transition.js) */
+/* Page transition: 40 vertical ribs, same count as the reeded glass in the home hero
+   (see site/public/js/page-transition.js). Each rib is lit like a glass rib; together
+   they carry one blue-to-ink gradient, so the closed state reads as the hero glass. */
 .pt {
   position: fixed;
   inset: 0;
@@ -8749,29 +8751,52 @@ html[data-theme="dark"] .inda-logo--v1 {
   display: flex;
   pointer-events: none;
 }
+.pt {
+  --rib: 2.5vw; /* 100vw / 40 */
+  --glass: #fff;
+}
 .pt span {
   flex: 1 1 0;
-  margin-right: -1px; /* no hairline gaps between stripes */
+  margin-right: -1px; /* no hairline gaps between ribs */
+  /* The glow is one picture the size of the screen; each rib shows its own slice of it,
+     shifted a little (refraction), like the reeded glass over the blue flow on the home page. */
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.25)),
-    var(--dark);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 20, 80, 0.07) 100%),
+    radial-gradient(34% 48% at 62% 42%, #0033ff 0%, rgba(0, 51, 255, 0.6) 40%, rgba(0, 51, 255, 0) 72%),
+    radial-gradient(26% 34% at 82% 78%, #00f0ff 0%, rgba(0, 240, 255, 0.5) 45%, rgba(0, 240, 255, 0) 75%),
+    radial-gradient(30% 40% at 28% 88%, rgba(0, 51, 255, 0.55) 0%, rgba(0, 51, 255, 0) 70%),
+    var(--glass);
+  background-size: 100% 100%, 100vw 100vh, 100vw 100vh, 100vw 100vh, auto;
+  background-position: 0 0, calc(var(--i) * var(--rib) * -1 + var(--rib) * 0.45) 0, calc(var(--i) * var(--rib) * -1 + var(--rib) * 0.45) 0, calc(var(--i) * var(--rib) * -1 + var(--rib) * 0.45) 0, 0 0;
+  background-repeat: no-repeat;
   transform: scaleX(0);
   transform-origin: left center;
+}
+html[data-theme="dark"] .pt {
+  --glass: #0d0e12;
 }
 html.pt-enter .pt span {
   transform: scaleX(1);
 }
 html.pt-close .pt span {
   transform: scaleX(1);
-  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 10ms);
+  transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 8ms);
 }
 html.pt-open .pt span {
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 10ms);
+  transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 8ms);
 }
 html.pt-close {
   cursor: progress;
+}
+@media (max-width: 640px) {
+  .pt {
+    --rib: 6.25vw; /* 100vw / 16 */
+  }
+  .pt span:nth-child(n + 17) {
+    display: none; /* 16 ribs on phones, as wide as on desktop */
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pt {
