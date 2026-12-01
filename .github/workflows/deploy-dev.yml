@@ -44,14 +44,26 @@ jobs:
           echo "::add-mask::$FTP_USERNAME"
           echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
           # Shared hosting: the TLS certificate carries the server's own name, not ftp.<domain>.
-          # Use that name (found via reverse DNS) so the encrypted connection can be verified.
+          # Find that name (reverse DNS, or the mail server's greeting on the same machine),
+          # check it points to the same server, and use it so FTPS can be verified.
           IP=$(getent ahostsv4 "$FTP_SERVER" | awk 'NR==1{print $1}')
-          PTR=$(getent hosts "$IP" | awk '{print $2}' || true)
-          if [ -n "$PTR" ] && curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$PTR/" -o /dev/null; then
-            FTP_SERVER="$PTR"; echo "Using the server's certificate name for FTPS."
-          elif ! curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -o /dev/null; then
-            echo "::error::No verified FTPS connection. Set FTP_SERVER to the host name on the server's certificate."; exit 1
+          CANDIDATES="$FTP_SERVER $(getent hosts "$IP" | awk '{print $2}' || true)"
+          for PORT in 587 25 465; do
+            B=$(timeout 8 bash -c "exec 3<>/dev/tcp/$IP/$PORT && head -1 <&3" 2>/dev/null || true)
+            [ -z "$B" ] && [ "$PORT" = 465 ] && B=$(timeout 8 openssl s_client -quiet -connect "$IP:465" </dev/null 2>/dev/null | head -1 || true)
+            H=$(printf '%s' "$B" | awk '/^220/{print $2}' | tr -d '\r')
+            [ -n "$H" ] && CANDIDATES="$CANDIDATES $H"
+          done
+          FOUND=""
+          for H in $CANDIDATES; do
+            [ "$(getent ahostsv4 "$H" | awk 'NR==1{print $1}')" = "$IP" ] || continue
+            if curl -sS --max-time 20 --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$H/" -o /dev/null 2>/dev/null; then FOUND="$H"; break; fi
+          done
+          if [ -z "$FOUND" ]; then
+            echo "::error::No verified FTPS connection (tried: $CANDIDATES). Set FTP_SERVER to the server host name from cPanel."; exit 1
           fi
+          echo "FTPS verified with the server's own name."
+          FTP_SERVER="$FOUND"
           echo "::add-mask::$FTP_SERVER"
           echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
           KEY=$(openssl rand -hex 16)
