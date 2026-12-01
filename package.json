@@ -1,0 +1,11 @@
+{
+  "name": "inda-website",
+  "private": true,
+  "workspaces": ["packages/*", "site", "hub"],
+  "scripts": {
+    "dev": "npm run dev -w @inda/site",
+    "dev:hub": "npm run dev -w @inda/hub",
+    "build": "npm run build -w @inda/site && npm run build -w @inda/hub",
+    "build:dev": "node scripts/build-dev.mjs"
+  }
+}

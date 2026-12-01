@@ -1,0 +1,82 @@
+# Every push to main builds the site and the hub and uploads them to inda-group.com/dev/.
+# Secrets (Settings → Secrets and variables → Actions → Secrets):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   FTP account that lands in /dev on the server
+#   HUB_USER, HUB_PASSWORD                    login for the hub at /dev/hub/
+# Variables (same page → Variables), optional:
+#   GA4_ID, META_PIXEL_ID, LINKEDIN_PARTNER_ID   tracking, loaded only after cookie consent
+name: Deploy to /dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The hub password file needs the folder's full path on the server.
+      # A one-off script reports it, then is deleted again.
+      - name: Find the hub folder on the server
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEY=$(openssl rand -hex 16)
+          NAME="_where_$KEY.php"
+          printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
+          curl -sS --ssl --user "$FTP_USERNAME:$FTP_PASSWORD" -T "$NAME" "ftp://$FTP_SERVER/"
+          DIR=$(curl -fsS "https://inda-group.com/dev/$NAME?k=$KEY" || true)
+          curl -sS --ssl --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -Q "-DELE $NAME" -o /dev/null
+          if [ -z "$DIR" ]; then echo "Could not find the server path; stopping so the hub is never uploaded without a password."; exit 1; fi
+          echo "HUB_DIR=$DIR/hub" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          SITE_BASE: /dev/
+          HUB_BASE: /dev/hub/
+          HUB_USER: ${{ secrets.HUB_USER }}
+          HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
+          PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
+          PUBLIC_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
+          PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}
+        run: node scripts/build-dev.mjs
+
+      # Encrypted FTP (FTPS) first; plain FTP only if the server does not offer it.
+      - name: Upload (FTPS)
+        id: ftps
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/dev/
+          server-dir: ./
+
+      - name: Upload (FTP)
+        if: steps.ftps.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./out/dev/
+          server-dir: ./

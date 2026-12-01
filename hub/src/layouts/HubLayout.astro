@@ -1,0 +1,19 @@
+---
+// Page frame for the INDA Communication Hub (internal, password-protected, never indexed).
+//   <HubLayout path="analytics/" title="…" description="…"> …page content… </HubLayout>
+// Menu: src/partials/sidebar.html. Links are written from the hub root ("/library/");
+// links to the public site start with "~site/" (e.g. "~site/services/"). The build turns
+// both into real paths for wherever the hub and the site are uploaded.
+import '@inda/ui/styles/site.css';
+import sidebar from '../partials/sidebar.html?raw';
+import scripts from '../partials/scripts.html?raw';
+
+interface Props { path: string; title: string; description: string }
+const { path, title, description } = Astro.props;
+const url = 'https://inda-group.com/hub/' + path;
+const self = `href="/${path}"`;
+// mark the current page in the menu (inside <nav>, not the logo link)
+const nav = sidebar.indexOf('<nav');
+const side = sidebar.slice(0, nav) + sidebar.slice(nav).replace(`${self}>`, `${self} aria-current="page">`);
+---
+<!DOCTYPE html><html lang="en" data-brand="hub"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}><meta name="robots" content="noindex, nofollow"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script is:inline>try{var d=document.documentElement,t=localStorage.getItem('inda-theme'),z=localStorage.getItem('inda-text');if(t)d.dataset.theme=t;if(z)d.dataset.text=z;}catch(e){}</script><meta name="theme-color" content="#0D0E12"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></head> <body>  <main>  <div class="hx"> <Fragment set:html={side} /> <div class="hx-main"><slot /></div> </div>  </main> <Fragment set:html={scripts} /> </body> </html>

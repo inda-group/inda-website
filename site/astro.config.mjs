@@ -1,0 +1,11 @@
+import { defineConfig } from 'astro/config';
+import baseLinks from '@inda/ui/base-links.mjs';
+
+// SITE_BASE is the folder the site is uploaded to: "/dev/" for the review copy, "/" at launch.
+export default defineConfig({
+  site: 'https://inda-group.com',
+  base: process.env.SITE_BASE || '/',
+  trailingSlash: 'always',
+  build: { format: 'directory', assets: 'assets' },
+  integrations: [baseLinks()],
+});

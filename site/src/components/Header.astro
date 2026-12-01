@@ -1,0 +1,35 @@
+---
+// Site header, mega menu, language switch and mobile drawer.
+// The markup lives in src/partials/header.<lang>.html — edit menu items there.
+// This component only marks what depends on the current page:
+//   - the language links point to the same page in the other languages,
+//   - the drawer link for the current page gets aria-current="page",
+//   - the top menu item for the current section is highlighted.
+import en from '../partials/header.en.html?raw';
+import de from '../partials/header.de.html?raw';
+import es from '../partials/header.es.html?raw';
+import fr from '../partials/header.fr.html?raw';
+
+const { lang, path } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr'; path: string };
+const prefix = (l: string) => (l === 'en' ? '' : `${l}/`);
+const self = `/${prefix(lang)}${path}`;
+
+let html = ({ en, de, es, fr } as Record<string, string>)[lang];
+html = html.replace(/\{\{LANG:(\w\w)\}\}/g, (_, l) => `/${prefix(l)}${path}`);
+
+// Drawer: mark the link to this page
+const drawer = html.indexOf('class="drawer"');
+const mark = `<li><a href="${self}">`;
+const at = html.indexOf(mark, drawer);
+if (path && at > -1) html = html.slice(0, at) + `<li><a href="${self}" aria-current="page">` + html.slice(at + mark.length);
+
+// Top menu: Services / Clients / Company
+const section = path.startsWith('services/') || path === 'banking/' ? 'services/'
+  : path.startsWith('who-we-work-with/') ? 'who-we-work-with/banks/'
+  : /^(about|approach|careers|contact|insights|track-record)\//.test(path) ? 'approach/'
+  : '';
+if (section) html = html.replace(`<a href="/${prefix(lang)}${section}" class="nav-menu__top"`, `<a href="/${prefix(lang)}${section}" class="nav-menu__top is-active"`);
+// The first mega-menu panel (Banking) is open by default
+html = html.replace('class="mega__panel" role="tabpanel" id="mp-banking"', 'class="mega__panel is-active" role="tabpanel" id="mp-banking"');
+---
+<Fragment set:html={html} />

@@ -1,0 +1,22 @@
+---
+// Site footer, cookie banner and the site-wide scripts (menu, theme, text size, consent).
+// The markup lives in src/partials/footer.<lang>.html.
+// Tracking IDs come from build variables (GitHub → Settings → Secrets and variables → Actions → Variables):
+//   PUBLIC_GA4_ID (G-…), PUBLIC_META_PIXEL_ID, PUBLIC_LINKEDIN_PARTNER_ID.
+// Nothing loads until the visitor accepts the matching cookie category.
+import en from '../partials/footer.en.html?raw';
+import de from '../partials/footer.de.html?raw';
+import es from '../partials/footer.es.html?raw';
+import fr from '../partials/footer.fr.html?raw';
+
+const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' };
+const env = import.meta.env;
+const cfg = JSON.stringify(JSON.stringify({
+  ga4: env.PUBLIC_GA4_ID || '',
+  meta: env.PUBLIC_META_PIXEL_ID || '',
+  li: env.PUBLIC_LINKEDIN_PARTNER_ID || '',
+  key: 'consent-inda-v1',
+}));
+const html = ({ en, de, es, fr } as Record<string, string>)[lang].replace('{{CONSENT_CFG}}', cfg);
+---
+<Fragment set:html={html} />
