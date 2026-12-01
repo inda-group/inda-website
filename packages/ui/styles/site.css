@@ -7625,7 +7625,6 @@ html[lang="de"] .ticks span {
     aspect-ratio: auto;
     border-radius: 0;
     z-index: 2;
-    will-change: clip-path;
   }
   .zb.is-live .zb__title {
     font-size: calc(64px - 38px * var(--p, 0));
