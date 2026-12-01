@@ -77,8 +77,12 @@ jobs:
           NAME="_where_$KEY.php"
           printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
           curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" -T "$NAME" "ftp://$FTP_SERVER/"
-          echo "Files in the FTP folder:"; curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/" | grep -v '^_where_' | head -40 || true
-          DIR=$(curl -fsS "https://inda-group.com/dev/$NAME?k=$KEY" || curl -fsS "https://www.inda-group.com/dev/$NAME?k=$KEY" || true)
+          # Which web address shows this FTP folder? (diagnostic until /dev is confirmed)
+          DIR=""
+          for U in https://inda-group.com/dev https://www.inda-group.com/dev http://inda-group.com/dev https://astsa.net/dev https://www.astsa.net/dev https://dev.inda-group.com https://inda-group.com https://astsa.net; do
+            R=$(curl -fsS --max-time 15 "$U/$NAME?k=$KEY" 2>/dev/null || true)
+            if [ -n "$R" ]; then echo "This FTP folder is served at: $U"; DIR="$R"; break; else echo "not at: $U"; fi
+          done
           curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -Q "-DELE $NAME" -o /dev/null
           if [ -z "$DIR" ]; then echo "Could not find the server path; stopping so the hub is never uploaded without a password."; exit 1; fi
           echo "HUB_DIR=$DIR/hub" >> "$GITHUB_ENV"
