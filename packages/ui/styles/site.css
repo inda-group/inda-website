@@ -8952,3 +8952,59 @@ html[data-theme="dark"] .bk {
 @media (prefers-reduced-motion: reduce) {
   .pc__cell--still img { animation: none; }
 }
+
+/* Section with a photo background ("Who it's for" on product pages) */
+.section--media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: min(640px, 80vh);
+  display: flex;
+  align-items: center;
+  background: #0d0e12;
+}
+.section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.section__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.section__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 14, 18, 0.92) 0%, rgba(13, 14, 18, 0.78) 38%, rgba(13, 14, 18, 0.15) 75%);
+}
+.section--media-right .section__bg::after {
+  background: linear-gradient(270deg, rgba(13, 14, 18, 0.92) 0%, rgba(13, 14, 18, 0.78) 38%, rgba(13, 14, 18, 0.15) 75%);
+}
+.section--media > .wrap {
+  flex: 1 1 auto;
+  max-width: 1200px;
+}
+.media-copy {
+  max-width: 520px;
+}
+.section--media-right .media-copy {
+  margin-left: auto;
+}
+.media-copy h2 {
+  margin-bottom: 32px;
+}
+@media (max-width: 860px) {
+  .section--media {
+    min-height: 0;
+  }
+  .section__bg::after,
+  .section--media-right .section__bg::after {
+    background: linear-gradient(180deg, rgba(13, 14, 18, 0.55) 0%, rgba(13, 14, 18, 0.9) 55%);
+  }
+  .media-copy {
+    padding-top: 160px;
+  }
+}
