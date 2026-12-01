@@ -8711,3 +8711,32 @@ html[data-theme="dark"] .regions-map--light .l-rg {
 html[data-theme="dark"] .inda-logo--v1 {
   color: #fff;
 }
+
+/* Mega menu: tighter left tabs and dropdown items (1 Dec) */
+.mega__inner--tabs {
+  grid-template-columns: minmax(300px, 3.3fr) minmax(0, 8.7fr);
+  gap: 48px;
+}
+.mega__tab {
+  padding: 11px 36px 11px 16px;
+  gap: 1px;
+}
+.mega__tab span {
+  font-size: 17px;
+  line-height: 1.25;
+}
+.mega__tab small {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.mega li a {
+  gap: 1px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.mega li a span {
+  line-height: 1.25;
+}
+.mega li a small {
+  line-height: 1.35;
+}
