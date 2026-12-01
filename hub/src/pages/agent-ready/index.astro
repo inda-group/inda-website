@@ -1,0 +1,25 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+---
+<HubLayout path="agent-ready/"
+  title={"Agent ready · INDA Communication Hub"}
+  description={"Can ChatGPT, Claude, Perplexity and Copilot find, read and cite inda-group.com? What we check and what is still open."}>
+<header class="hx-head"> <h1>Agent ready</h1> <p class="hx-lead">Can AI assistants (ChatGPT, Claude, Perplexity, Copilot) find, read and cite inda-group.com? What we check and what is still open.</p> <p class="hx-meta"><span class="chip chip--planned">Planned</span>Updated 1 Dec 2026</p> </header>
+<section class="section"> <div class="wrap hub-planned"> <div> <p class="eyebrow">What we check</p> <ul class="hub-list">
+<li>Pages readable without JavaScript: done, the site is static HTML</li>
+<li>Clear structure: one H1 per page, headings in order, header, main and footer landmarks</li>
+<li>Canonical URL, language and Open Graph tags on every page, with hreflang links between EN, DE, ES and FR: done</li>
+<li>robots.txt with rules for AI bots (GPTBot, ClaudeBot, PerplexityBot…) and a link to the sitemap</li>
+<li>sitemap.xml for all four languages</li>
+<li>Content Signals: whether AI may use the site for search and citing, and for training</li>
+<li>Useful 404 page with links back into the site: done</li>
+<li>Optional: Markdown versions of key pages, llms.txt (fits the Knowledge files)</li>
+<li>Not relevant for INDA: API, OAuth, MCP and commerce checks</li>
+</ul> <p class="eyebrow">How we test</p> <ul class="hub-list">
+<li><a href="https://isitagentready.com/" rel="noopener">isitagentready.com</a> and <a href="https://is-agentic.com/" rel="noopener">is-agentic.com</a>, on the live site, before launch and after each release</li>
+<li>Scores logged next to the monthly Analytics report; AI referrals (chatgpt.com, perplexity.ai…) show in GA4 under Referrals</li>
+</ul> </div> <div class="hub-waits"> <p class="eyebrow">Waiting for</p> <ul class="hub-list">
+<li>INDA's decision: may AI tools use the site's content for training, or only for search and citing?</li>
+<li>The live site (scanners test the public address, not /dev)</li>
+</ul> </div> </div> </section>
+</HubLayout>
