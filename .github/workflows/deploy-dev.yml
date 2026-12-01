@@ -42,17 +42,24 @@ jobs:
           FTP_USERNAME=$(printf '%s' "$FTP_USERNAME" | tr -d '[:space:]')
           echo "::add-mask::$FTP_SERVER"
           echo "::add-mask::$FTP_USERNAME"
-          echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
           echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
-          # Which name is on the server's TLS certificate? (shared hosting often uses its own host name)
-          openssl s_client -starttls ftp -connect "$FTP_SERVER:21" -servername "$FTP_SERVER" </dev/null 2>/dev/null \
-            | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | sed 's/^/cert: /' || true
+          # Shared hosting: the TLS certificate carries the server's own name, not ftp.<domain>.
+          # Use that name (found via reverse DNS) so the encrypted connection can be verified.
+          IP=$(getent ahostsv4 "$FTP_SERVER" | awk 'NR==1{print $1}')
+          PTR=$(getent hosts "$IP" | awk '{print $2}' || true)
+          if [ -n "$PTR" ] && curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$PTR/" -o /dev/null; then
+            FTP_SERVER="$PTR"; echo "Using the server's certificate name for FTPS."
+          elif ! curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -o /dev/null; then
+            echo "::error::No verified FTPS connection. Set FTP_SERVER to the host name on the server's certificate."; exit 1
+          fi
+          echo "::add-mask::$FTP_SERVER"
+          echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
           KEY=$(openssl rand -hex 16)
           NAME="_where_$KEY.php"
           printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
-          curl -sS --ssl --user "$FTP_USERNAME:$FTP_PASSWORD" -T "$NAME" "ftp://$FTP_SERVER/"
+          curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" -T "$NAME" "ftp://$FTP_SERVER/"
           DIR=$(curl -fsS "https://inda-group.com/dev/$NAME?k=$KEY" || true)
-          curl -sS --ssl --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -Q "-DELE $NAME" -o /dev/null
+          curl -sS --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" -Q "-DELE $NAME" -o /dev/null
           if [ -z "$DIR" ]; then echo "Could not find the server path; stopping so the hub is never uploaded without a password."; exit 1; fi
           echo "HUB_DIR=$DIR/hub" >> "$GITHUB_ENV"
 
@@ -67,26 +74,12 @@ jobs:
           PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}
         run: node scripts/build-dev.mjs
 
-      # Encrypted FTP (FTPS) first; plain FTP only if the server does not offer it.
       - name: Upload (FTPS)
-        id: ftps
-        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ env.FTP_HOST }}
           username: ${{ env.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          local-dir: ./out/dev/
-          server-dir: ./
-
-      - name: Upload (FTP)
-        if: steps.ftps.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ env.FTP_HOST }}
-          username: ${{ env.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
           local-dir: ./out/dev/
           server-dir: ./
