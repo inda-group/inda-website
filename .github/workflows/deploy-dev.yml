@@ -1,4 +1,5 @@
-# Every push to main builds the site and the hub and uploads them to inda-group.com/dev/.
+# Builds the site and the hub and uploads them to inda-group.com/dev/.
+# Manual only for now (Actions → Deploy to /dev → Run workflow). Re-add the push trigger when the FTP folder is fixed.
 # Secrets (Settings → Secrets and variables → Actions → Secrets):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   FTP account that lands in /dev on the server
 #   HUB_USER, HUB_PASSWORD                    login for the hub at /dev/hub/
@@ -7,8 +8,6 @@
 name: Deploy to /dev
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

@@ -8909,3 +8909,46 @@ html[data-theme="dark"] .bk {
   box-sizing: border-box;
   width: 100%;
 }
+
+/* Product hero: 2x2 shape grid with one video cell, same language as the home hero */
+.hero-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 64px;
+  align-items: center;
+}
+.prod-art {
+  width: min(400px, 100%);
+  justify-self: end;
+}
+.prod-art .pc__cell:not(.pc__cell--person) {
+  background: color-mix(in srgb, var(--fill) 80%, transparent);
+}
+.prod-art .pc__cell--arch video,
+.prod-art .pc__cell--circle video {
+  object-position: 50% 40%;
+}
+@media (max-width: 980px) {
+  .hero-product {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .prod-art {
+    justify-self: start;
+    width: min(320px, 78vw);
+  }
+}
+.pc__cell--still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: pc-drift 14s ease-in-out infinite alternate;
+}
+@keyframes pc-drift {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.16) translate(-3%, 2%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc__cell--still img { animation: none; }
+}
