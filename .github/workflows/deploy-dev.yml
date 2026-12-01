@@ -44,6 +44,9 @@ jobs:
           echo "::add-mask::$FTP_USERNAME"
           echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
           echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
+          # Which name is on the server's TLS certificate? (shared hosting often uses its own host name)
+          openssl s_client -starttls ftp -connect "$FTP_SERVER:21" -servername "$FTP_SERVER" </dev/null 2>/dev/null \
+            | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | sed 's/^/cert: /' || true
           KEY=$(openssl rand -hex 16)
           NAME="_where_$KEY.php"
           printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
