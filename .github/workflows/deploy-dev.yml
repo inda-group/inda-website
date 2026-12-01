@@ -60,6 +60,13 @@ jobs:
             if curl -sS --max-time 20 --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$H/" -o /dev/null 2>/dev/null; then FOUND="$H"; break; fi
           done
           if [ -z "$FOUND" ]; then
+            # The host (WHG) signs FTPS with its own *.whgi.net certificate. Reach this same server (same IP
+            # as ftp.astsa.net) under a whgi.net name, so the certificate is still fully checked.
+            H="inda-ftp.whgi.net"
+            echo "$IP $H" | sudo tee -a /etc/hosts >/dev/null
+            if curl -sS --max-time 20 --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$H/" -o /dev/null; then FOUND="$H"; fi
+          fi
+          if [ -z "$FOUND" ]; then
             echo "::error::No verified FTPS connection (tried: $CANDIDATES). Set FTP_SERVER to the server host name from cPanel."; exit 1
           fi
           echo "FTPS verified with the server's own name."
