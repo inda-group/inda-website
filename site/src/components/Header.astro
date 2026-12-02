@@ -23,11 +23,11 @@ const mark = `<li><a href="${self}">`;
 const at = html.indexOf(mark, drawer);
 if (path && at > -1) html = html.slice(0, at) + `<li><a href="${self}" aria-current="page">` + html.slice(at + mark.length);
 
-// Top menu: Services / Clients / Company
+// Top menu: Services / Products / Industries / Company
 const section = path.startsWith('services/') || path === 'banking/' ? 'services/'
   : path.startsWith('products/') ? 'products/'
-  : path.startsWith('who-we-work-with/') ? 'who-we-work-with/banks/'
-  : /^(about|approach|careers|contact|insights|track-record)\//.test(path) ? 'approach/'
+  : path === 'industries/' || path.startsWith('who-we-work-with/banks/') || path.startsWith('who-we-work-with/enterprises-on-sap/') ? 'industries/'
+  : /^(about|approach|careers|contact|insights|track-record|who-we-work-with)\//.test(path) ? 'approach/'
   : '';
 if (section) html = html.replace(`<a href="/${prefix(lang)}${section}" class="nav-menu__top"`, `<a href="/${prefix(lang)}${section}" class="nav-menu__top is-active"`);
 // The first mega-menu panel (Banking) is open by default
