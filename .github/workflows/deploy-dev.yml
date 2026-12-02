@@ -108,11 +108,18 @@ jobs:
         run: node scripts/build-dev.mjs
 
       - name: Upload (FTPS)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ env.FTP_HOST }}
-          username: ${{ env.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./out/dev/
-          server-dir: ./
+        env:
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq lftp >/dev/null
+          # The server drops long sessions, so lftp reconnects and resumes; mirror only sends changed files.
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 20
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-max 30
+          set net:timeout 30
+          mirror --reverse --only-newer --parallel=2 --verbose=1 ./out/dev/ ./
+          bye
+          LFTP
