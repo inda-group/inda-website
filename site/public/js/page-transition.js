@@ -1,20 +1,17 @@
-// Page transition. Three looks, chosen by html[data-pt] (set in Layout; try ?pt=shapes|curtain|fade):
-//   shapes  – the four brand shapes grow out of the 2x2 grid and fill the screen, then shrink away
-//   curtain – one ink panel with the mark slides up and off
-//   fade    – the page fades and lifts slightly
-// close over the page on an internal link click and open again on the next page.
+// Page transition: on an internal link the content fades and moves up a little; the next page
+// fades in and settles from slightly below. The header stays still.
 // Skipped for reduced motion, new tabs, downloads, anchors on the same page and modifier clicks.
 (() => {
   const d = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const OUT = { shapes: 560, curtain: 460, fade: 220 }[d.dataset.pt] || 480; // longest stripe: duration + last delay
+  const OUT = 200; // length of the fade-out
 
   const open = () => {
     if (!d.classList.contains('pt-enter')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       d.classList.add('pt-open');
       d.classList.remove('pt-enter');
-      setTimeout(() => d.classList.remove('pt-open'), OUT + 250);
+      setTimeout(() => d.classList.remove('pt-open'), 600);
     }));
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open); else open();

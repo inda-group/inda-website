@@ -8741,77 +8741,31 @@ html[data-theme="dark"] .inda-logo--v1 {
   line-height: 1.35;
 }
 
-/* Page transition (see site/public/js/page-transition.js). Look set by html[data-pt]. */
-.pt {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  pointer-events: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  --ease: cubic-bezier(0.65, 0, 0.35, 1);
-}
-.pt__q {
-  display: block;
-  transform: scale(0);
-  transition: none;
-}
-.pt__q--circle { background: #181b22; border-radius: 50%; transform-origin: 0 0; }
-.pt__q--slant { background: #0033ff; clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%); transform-origin: 100% 0; }
-.pt__q--solid { background: #0033ff; transform-origin: 0 100%; }
-.pt__q--quarter { background: #181b22; border-top-right-radius: 100%; transform-origin: 100% 100%; }
-.pt__mark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+/* Page transition (see site/public/js/page-transition.js): content only, the header stays */
+html.pt-close main,
+html.pt-close footer {
   opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.pt__mark svg { display: block; }
-
-/* shapes: each shape grows from its corner and loses its curve until the four quarters cover the page */
-html[data-pt="shapes"].pt-enter .pt__q,
-html[data-pt="shapes"].pt-close .pt__q {
-  transform: scale(1);
-  border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  background-color: #0d0e12; /* the four shapes meet as one ink surface */
+html.pt-enter main,
+html.pt-enter footer {
+  opacity: 0;
+  transform: translateY(12px);
 }
-html[data-pt="shapes"].pt-close .pt__q {
-  transition: transform 0.42s var(--ease) calc(var(--k) * 40ms), border-radius 0.42s var(--ease) calc(var(--k) * 40ms), clip-path 0.42s var(--ease) calc(var(--k) * 40ms), background-color 0.42s ease calc(var(--k) * 40ms);
+html.pt-open main,
+html.pt-open footer {
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-html[data-pt="shapes"].pt-open .pt__q {
-  transition: transform 0.46s var(--ease) calc(var(--k) * 40ms), border-radius 0.46s var(--ease) calc(var(--k) * 40ms), clip-path 0.46s var(--ease) calc(var(--k) * 40ms), background-color 0.46s ease calc(var(--k) * 40ms);
+html.pt-close {
+  cursor: progress;
 }
-html[data-pt="shapes"].pt-enter .pt__mark,
-html[data-pt="shapes"].pt-close .pt__mark { opacity: 1; transition: opacity 0.2s 0.25s; }
-html[data-pt="shapes"].pt-open .pt__mark { opacity: 0; transition: opacity 0.12s; }
-
-/* curtain: one ink panel with the mark, up from the bottom, then off the top */
-html[data-pt="curtain"] .pt { display: block; background: #0d0e12; clip-path: inset(100% 0 0 0); }
-html[data-pt="curtain"] .pt__q { display: none; }
-html[data-pt="curtain"].pt-enter .pt,
-html[data-pt="curtain"].pt-close .pt { clip-path: inset(0 0 0 0); }
-html[data-pt="curtain"].pt-close .pt { transition: clip-path 0.42s var(--ease); }
-html[data-pt="curtain"].pt-open .pt { clip-path: inset(0 0 100% 0); transition: clip-path 0.46s var(--ease); }
-html[data-pt="curtain"].pt-enter .pt__mark,
-html[data-pt="curtain"].pt-close .pt__mark { opacity: 1; transition: opacity 0.2s 0.2s; }
-
-/* fade: page fades out; the next one fades in and settles */
-html[data-pt="fade"] .pt { display: block; background: var(--paper, #fff); opacity: 0; }
-html[data-pt="fade"] .pt__q,
-html[data-pt="fade"] .pt__mark { display: none; }
-html[data-pt="fade"].pt-enter .pt,
-html[data-pt="fade"].pt-close .pt { opacity: 1; }
-html[data-pt="fade"].pt-close .pt { transition: opacity 0.2s ease; }
-html[data-pt="fade"].pt-open .pt { opacity: 0; transition: opacity 0.35s ease; }
-html[data-pt="fade"].pt-open main { animation: pt-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes pt-rise { from { transform: translateY(14px); } }
-
-html.pt-close { cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
-  .pt { display: none !important; }
+  html.pt-close main, html.pt-close footer,
+  html.pt-enter main, html.pt-enter footer {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Mega menu: information block next to a single service (SAP, PMaaS, IT Outsourcing) */

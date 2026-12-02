@@ -49,7 +49,6 @@ export default function brand() {
             .replace(/(<g class="glyph__c" style="--c:\d"> <g transform="[^"]*" )fill="[^"]*"( filter="url\([^)]*\)" opacity="\.85">[\s\S]*?clip-path="url\(#[^)]*-h\)" )fill="[^"]*"/g, '$1fill="#A6CE38"$2fill="#A6CE38"')
             .replace(/(class="pc__cell[^"]*" style="--k:\d;)--fill:#0033FF/gi, '$1--fill:#A6CE38')
             .replace(/<svg class="glyph glyph--product"[\s\S]*?<\/svg>/g, (g) => g.replace(/fill="#0033FF"/gi, 'fill="#A6CE38"'))
-            .replace(/(<b class="pt__mark">[\s\S]*?)<path d="M170 170A170 170 0 0 1 340 340H170Z" fill="#0033FF"\/>/, '$1<path d="M170 170A170 170 0 0 1 340 340H170Z" fill="#A6CE38"/>')
             .replace(/(<script[^>]*>)const \w=\{circle:[\s\S]*?(<\/script>)/g, (m, a, b) => a + tiles + b);
           html = recolour(html);
           writeFileSync(file, html);
