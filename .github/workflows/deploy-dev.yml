@@ -37,6 +37,8 @@ jobs:
       - name: Connect (FTPS) and find the hub folder on the server
         env:
           SITE_ONLY: ${{ inputs.site_only && '1' || '' }}
+          SITE_USER: ${{ secrets.SITE_USER }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -86,7 +88,8 @@ jobs:
           # Which web address shows this FTP folder? (diagnostic until /dev is confirmed)
           DIR=""
           for U in https://inda-group.com/dev https://www.inda-group.com/dev http://inda-group.com/dev https://astsa.net/dev https://www.astsa.net/dev https://dev.inda-group.com https://inda-group.com https://astsa.net; do
-            R=$(curl -fsS --max-time 15 "$U/$NAME?k=$KEY" 2>/dev/null || true)
+            AUTH=(); [ -n "${SITE_USER:-}" ] && AUTH=(-u "$SITE_USER:$SITE_PASSWORD")   # /dev itself may be password-protected
+            R=$(curl -fsS --max-time 15 "${AUTH[@]}" "$U/$NAME?k=$KEY" 2>/dev/null || true)
             case "$R" in /*) ;; *) R="";; esac   # a firewall challenge page is not a path
             if [ -n "$R" ]; then echo "This FTP folder is served at: $U"; DIR="$R"; break; else echo "not at: $U"; fi
           done
