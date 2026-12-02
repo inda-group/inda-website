@@ -21,6 +21,11 @@ const SITE_BASE = process.env.SITE_BASE || '/dev/';
 const HUB_BASE = process.env.HUB_BASE || '/dev/hub/';
 const { HUB_USER, HUB_PASSWORD, HUB_DIR } = process.env;
 const SITE_ONLY = process.env.SITE_ONLY === '1';
+// SITE_USER / SITE_PASSWORD / SITE_DIR: optional password on the whole review copy (/dev and /dev/v2).
+const { SITE_USER, SITE_PASSWORD, SITE_DIR } = process.env;
+if (SITE_USER && (!SITE_PASSWORD || !SITE_DIR)) {
+  throw new Error('SITE_USER needs SITE_PASSWORD and SITE_DIR (absolute server path of /dev).');
+}
 if (!SITE_ONLY && (!HUB_USER || !HUB_PASSWORD || !HUB_DIR)) {
   // Never publish the hub without its password.
   throw new Error('HUB_USER, HUB_PASSWORD and HUB_DIR are required: the hub is not uploaded without a password.');
@@ -67,6 +72,19 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   </FilesMatch>
 </IfModule>
 `);
+if (SITE_USER) {
+  const siteHash = execSync('openssl passwd -apr1 -stdin', { input: SITE_PASSWORD }).toString().trim();
+  writeFileSync(`${site}/.htpasswd`, `${SITE_USER}:${siteHash}\n`);
+  writeFileSync(`${site}/.htaccess`, `AuthType Basic
+AuthName "INDA website preview"
+AuthUserFile ${SITE_DIR.replace(/\/$/, '')}/.htpasswd
+Require valid-user
+<Files ".htpasswd">
+  Require all denied
+</Files>
+` + readFileSync(`${site}/.htaccess`, 'utf8'));
+  console.log('Review copy locked with a password.');
+}
 writeFileSync(`${site}/robots.txt`, 'User-agent: *\nDisallow: /\n');
 writeFileSync(`${site}/contact.php`, readFileSync('deploy/contact.php', 'utf8')
   .replaceAll('{{SITE}}', 'inda-group.com (dev)')
