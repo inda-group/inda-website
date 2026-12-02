@@ -9,6 +9,11 @@ name: Deploy to /dev
 
 on:
   workflow_dispatch:
+    inputs:
+      site_only:
+        description: 'Website only (v1 at /dev/, v2 at /dev/v2/), no hub'
+        type: boolean
+        default: true
 
 concurrency:
   group: deploy-dev
@@ -29,8 +34,9 @@ jobs:
 
       # The hub password file needs the folder's full path on the server.
       # A one-off script reports it, then is deleted again.
-      - name: Find the hub folder on the server
+      - name: Connect (FTPS) and find the hub folder on the server
         env:
+          SITE_ONLY: ${{ inputs.site_only && '1' || '' }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -72,6 +78,8 @@ jobs:
           FTP_SERVER="$FOUND"
           echo "::add-mask::$FTP_SERVER"
           echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
+          # Website only: no hub, so no server path is needed.
+          if [ "${SITE_ONLY:-}" = "1" ]; then echo "Website only: skipping the hub folder lookup."; exit 0; fi
           KEY=$(openssl rand -hex 16)
           NAME="_where_$KEY.php"
           printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
@@ -88,6 +96,7 @@ jobs:
 
       - name: Build
         env:
+          SITE_ONLY: ${{ inputs.site_only && '1' || '' }}
           SITE_BASE: /dev/
           HUB_BASE: /dev/hub/
           HUB_USER: ${{ secrets.HUB_USER }}
