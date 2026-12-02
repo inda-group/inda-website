@@ -1,9 +1,9 @@
 <?php
 // Contact and newsletter form handler for {{SITE}}.
 // Runs on the existing LiteSpeed/PHP hosting. Contact requests are emailed; newsletter signups go to Brevo (double opt-in).
-// Before launch: set $TO to the inbox that should receive leads for this site.
+// Where each kind of message goes: deploy/form-routes.json ("dev" for the review copy, "live" for inda-group.com).
 
-$TO   = '{{TO}}';
+$ROUTES = json_decode('{{ROUTES}}', true) ?: [];
 $FROM = 'no-reply@{{DOMAIN}}';   // must be an address on this domain so the mail passes SPF
 $SITE = '{{SITE}}';
 
@@ -27,6 +27,12 @@ if (!$email) { fail(400, 'Please go back and enter a valid email address.'); }
 $rawType = $clean('type', 30);
 $type = $rawType === 'newsletter' ? 'newsletter' : 'contact';
 $booking = in_array($rawType, ['call', 'demo'], true) ? $rawType : '';
+// Route: newsletter, careers (the "Careers" topic in any language) or sales (everything else).
+$CAREERS = ['careers', 'karriere', 'empleo', 'carrières'];
+$route = $type === 'newsletter' ? 'newsletter'
+  : (in_array(mb_strtolower($clean('interest', 120)), $CAREERS, true) ? 'careers' : 'sales');
+$TO = $ROUTES[$route] ?? $ROUTES['default'] ?? '';
+if ($TO === '') { fail(500, 'Sorry, the message could not be sent. Please email us directly.'); }
 
 if ($type === 'contact' && (empty($_POST['consent']) || $clean('name') === '' || $clean('company') === '')) {
   fail(400, 'Please go back and fill in name, company and the consent box.');

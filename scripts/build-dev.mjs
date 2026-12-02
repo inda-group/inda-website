@@ -88,7 +88,7 @@ Require valid-user
 writeFileSync(`${site}/robots.txt`, 'User-agent: *\nDisallow: /\n');
 writeFileSync(`${site}/contact.php`, readFileSync('deploy/contact.php', 'utf8')
   .replaceAll('{{SITE}}', 'inda-group.com (dev)')
-  .replaceAll('{{TO}}', 'snp@inda-group.com')
+  .replaceAll('{{ROUTES}}', JSON.stringify(JSON.parse(readFileSync('deploy/form-routes.json', 'utf8')).dev))
   .replaceAll('{{DOMAIN}}', 'inda-group.com'));
 
 if (SITE_ONLY) {
