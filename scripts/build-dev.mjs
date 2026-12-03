@@ -12,8 +12,7 @@
 //   HUB_DIR    absolute path of the hub folder on the server (found by the workflow)
 //   PUBLIC_GA4_ID, PUBLIC_META_PIXEL_ID, PUBLIC_LINKEDIN_PARTNER_ID   tracking IDs (optional)
 //   SITE_ONLY=1   build only the website, in both brand variants, and no hub:
-//                 out/dev/     v1, INDA's current logo and colours (BRAND=classic)
-//                 out/dev/v2/  v2, the new logo and the blue palette
+//                 out/dev/     the site in the chosen V1 brand
 import { execSync } from 'node:child_process';
 import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -21,7 +20,7 @@ const SITE_BASE = process.env.SITE_BASE || '/dev/';
 const HUB_BASE = process.env.HUB_BASE || '/dev/hub/';
 const { HUB_USER, HUB_PASSWORD, HUB_DIR } = process.env;
 const SITE_ONLY = process.env.SITE_ONLY === '1';
-// SITE_USER / SITE_PASSWORD / SITE_DIR: optional password on the whole review copy (/dev and /dev/v2).
+// SITE_USER / SITE_PASSWORD / SITE_DIR: optional password on the whole review copy (/dev).
 const { SITE_USER, SITE_PASSWORD, SITE_DIR } = process.env;
 if (SITE_USER && (!SITE_PASSWORD || !SITE_DIR)) {
   throw new Error('SITE_USER needs SITE_PASSWORD and SITE_DIR (absolute server path of /dev).');
@@ -39,9 +38,7 @@ const site = 'out/dev';
 const hub = `${site}/hub`;
 mkdirSync(site, { recursive: true });
 if (SITE_ONLY) {
-  // v2 first (built as written), then v1 (classic) into the root of /dev/.
-  execSync('npx astro build', { cwd: 'site', stdio: 'inherit', env: { ...env, SITE_BASE: `${SITE_BASE}v2/`, BRAND: '' } });
-  cpSync('site/dist', `${site}/v2`, { recursive: true });
+  // V1 only (chosen 3 Dec 2026); V2 is retired.
   execSync('npx astro build', { cwd: 'site', stdio: 'inherit', env: { ...env, BRAND: 'classic' } });
   cpSync('site/dist', site, { recursive: true });
 } else {
@@ -92,7 +89,7 @@ writeFileSync(`${site}/contact.php`, readFileSync('deploy/contact.php', 'utf8')
   .replaceAll('{{DOMAIN}}', 'inda-group.com'));
 
 if (SITE_ONLY) {
-  console.log(`\nReady: out/dev → ${SITE_BASE} (v1, current logo) and ${SITE_BASE}v2/ (v2, new logo). No hub.\n`);
+  console.log(`\nReady: out/dev → ${SITE_BASE} (V1). No hub.\n`);
   process.exit(0);
 }
 

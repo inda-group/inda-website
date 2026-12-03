@@ -13,8 +13,8 @@ Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few element
 
 ### Logo
 - Three rounded strokes (the mark) plus the INDA wordmark.
-- On screen: the gradient version, Luminous Blue to Electric Cyan.
-- Print and one-colour use: flat Luminous Blue `#0033FF` or black `#0D0E12`. On dark grounds: white.
+- Colours: left stroke INDA Cyan, middle stroke INDA Grey, right stroke INDA Green; the INDA wordmark beside the mark in INDA Grey. Solid colours, no gradient, on screen and in print.
+- One-colour use: Deep Cyan `#0078AA` or black `#0D0E12`. On dark grounds the middle stroke and the wordmark turn white.
 - Clear space: at least the height of the &quot;I&quot; in INDA on every side.
 - Never stretch, rotate, outline, recolour or add effects. Never place it on a busy photo.
 - Files: Communication Hub → Design system (SVG, PNG, JPG).
@@ -24,14 +24,15 @@ Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few element
 |---|---|---|---|---|
 | Obsidian | `#0D0E12` | 13 14 18 | 75/65/50/90 | Primary dark ground, text |
 | Charcoal Void | `#181B22` | 24 27 34 | 80/70/50/70 | Surfaces on dark |
-| Luminous Blue | `#0033FF` | 0 51 255 | 100/80/0/0 | Primary brand colour, links, buttons |
-| Electric Cyan | `#00F0FF` | 0 240 255 | 50/0/15/0 | Highlight, gradient end |
-| Cloud Dancer | `#F0EEE9` | 240 238 233 | 5/5/8/0 | Light ground, cards |
-| Hyper Lime | `#A6FF00` | 166 255 0 | 40/0/95/0 | Accent, once per layout at most |
+| Deep Cyan | `#0078AA` | 0 120 170 | 100/30/0/33 | Primary brand colour, links, buttons |
+| INDA Cyan | `#00AEEF` | 0 174 239 | 100/0/0/0 | Logo, highlights |
+| Light Grey | `#F2F4F4` | 242 244 244 | 3/1/2/0 | Light ground, cards |
+| INDA Green | `#A6CE38` | 166 206 56 | 40/0/100/0 | Logo, accent, once per layout at most |
+| INDA Grey | `#6D6E70` | 109 110 112 | 0/0/0/70 | Logo wordmark and middle stroke |
 
 CMYK values are for coated paper (FOGRA39), rounded; vivid colours look calmer in print. Black text in print: 0/0/0/100.
 
-Brand gradient: Luminous Blue → Electric Cyan, screen only. Pages are mostly white; blue is used for emphasis, not as a full background everywhere.
+No gradients in the logo: all brand colours are solid. Pages are mostly white; Deep Cyan is used for emphasis, not as a full background everywhere.
 
 ### Typography
 Three typefaces, all free on Google Fonts:
@@ -47,10 +48,10 @@ No other typefaces. No shadows or gradients on text.
 - The tile strip is generative: on the website it changes on every page load, always by the same rules:
   1. INDA tiles only (circle, arch, quarter, slant, wide slant, square, fragment); circles most often, fragments rarely.
   2. Arches and quarters turn in quarter steps; slants may mirror.
-  3. Colours: dark about 35%, blue 28%, cyan 14%, cloud 13%, gradient 7%, lime 3%.
+  3. Colours: dark about 30%, Deep Cyan 25%, INDA Cyan 12%, Light Grey 12%, INDA Green 16%, a soft cyan blend 5%.
   4. Neighbouring tiles never share shape or colour; never three dark tiles in a row.
   5. Every group of four has at least one dark and one blue or cyan tile.
-  6. At most one gradient and one lime tile per strip; the strip never starts with cloud.
+  6. One INDA Green tile in every group of four and at most one cyan blend per strip; the strip never starts with Light Grey.
 - On the home page the shapes are slightly translucent so the blue glass stripes show through.
 - In Word documents the tile strip is a special-occasion mark: a thin strip of 16 tiles above the footer, on the cover page only, and only in proposals and the company profile. Letters, memos and CVs stay without it.
 
@@ -72,7 +73,7 @@ Services with icons: Temenos implementation, other core banking systems, all ban
 - Everything stops when the viewer has reduced motion turned on.
 
 ### Quick prompt for AI tools
-&gt; Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Luminous Blue #0033FF, Electric Cyan #00F0FF and Obsidian #0D0E12, one small Hyper Lime #A6FF00 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.
+&gt; Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Deep Cyan #0078AA, INDA Cyan #00AEEF and Obsidian #0D0E12, one small INDA Green #A6CE38 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.
 
 ---
 
@@ -416,8 +417,8 @@ The whole site: every page has a German version under /de/, including the six In
 <h2 id="logo">Logo</h2>
 <ul>
 <li>Three rounded strokes (the mark) plus the INDA wordmark.</li>
-<li>On screen: the gradient version, Luminous Blue to Electric Cyan.</li>
-<li>Print and one-colour use: flat Luminous Blue <code>#0033FF</code> or black <code>#0D0E12</code>. On dark grounds: white.</li>
+<li>Colours: left stroke INDA Cyan, middle stroke INDA Grey, right stroke INDA Green; the INDA wordmark beside the mark in INDA Grey. Solid colours, no gradient, on screen and in print.</li>
+<li>One-colour use: Deep Cyan <code>#0078AA</code> or black <code>#0D0E12</code>. On dark grounds the middle stroke and the wordmark turn white.</li>
 <li>Clear space: at least the height of the “I” in INDA on every side.</li>
 <li>Never stretch, rotate, outline, recolour or add effects. Never place it on a busy photo.</li>
 <li>Files: Communication Hub → Design system (SVG, PNG, JPG).</li>
@@ -449,37 +450,44 @@ The whole site: every page has a German version under /de/, including the six In
 <td>Surfaces on dark</td>
 </tr>
 <tr>
-<td>Luminous Blue</td>
-<td><code>#0033FF</code></td>
-<td>0 51 255</td>
-<td>100/80/0/0</td>
+<td>Deep Cyan</td>
+<td><code>#0078AA</code></td>
+<td>0 120 170</td>
+<td>100/30/0/33</td>
 <td>Primary brand colour, links, buttons</td>
 </tr>
 <tr>
-<td>Electric Cyan</td>
-<td><code>#00F0FF</code></td>
-<td>0 240 255</td>
-<td>50/0/15/0</td>
-<td>Highlight, gradient end</td>
+<td>INDA Cyan</td>
+<td><code>#00AEEF</code></td>
+<td>0 174 239</td>
+<td>100/0/0/0</td>
+<td>Logo, highlights</td>
 </tr>
 <tr>
-<td>Cloud Dancer</td>
-<td><code>#F0EEE9</code></td>
-<td>240 238 233</td>
-<td>5/5/8/0</td>
+<td>Light Grey</td>
+<td><code>#F2F4F4</code></td>
+<td>242 244 244</td>
+<td>3/1/2/0</td>
 <td>Light ground, cards</td>
 </tr>
 <tr>
-<td>Hyper Lime</td>
-<td><code>#A6FF00</code></td>
-<td>166 255 0</td>
-<td>40/0/95/0</td>
-<td>Accent, once per layout at most</td>
+<td>INDA Green</td>
+<td><code>#A6CE38</code></td>
+<td>166 206 56</td>
+<td>40/0/100/0</td>
+<td>Logo, accent, once per layout at most</td>
+</tr>
+<tr>
+<td>INDA Grey</td>
+<td><code>#6D6E70</code></td>
+<td>109 110 112</td>
+<td>0/0/0/70</td>
+<td>Logo wordmark and middle stroke</td>
 </tr>
 </tbody>
 </table>
 <p>CMYK values are for coated paper (FOGRA39), rounded; vivid colours look calmer in print. Black text in print: 0/0/0/100.</p>
-<p>Brand gradient: Luminous Blue → Electric Cyan, screen only. Pages are mostly white; blue is used for emphasis, not as a full background everywhere.</p>
+<p>No gradients in the logo: all brand colours are solid. Pages are mostly white; Deep Cyan is used for emphasis, not as a full background everywhere.</p>
 <h2 id="typography">Typography</h2>
 <p>Three typefaces, all free on Google Fonts:</p>
 <ul>
@@ -496,10 +504,10 @@ The whole site: every page has a German version under /de/, including the six In
 <ol>
 <li>INDA tiles only (circle, arch, quarter, slant, wide slant, square, fragment); circles most often, fragments rarely.</li>
 <li>Arches and quarters turn in quarter steps; slants may mirror.</li>
-<li>Colours: dark about 35%, blue 28%, cyan 14%, cloud 13%, gradient 7%, lime 3%.</li>
+<li>Colours: dark about 30%, Deep Cyan 25%, INDA Cyan 12%, Light Grey 12%, INDA Green 16%, a soft cyan blend 5%.</li>
 <li>Neighbouring tiles never share shape or colour; never three dark tiles in a row.</li>
 <li>Every group of four has at least one dark and one blue or cyan tile.</li>
-<li>At most one gradient and one lime tile per strip; the strip never starts with cloud.</li>
+<li>One INDA Green tile in every group of four and at most one cyan blend per strip; the strip never starts with Light Grey.</li>
 </ol>
 </li>
 <li>On the home page the shapes are slightly translucent so the blue glass stripes show through.</li>
@@ -525,15 +533,15 @@ Services with icons: Temenos implementation, other core banking systems, all ban
 </ul>
 <h2 id="quick-prompt-for-ai-tools">Quick prompt for AI tools</h2>
 <blockquote>
-<p>Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Luminous Blue #0033FF, Electric Cyan #00F0FF and Obsidian #0D0E12, one small Hyper Lime #A6FF00 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.</p>
+<p>Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Deep Cyan #0078AA, INDA Cyan #00AEEF and Obsidian #0D0E12, one small INDA Green #A6CE38 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.</p>
 </blockquote></div></details> <script is:inline type="text/plain" id="k-brand"># INDA Group — brand and design system
 
 Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few elements per layout.
 
 ## Logo
 - Three rounded strokes (the mark) plus the INDA wordmark.
-- On screen: the gradient version, Luminous Blue to Electric Cyan.
-- Print and one-colour use: flat Luminous Blue `#0033FF` or black `#0D0E12`. On dark grounds: white.
+- Colours: left stroke INDA Cyan, middle stroke INDA Grey, right stroke INDA Green; the INDA wordmark beside the mark in INDA Grey. Solid colours, no gradient, on screen and in print.
+- One-colour use: Deep Cyan `#0078AA` or black `#0D0E12`. On dark grounds the middle stroke and the wordmark turn white.
 - Clear space: at least the height of the &quot;I&quot; in INDA on every side.
 - Never stretch, rotate, outline, recolour or add effects. Never place it on a busy photo.
 - Files: Communication Hub → Design system (SVG, PNG, JPG).
@@ -543,14 +551,15 @@ Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few element
 |---|---|---|---|---|
 | Obsidian | `#0D0E12` | 13 14 18 | 75/65/50/90 | Primary dark ground, text |
 | Charcoal Void | `#181B22` | 24 27 34 | 80/70/50/70 | Surfaces on dark |
-| Luminous Blue | `#0033FF` | 0 51 255 | 100/80/0/0 | Primary brand colour, links, buttons |
-| Electric Cyan | `#00F0FF` | 0 240 255 | 50/0/15/0 | Highlight, gradient end |
-| Cloud Dancer | `#F0EEE9` | 240 238 233 | 5/5/8/0 | Light ground, cards |
-| Hyper Lime | `#A6FF00` | 166 255 0 | 40/0/95/0 | Accent, once per layout at most |
+| Deep Cyan | `#0078AA` | 0 120 170 | 100/30/0/33 | Primary brand colour, links, buttons |
+| INDA Cyan | `#00AEEF` | 0 174 239 | 100/0/0/0 | Logo, highlights |
+| Light Grey | `#F2F4F4` | 242 244 244 | 3/1/2/0 | Light ground, cards |
+| INDA Green | `#A6CE38` | 166 206 56 | 40/0/100/0 | Logo, accent, once per layout at most |
+| INDA Grey | `#6D6E70` | 109 110 112 | 0/0/0/70 | Logo wordmark and middle stroke |
 
 CMYK values are for coated paper (FOGRA39), rounded; vivid colours look calmer in print. Black text in print: 0/0/0/100.
 
-Brand gradient: Luminous Blue → Electric Cyan, screen only. Pages are mostly white; blue is used for emphasis, not as a full background everywhere.
+No gradients in the logo: all brand colours are solid. Pages are mostly white; Deep Cyan is used for emphasis, not as a full background everywhere.
 
 ## Typography
 Three typefaces, all free on Google Fonts:
@@ -566,10 +575,10 @@ No other typefaces. No shadows or gradients on text.
 - The tile strip is generative: on the website it changes on every page load, always by the same rules:
   1. INDA tiles only (circle, arch, quarter, slant, wide slant, square, fragment); circles most often, fragments rarely.
   2. Arches and quarters turn in quarter steps; slants may mirror.
-  3. Colours: dark about 35%, blue 28%, cyan 14%, cloud 13%, gradient 7%, lime 3%.
+  3. Colours: dark about 30%, Deep Cyan 25%, INDA Cyan 12%, Light Grey 12%, INDA Green 16%, a soft cyan blend 5%.
   4. Neighbouring tiles never share shape or colour; never three dark tiles in a row.
   5. Every group of four has at least one dark and one blue or cyan tile.
-  6. At most one gradient and one lime tile per strip; the strip never starts with cloud.
+  6. One INDA Green tile in every group of four and at most one cyan blend per strip; the strip never starts with Light Grey.
 - On the home page the shapes are slightly translucent so the blue glass stripes show through.
 - In Word documents the tile strip is a special-occasion mark: a thin strip of 16 tiles above the footer, on the cover page only, and only in proposals and the company profile. Letters, memos and CVs stay without it.
 
@@ -591,7 +600,7 @@ Services with icons: Temenos implementation, other core banking systems, all ban
 - Everything stops when the viewer has reduced motion turned on.
 
 ## Quick prompt for AI tools
-&gt; Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Luminous Blue #0033FF, Electric Cyan #00F0FF and Obsidian #0D0E12, one small Hyper Lime #A6FF00 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.
+&gt; Design in the INDA Group style: white background, flat geometric tiles (circles, arches, quarter circles, slanted bars) in Deep Cyan #0078AA, INDA Cyan #00AEEF and Obsidian #0D0E12, one small INDA Green #A6CE38 accent at most. Host Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono uppercase for small labels. Simple, clear, Scandinavian, lots of white space, no shadows, no gradients on text.
 </script> </li><li class="hub-k"> <div class="hub-k__head"> <div><b>Voice and messaging</b><span>Key messages, company descriptions, tone and words to avoid. For anyone writing for INDA: site, posts, proposals, email.</span><small>inda-voice.md</small></div> <div class="hub-kbtns"> <button type="button" class="btn btn--ghost btn--sm" data-kcopy="k-voice">Copy</button> <a class="btn btn--ghost btn--sm" href="/knowledge/inda-voice.md" download="inda-voice.md">.md ↓</a> </div> </div> <details><summary>Read</summary><div class="hub-md"><h1 id="inda-group--voice-and-messaging">INDA Group — voice and messaging</h1>
 <h2 id="who-we-write-for">Who we write for</h2>
 <p>Banks and financial institutions first: heads of core banking, programme directors, CIOs and procurement. Then enterprises on SAP, and integrators and consultancies that need specialists.</p>
@@ -904,7 +913,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 <h3 id="images">Images</h3>
 <ul>
 <li>Only INDA’s own images: the library photos and INDA’s own illustrations in the Project files. Never stock photos or images from other people.</li>
-<li>Brand style for any visual: white ground, flat tiles (circle, arch, quarter circle, slanted bar) in Luminous Blue #0033FF, Electric Cyan #00F0FF, Obsidian #0D0E12, Cloud Dancer #F0EEE9. Headlines in Host Grotesk, text in IBM Plex Sans, small labels in IBM Plex Mono uppercase.</li>
+<li>Brand style for any visual: white ground, flat tiles (circle, arch, quarter circle, slanted bar) in Deep Cyan #0078AA, INDA Cyan #00AEEF, Obsidian #0D0E12, Light Grey #F2F4F4. Headlines in Host Grotesk, text in IBM Plex Sans, small labels in IBM Plex Mono uppercase.</li>
 <li>Sizes: post 1080 × 1350, story 1080 × 1920, LinkedIn link image 1200 × 627.</li>
 </ul>
 <h3 id="how-to-answer">How to answer</h3>
@@ -982,7 +991,7 @@ You are the content assistant of INDA Group, a technology consultancy in Belgrad
 
 ### Images
 - Only INDA&#39;s own images: the library photos and INDA&#39;s own illustrations in the Project files. Never stock photos or images from other people.
-- Brand style for any visual: white ground, flat tiles (circle, arch, quarter circle, slanted bar) in Luminous Blue #0033FF, Electric Cyan #00F0FF, Obsidian #0D0E12, Cloud Dancer #F0EEE9. Headlines in Host Grotesk, text in IBM Plex Sans, small labels in IBM Plex Mono uppercase.
+- Brand style for any visual: white ground, flat tiles (circle, arch, quarter circle, slanted bar) in Deep Cyan #0078AA, INDA Cyan #00AEEF, Obsidian #0D0E12, Light Grey #F2F4F4. Headlines in Host Grotesk, text in IBM Plex Sans, small labels in IBM Plex Mono uppercase.
 - Sizes: post 1080 × 1350, story 1080 × 1920, LinkedIn link image 1200 × 627.
 
 ### How to answer
@@ -1254,7 +1263,7 @@ Dates are placeholders for the launch. Change them in `inda-group.com/src/data/p
 <p>Save as JPG into <code>inda-group.com/public/media/insights/</code>. The site picks them up by file name.</p>
 <h2 id="base-prompt">Base prompt</h2>
 <p>Write one idea from the article in the first sentences, then add this style block:</p>
-<p><code>Strict palette: black ink, cobalt blue #0033FF, a touch of electric cyan, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers</code></p>
+<p><code>Strict palette: black ink, deep cyan #0078AA, a touch of bright cyan #00AEEF and green #A6CE38, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers</code></p>
 <hr>
 <h2 id="will-ai-replace-it-professionals-or-redefine-their-value">Will AI replace IT professionals, or redefine their value?</h2>
 <p><code>will-ai-replace-it-professionals</code> · idea: AI produces endless output, a person decides what is valid.</p>
@@ -1292,7 +1301,7 @@ Save as JPG into `inda-group.com/public/media/insights/`. The site picks them up
 ## Base prompt
 Write one idea from the article in the first sentences, then add this style block:
 
-`Strict palette: black ink, cobalt blue #0033FF, a touch of electric cyan, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers`
+`Strict palette: black ink, deep cyan #0078AA, a touch of bright cyan #00AEEF and green #A6CE38, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers`
 
 ---
 

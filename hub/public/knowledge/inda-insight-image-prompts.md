@@ -17,7 +17,7 @@ Save as JPG into `inda-group.com/public/media/insights/`. The site picks them up
 ## Base prompt
 Write one idea from the article in the first sentences, then add this style block:
 
-`Strict palette: black ink, cobalt blue #0033FF, a touch of electric cyan, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers`
+`Strict palette: black ink, deep cyan #0078AA, a touch of bright cyan #00AEEF and green #A6CE38, warm off-white paper. Clean hand-drawn line, subtle risograph texture, quiet and intelligent mood, in the style of Economist and Financial Times illustrations. --ar 16:9 --style raw --v 7 --s 120 --no pink, red, yellow, sparkles, plants, children, sun, text, letters, signs, numbers`
 
 ---
 

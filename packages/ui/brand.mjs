@@ -25,7 +25,8 @@ const recolour = (s) => {
 };
 
 export default function brand() {
-  const variant = process.env.BRAND || '';
+  // V1 is the chosen brand (3 Dec 2026): applied to every build, site and hub. BRAND=none builds the raw source.
+  const variant = process.env.BRAND || 'classic';
   return {
     name: 'inda-brand',
     hooks: {
