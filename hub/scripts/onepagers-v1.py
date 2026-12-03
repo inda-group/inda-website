@@ -3,7 +3,9 @@
 #  - logo: the three gradient strokes become flat INDA Cyan / white / INDA Green (the logos sit on dark grounds)
 #  - the blue reeded-glass header image is replaced by the cyan glass of the call backgrounds
 # Text stays live, vectors stay vectors. Usage (from hub/): python3 scripts/onepagers-v1.py in.pdf out.pdf
-import re, sys, io, numpy as np, pikepdf
+import re, sys, os, io, zlib, numpy as np, pikepdf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import v1images
 from PIL import Image
 V2 = {(0, .2, 1): (0, .4706, .6667), (.0392, .3216, 1): (0, .4706, .6667), (0, .9412, 1): (0, .6824, .9373),
       (0, .8471, 1): (0, .6824, .9373), (.9412, .9333, .9137): (.949, .9569, .9569), (.9333, .9451, 1): (.898, .9647, .9922),
@@ -60,20 +62,40 @@ def recolour_overlay(code):
 
 src, dst = sys.argv[1], sys.argv[2]
 pdf = pikepdf.open(src)
+MASKS = {o.SMask.objgen for o in pdf.objects if isinstance(o, pikepdf.Stream) and '/SMask' in o and isinstance(o.SMask, pikepdf.Stream)}
 for obj in pdf.objects:
     if not isinstance(obj, pikepdf.Stream): continue
     st = obj.get('/Subtype')
     if st == '/Image':
+        if obj.objgen in MASKS: continue             # a transparency mask, handled with its image
         try: im = pikepdf.PdfImage(obj).as_pil_image()
         except Exception: continue
         tone = is_glass(im)
-        if tone:
-            new = glass_image(im.width, im.height, tone); buf = io.BytesIO(); new.save(buf, 'JPEG', quality=88)
-            obj.write(buf.getvalue(), filter=pikepdf.Name.DCTDecode)
-            obj.ColorSpace = pikepdf.Name.DeviceRGB; obj.BitsPerComponent = 8; obj.Width = new.width; obj.Height = new.height
-            for k in ('/DecodeParms', '/SMask', '/Decode'):
+        if tone: new, kind = glass_image(im.width, im.height, tone), 'glass'
+        else:
+            smask = obj.get('/SMask')
+            if smask is not None:                     # bring the alpha back so tiles and icons are judged as drawn
+                try:
+                    al = pikepdf.PdfImage(smask).as_pil_image().convert('L').resize(im.size)
+                    im = im.convert('RGB'); im.putalpha(al)
+                except Exception: pass
+            new, kind = v1images.convert(im)
+        if new is not None:
+            rgb = new.convert('RGBA'); alpha = rgb.getchannel('A'); rgb = rgb.convert('RGB')
+            buf = io.BytesIO()
+            if kind == 'glass': rgb.save(buf, 'JPEG', quality=88); obj.write(buf.getvalue(), filter=pikepdf.Name.DCTDecode)
+            else: obj.write(zlib.compress(rgb.tobytes()), filter=pikepdf.Name.FlateDecode)
+            obj.ColorSpace = pikepdf.Name.DeviceRGB; obj.BitsPerComponent = 8; obj.Width = rgb.width; obj.Height = rgb.height
+            for k in ('/DecodeParms', '/Decode'):
                 if k in obj: del obj[k]
-            print('glass replaced', im.size, tone)
+            if '/SMask' in obj:
+                if kind == 'glass': del obj['/SMask']
+                else:
+                    sm = obj.SMask; sm.write(zlib.compress(alpha.tobytes()), filter=pikepdf.Name.FlateDecode); sm.Width = rgb.width; sm.Height = rgb.height
+                    sm.ColorSpace = pikepdf.Name.DeviceGray; sm.BitsPerComponent = 8
+                    for k in ('/DecodeParms', '/Decode'):
+                        if k in sm: del sm[k]
+            print('image', kind, im.size)
         continue
     try: data = obj.read_bytes()
     except Exception: continue
