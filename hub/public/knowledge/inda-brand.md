@@ -4,7 +4,7 @@ Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few element
 
 ## Logo
 - Three rounded strokes (the mark) plus the INDA wordmark.
-- Colours: left stroke INDA Cyan, middle stroke INDA Grey, right stroke INDA Green; the INDA wordmark beside the mark in INDA Grey. Solid colours, no gradient, on screen and in print.
+- Colours: left stroke INDA Cyan, middle stroke INDA Grey, right stroke INDA Green; the INDA wordmark beside the mark in Obsidian. Solid colours, no gradient, on screen and in print.
 - One-colour use: Deep Cyan `#0078AA` or black `#0D0E12`. On dark grounds the middle stroke and the wordmark turn white.
 - Clear space: at least the height of the "I" in INDA on every side.
 - Never stretch, rotate, outline, recolour or add effects. Never place it on a busy photo.
@@ -19,7 +19,7 @@ Feel: simple, clear, Scandinavian. Lots of white space, flat colour, few element
 | INDA Cyan | `#00AEEF` | 0 174 239 | 100/0/0/0 | Logo, highlights |
 | Light Grey | `#F2F4F4` | 242 244 244 | 3/1/2/0 | Light ground, cards |
 | INDA Green | `#A6CE38` | 166 206 56 | 40/0/100/0 | Logo, accent, once per layout at most |
-| INDA Grey | `#6D6E70` | 109 110 112 | 0/0/0/70 | Logo wordmark and middle stroke |
+| INDA Grey | `#6D6E70` | 109 110 112 | 0/0/0/70 | Middle stroke of the logo mark |
 
 CMYK values are for coated paper (FOGRA39), rounded; vivid colours look calmer in print. Black text in print: 0/0/0/100.
 

@@ -8701,16 +8701,17 @@ html[data-theme="dark"] .regions-map--light .l-rg {
   padding-top: 0;
 }
 
-/* Classic brand variant (BRAND=classic): INDA's current logo */
-.inda-logo--v1 {
-  color: #6d6e70;
-}
-.site-header[data-tone="dark"] .inda-logo--v1,
-.site-footer .inda-logo--v1,
-.section--dark .inda-logo--v1,
-html[data-theme="dark"] .inda-logo--v1 {
-  color: #fff;
-}
+/* V1 brand: mark in INDA Cyan / INDA Grey / INDA Green, wordmark INDA in Obsidian; on dark both turn white */
+.inda-logo--v1 .inda-logo__mid { fill: #6d6e70; }
+.inda-logo--v1 .inda-logo__word { fill: #0d0e12; }
+.site-header[data-tone="dark"] .inda-logo--v1 .inda-logo__mid,
+.site-header[data-tone="dark"] .inda-logo--v1 .inda-logo__word,
+.site-footer .inda-logo--v1 .inda-logo__mid,
+.site-footer .inda-logo--v1 .inda-logo__word,
+.section--dark .inda-logo--v1 .inda-logo__mid,
+.section--dark .inda-logo--v1 .inda-logo__word,
+html[data-theme="dark"] .inda-logo--v1 .inda-logo__mid,
+html[data-theme="dark"] .inda-logo--v1 .inda-logo__word { fill: #fff; }
 
 /* Mega menu: tighter left tabs and dropdown items (1 Dec) */
 .mega__inner--tabs {
