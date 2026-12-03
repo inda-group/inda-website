@@ -1,9 +1,9 @@
 // Astro integration: brand variants of the same site.
 //   BRAND unset   → the site as written (blue palette, upright INDA wordmark)
-//   BRAND=classic → INDA's current logo (mark + "inda group") and colours
+//   BRAND=classic → V1: INDA's colours with the refreshed mark (solid, no gradient) and INDA beside it
 //                   (#0078AA, #00AEEF, #A6CE38), applied to the built HTML and CSS.
 // Everything else (pages, texts, menus) is identical, so both variants always match.
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, statSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,6 +34,10 @@ export default function brand() {
         const logo = readFileSync(join(here, 'brand', 'classic-logo.svg'), 'utf8').trim();
         const tiles = readFileSync(join(here, 'brand', 'classic-tiles.js'), 'utf8');
         const root = fileURLToPath(dir);
+        // favicons and app icons: the INDA mark in V1 colours on white
+        for (const f of readdirSync(join(here, 'brand', 'classic-icons'))) {
+          copyFileSync(join(here, 'brand', 'classic-icons', f), join(root, f));
+        }
         for (const file of walk(root)) {
           if (file.endsWith('.css')) writeFileSync(file, recolour(readFileSync(file, 'utf8')));
           if (!file.endsWith('.html')) continue;
