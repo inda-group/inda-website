@@ -9175,5 +9175,90 @@ html[data-theme="dark"] .bk {
   }
   .ind-others__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+/* Regions section: scannable country chips, region counts, and cards that drive the globe. */
+.regions-map__legend .l-hq {
+  background: var(--ink);
+}
+.regions-map--globe:not(.regions-map--light) .l-hq,
+html[data-theme="dark"] .regions-map--light .l-hq {
+  background: #fff;
+}
+.regions-map__hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.regions-map--globe:not(.regions-map--light) .regions-map__hint {
+  color: var(--on-dark-muted);
+}
+.rcard[data-region] {
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    background-color 0.2s;
+}
+.rcard[data-region] .rcard__icon {
+  grid-row: 1 / span 3;
+}
+.rcard__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+.rcard[data-region] h3 {
+  margin-bottom: 12px;
+}
+.rcard__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rcard__list li {
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.regions-map--globe:not(.regions-map--light) .rcard__list li {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--on-dark-muted);
+}
+.regions-map.has-region .rcard[data-region]:not(.is-active) {
+  opacity: 0.5;
+}
+.regions-map--light .rcard.is-active {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 12px 32px #0d0e1214;
+}
+.rcard.is-active .rcard__list li {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--ink);
+}
+html[data-theme="dark"] .regions-map--light .rcard.is-active {
+  background: #ffffff10;
+}
+html[data-theme="dark"] .rcard.is-active .rcard__list li {
+  color: var(--on-dark, #f0eee9);
+}
+.rcard[data-region]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rcard[data-region] {
+    transition: none;
   }
 }

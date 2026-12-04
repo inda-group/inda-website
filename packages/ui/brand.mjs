@@ -21,7 +21,12 @@ const COLOURS = [
 const recolour = (s) => {
   for (const [a, b] of COLOURS) s = s.replace(new RegExp(`#${a}(?![0-9a-f])|#${a}(?=[0-9a-f]{2}(?![0-9a-f]))`, 'gi'), `#${b}`);
   return s.replace(/rgba\(\s*240\s*,\s*238\s*,\s*233\s*,/g, 'rgba(242,244,244,')
-          .replace(/rgba\(\s*0\s*,\s*51\s*,\s*255\s*,/g, 'rgba(0,120,170,');
+          .replace(/rgba\(\s*0\s*,\s*51\s*,\s*255\s*,/g, 'rgba(0,120,170,')
+          // bare RGB triples in custom properties (the globe's --g-* colours)
+          .replace(/(--g-[a-z-]+:\s*)0\s*,\s*51\s*,\s*255(?=\s*[;}])/g, '$10,120,170')
+          .replace(/(--g-[a-z-]+:\s*)107\s*,\s*138\s*,\s*255(?=\s*[;}])/g, '$10,174,239')
+          .replace(/(--g-[a-z-]+:\s*)0\s*,\s*240\s*,\s*255(?=\s*[;}])/g, '$10,174,239')
+          .replace(/(--g-[a-z-]+:\s*)170\s*,\s*205\s*,\s*255(?=\s*[;}])/g, '$1108,205,242');
 };
 
 export default function brand() {
