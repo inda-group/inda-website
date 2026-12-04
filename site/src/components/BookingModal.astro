@@ -1,64 +1,64 @@
 ---
-// "Book a call" / "Book a demo" modal. Any link with data-book="call" or data-book="demo" opens it
+// "Book a call" / "Register interest" (products) modal. Any link with data-book="call" or data-book="demo" opens it
 // (without JavaScript the link still goes to the contact page). The topic is pre-selected from the
 // page the visitor is on. Sends to the same contact.php as the contact page (snp@inda-group.com).
 const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr' };
 const pre = lang === 'en' ? '' : `${lang}/`;
 const T = {
   en: {
-    call: 'Book a call', demo: 'Book a demo',
+    call: 'Book a call', demo: 'Register interest',
     introCall: 'Tell us briefly what you need. We will confirm a time within one working day.',
-    introDemo: 'Tell us about your market and portfolio, and we will set up a demo. We reply within one working day.',
+    introDemo: 'Tell us about your market and portfolio, and we will show you how it would work for you. We reply within one working day.',
     name: 'Name', company: 'Company', email: 'Work email', phone: 'Phone (optional)', topic: 'Topic', choose: 'Choose one',
     when: 'Preferred day and time', whenPh: 'e.g. Tuesday afternoon (CET)', note: 'Note (optional)', notePh: 'Systems, scope, timeline',
     consent: 'I agree that my details are used to answer this request, as described in the <a href="/privacy/">privacy policy</a>.',
     send: 'Send request', sending: 'Sending…', okT: 'Thank you.', okP: 'We will get back to you within one working day.',
     err: 'Something went wrong. Please try again, or email us at info@inda-group.com.', close: 'Close', other: 'Other',
-    services: ['Temenos T24/Transact', 'SAP Consulting', 'PMaaS: Project Management as a Service', 'IT Outsourcing'], demoOf: '{p} demo',
+    services: ['Temenos T24/Transact', 'SAP Consulting', 'PMaaS: Project Management as a Service', 'IT Outsourcing'], demoOf: 'Interest in {p}',
   },
   de: {
-    call: 'Gespräch vereinbaren', demo: 'Demo vereinbaren',
+    call: 'Gespräch vereinbaren', demo: 'Interesse bekunden',
     introCall: 'Sagen Sie uns kurz, worum es geht. Wir bestätigen einen Termin innerhalb eines Werktags.',
-    introDemo: 'Erzählen Sie uns von Ihrem Markt und Portfolio, und wir richten eine Demo ein. Wir antworten innerhalb eines Werktags.',
+    introDemo: 'Erzählen Sie uns von Ihrem Markt und Portfolio, und wir zeigen Ihnen, wie es bei Ihnen funktionieren würde. Wir antworten innerhalb eines Werktags.',
     name: 'Name', company: 'Unternehmen', email: 'Geschäftliche E-Mail', phone: 'Telefon (optional)', topic: 'Thema', choose: 'Bitte wählen',
     when: 'Gewünschter Tag und Uhrzeit', whenPh: 'z. B. Dienstagnachmittag (MEZ)', note: 'Anmerkung (optional)', notePh: 'Systeme, Umfang, Zeitplan',
     consent: 'Ich bin einverstanden, dass meine Angaben zur Beantwortung dieser Anfrage verwendet werden, wie in der <a href="/de/privacy/">Datenschutzerklärung</a> beschrieben.',
     send: 'Anfrage senden', sending: 'Wird gesendet…', okT: 'Vielen Dank.', okP: 'Wir melden uns innerhalb eines Werktags bei Ihnen.',
     err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an info@inda-group.com.', close: 'Schließen', other: 'Sonstiges',
-    services: ['Temenos T24/Transact', 'SAP-Beratung', 'PMaaS: Projektmanagement als Service', 'IT-Outsourcing'], demoOf: 'Demo: {p}',
+    services: ['Temenos T24/Transact', 'SAP-Beratung', 'PMaaS: Projektmanagement als Service', 'IT-Outsourcing'], demoOf: 'Interesse an {p}',
   },
   es: {
-    call: 'Agendar una llamada', demo: 'Reservar una demo',
+    call: 'Agendar una llamada', demo: 'Mostrar interés',
     introCall: 'Cuéntenos brevemente qué necesita. Confirmaremos una hora en un día laborable.',
-    introDemo: 'Cuéntenos sobre su mercado y su cartera, y prepararemos una demo. Respondemos en un día laborable.',
+    introDemo: 'Cuéntenos sobre su mercado y su cartera, y le mostraremos cómo funcionaría en su caso. Respondemos en un día laborable.',
     name: 'Nombre', company: 'Empresa', email: 'Correo profesional', phone: 'Teléfono (opcional)', topic: 'Tema', choose: 'Elija una opción',
     when: 'Día y hora preferidos', whenPh: 'p. ej. martes por la tarde (CET)', note: 'Nota (opcional)', notePh: 'Sistemas, alcance, plazos',
     consent: 'Acepto que mis datos se utilicen para responder a esta solicitud, tal como se describe en la <a href="/es/privacy/">política de privacidad</a>.',
     send: 'Enviar solicitud', sending: 'Enviando…', okT: 'Gracias.', okP: 'Le responderemos en un día laborable.',
     err: 'Algo ha fallado. Inténtelo de nuevo o escríbanos a info@inda-group.com.', close: 'Cerrar', other: 'Otro',
-    services: ['Temenos T24/Transact', 'Consultoría SAP', 'PMaaS: gestión de proyectos como servicio', 'Outsourcing de TI'], demoOf: 'Demo de {p}',
+    services: ['Temenos T24/Transact', 'Consultoría SAP', 'PMaaS: gestión de proyectos como servicio', 'Outsourcing de TI'], demoOf: 'Interés en {p}',
   },
   fr: {
-    call: 'Planifier un échange', demo: 'Réserver une démo',
+    call: 'Planifier un échange', demo: 'Manifester son intérêt',
     introCall: 'Dites-nous en quelques mots ce dont vous avez besoin. Nous confirmons un créneau sous un jour ouvré.',
-    introDemo: 'Parlez-nous de votre marché et de votre portefeuille, et nous organiserons une démo. Nous répondons sous un jour ouvré.',
+    introDemo: 'Parlez-nous de votre marché et de votre portefeuille, et nous vous montrerons comment cela fonctionnerait chez vous. Nous répondons sous un jour ouvré.',
     name: 'Nom', company: 'Entreprise', email: 'E-mail professionnel', phone: 'Téléphone (facultatif)', topic: 'Sujet', choose: 'Choisissez',
     when: 'Jour et heure souhaités', whenPh: 'p. ex. mardi après-midi (CET)', note: 'Remarque (facultatif)', notePh: 'Systèmes, périmètre, calendrier',
     consent: 'J’accepte que mes données soient utilisées pour répondre à cette demande, comme décrit dans la <a href="/fr/privacy/">politique de confidentialité</a>.',
     send: 'Envoyer la demande', sending: 'Envoi…', okT: 'Merci.', okP: 'Nous revenons vers vous sous un jour ouvré.',
     err: 'Une erreur s’est produite. Réessayez ou écrivez-nous à info@inda-group.com.', close: 'Fermer', other: 'Autre',
-    services: ['Temenos T24/Transact', 'Conseil SAP', 'PMaaS : gestion de projet en tant que service', 'Externalisation IT'], demoOf: 'Démo {p}',
+    services: ['Temenos T24/Transact', 'Conseil SAP', 'PMaaS : gestion de projet en tant que service', 'Externalisation IT'], demoOf: 'Intérêt pour {p}',
   },
   sr: {
-    call: 'Zakažite razgovor', demo: 'Zakažite demo',
+    call: 'Zakažite razgovor', demo: 'Iskažite interesovanje',
     introCall: 'Ukratko nam recite šta vam treba. Termin potvrđujemo u roku od jednog radnog dana.',
-    introDemo: 'Recite nam nešto o svom tržištu i portfoliju, a mi ćemo pripremiti demo. Odgovaramo u roku od jednog radnog dana.',
+    introDemo: 'Recite nam nešto o svom tržištu i portfoliju, a mi ćemo vam pokazati kako bi to radilo kod vas. Odgovaramo u roku od jednog radnog dana.',
     name: 'Ime i prezime', company: 'Kompanija', email: 'Poslovna e-adresa', phone: 'Telefon (opciono)', topic: 'Tema', choose: 'Izaberite',
     when: 'Željeni dan i vreme', whenPh: 'npr. utorak posle podne (CET)', note: 'Napomena (opciono)', notePh: 'Sistemi, obim, rokovi',
     consent: 'Saglasan/saglasna sam da se moji podaci koriste za odgovor na ovaj upit, kako je opisano u <a href="/sr/privacy/">politici privatnosti</a>.',
     send: 'Pošaljite upit', sending: 'Šalje se…', okT: 'Hvala.', okP: 'Javićemo vam se u roku od jednog radnog dana.',
     err: 'Nešto nije u redu. Pokušajte ponovo ili nam pišite na info@inda-group.com.', close: 'Zatvori', other: 'Drugo',
-    services: ['Temenos T24/Transact', 'SAP konsalting', 'PMaaS: upravljanje projektima kao usluga', 'IT outsourcing'], demoOf: 'Demo: {p}',
+    services: ['Temenos T24/Transact', 'SAP konsalting', 'PMaaS: upravljanje projektima kao usluga', 'IT outsourcing'], demoOf: 'Interesovanje za {p}',
   },
 }[lang];
 const products = ['CashHub', 'PortLine', 'StoreMate'];

@@ -81,7 +81,7 @@ if ($type === 'newsletter') {
   $body = "New newsletter subscriber\n\nEmail: $email\nSite: $SITE\nTime: " . date('c') . "\n";
   $back = 'subscribed=1';
 } else {
-  $kind = $booking === 'demo' ? 'Demo request' : ($booking === 'call' ? 'Call request' : '');
+  $kind = $booking === 'demo' ? 'Product interest' : ($booking === 'call' ? 'Call request' : '');
   $subject = "[$SITE] " . ($kind ? "$kind: " : '') . ($clean('interest', 120) ?: 'Contact request') . ' — ' . $clean('company', 120);
   $message = trim(mb_substr(strip_tags($_POST['message'] ?? ''), 0, 5000));
   $body  = "New request from $SITE\n\n";
