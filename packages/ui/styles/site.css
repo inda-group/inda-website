@@ -9175,6 +9175,8 @@ html[data-theme="dark"] .bk {
   }
   .ind-others__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 /* Regions section: scannable country chips, region counts, and cards that drive the globe. */
 .regions-map__legend .l-hq {
