@@ -125,10 +125,8 @@ Until INDA confirms: "partner of Temenos / SAP". "Certified Temenos talent pool"
 - Registration no. (MB): 21124257
 - VAT / tax no. (PIB): 109084095
 
-### Offices
-- Headquarters: Grocanska 40, Belgrade, Serbia
-- Office: Miloja Djaka 33, 11000 Belgrade, Serbia
-- Postal code of the headquarters to be confirmed by INDA (11050 or 11118).
+### Office
+- Inda Group d.o.o., Miloja Đaka 35, 11000 Belgrade, Serbia (the only address; no other office)
 
 ### Leadership
 - **Ivana Jovanović** — Managing Director. Leads INDA; before that, two decades in project and programme delivery, including Temenos, Asseco SEE and Tellabs.
