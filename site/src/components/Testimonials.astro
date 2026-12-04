@@ -1,0 +1,28 @@
+---
+// Client quotes for an industry page. Renders nothing until src/data/testimonials.json
+// holds an approved quote for this industry in this language (see README-testimonials.md).
+import data from '../data/testimonials.json';
+interface Props { industry: string; lang: string; eyebrow: string; caseLabel: string }
+const { industry, lang, eyebrow, caseLabel } = Astro.props;
+const pre = lang === 'en' ? '' : `${lang}/`;
+const items = (data as any[]).filter((q) => q.industries?.includes(industry) && q.text?.[lang]);
+---
+{items.length > 0 && (
+  <section class="section quotes">
+    <div class="wrap">
+      <p class="eyebrow">{eyebrow}</p>
+      <div class={`quotes__grid quotes__grid--${Math.min(items.length, 2)}`}>
+        {items.map((q) => (
+          <figure class="quote">
+            <blockquote><p>{q.text[lang]}</p></blockquote>
+            <figcaption>
+              <b>{q.role?.[lang] ?? q.role?.en}</b>
+              <span>{q.org?.[lang] ?? q.org?.en}</span>
+              {q.case && <a href={`/${pre}track-record/${q.case}/`}>{caseLabel}</a>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

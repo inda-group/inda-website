@@ -1,0 +1,17 @@
+Unsplash License (free commercial use). Photographers credited here.
+banking-hero.jpg	https://unsplash.com/photos/WtHecXqN5ec	Christian Lue
+banking-detail.jpg	https://unsplash.com/photos/5rAJrrjs9io	Invest Europe
+maritime-hero.jpg	https://unsplash.com/photos/oL3wEM0JEwQ	Albert Stoynov
+maritime-detail.jpg	https://unsplash.com/photos/MHXJ9p64Jw8	Nathan Cima
+retail-hero.jpg	https://unsplash.com/photos/J6kGZvgyU50	Juli Kosolapova
+retail-detail.jpg	https://unsplash.com/photos/WdYKJQvBF2o	Vitaly Gariev
+pharma-hero.jpg	https://unsplash.com/photos/q5JSJiiR9D4	Toon Lambrechts
+pharma-detail.jpg	https://unsplash.com/photos/9SCof6uWKcs	Toon Lambrechts
+oil-gas-hero.jpg	https://unsplash.com/photos/1f3kODRtpxQ	Anthony Maw
+oil-gas-detail.jpg	https://unsplash.com/photos/qvCvkdiHXZU	Kay Mayer
+utilities-hero.jpg	https://unsplash.com/photos/VuR4oHZ3ucc	American Public Power Assoc.
+utilities-detail.jpg	https://unsplash.com/photos/y1k79lB0oIU	Energie-portal.sk
+transport-hero.jpg	https://unsplash.com/photos/c_4eaGRDSVU	Adrian Sulyok
+transport-detail.jpg	https://unsplash.com/photos/oh0DITWoHi4	Marcin Jozwiak
+airlines-hero.jpg	https://unsplash.com/photos/R2JFJtO9al8	Nikita Pishchugin
+airlines-detail.jpg	https://unsplash.com/photos/Tl48ayMgPwE	Mantas Sinkevičius

@@ -9070,3 +9070,110 @@ html[data-theme="dark"] .bk {
     border-left: 0;
   }
 }
+
+/* Industry pages (/industries/<slug>/) */
+.ind-hero .eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+.ind-hero .eyebrow a:hover {
+  text-decoration: underline;
+}
+.ind-card--product .card__num {
+  color: var(--accent);
+}
+.ind-tech__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.ind-tech__photo {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.ind-tech__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ind-others__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.ind-others__all {
+  font-weight: 500;
+  text-decoration: none;
+}
+.ind-others__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.ind-others__list li {
+  border-bottom: 1px solid var(--line);
+}
+.ind-others__list a {
+  display: block;
+  padding: 18px 16px 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 18px;
+}
+.ind-others__list a::after {
+  content: " →";
+  color: var(--accent);
+}
+.ind-others__list a:hover {
+  color: var(--accent);
+}
+.quotes__grid {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+.quotes__grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.quote {
+  margin: 0;
+  padding: 32px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+.quote blockquote {
+  margin: 0 0 20px;
+  font-size: 22px;
+  line-height: 1.45;
+}
+.quote figcaption {
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+}
+.quote figcaption b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.case-body__label--ind {
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .ind-tech__grid,
+  .quotes__grid--2 {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ind-others__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
