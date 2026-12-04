@@ -1,3 +1,5 @@
 All industry photos: Midjourney, generated for INDA by Born Design (Dec 2026), except:
 maritime-hero.jpg	https://unsplash.com/photos/oL3wEM0JEwQ	Albert Stoynov (Unsplash License)
 maritime-detail.jpg	https://unsplash.com/photos/MHXJ9p64Jw8	Nathan Cima (Unsplash License)
+transport-hero.jpg	https://unsplash.com/photos/c_4eaGRDSVU	Adrian Sulyok (Unsplash License)
+transport-detail.jpg	https://unsplash.com/photos/oh0DITWoHi4	Marcin Jozwiak (Unsplash License)
