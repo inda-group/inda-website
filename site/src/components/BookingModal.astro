@@ -2,7 +2,7 @@
 // "Book a call" / "Book a demo" modal. Any link with data-book="call" or data-book="demo" opens it
 // (without JavaScript the link still goes to the contact page). The topic is pre-selected from the
 // page the visitor is on. Sends to the same contact.php as the contact page (snp@inda-group.com).
-const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' };
+const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr' };
 const pre = lang === 'en' ? '' : `${lang}/`;
 const T = {
   en: {
@@ -48,6 +48,17 @@ const T = {
     send: 'Envoyer la demande', sending: 'Envoi…', okT: 'Merci.', okP: 'Nous revenons vers vous sous un jour ouvré.',
     err: 'Une erreur s’est produite. Réessayez ou écrivez-nous à info@inda-group.com.', close: 'Fermer', other: 'Autre',
     services: ['Temenos T24/Transact', 'Conseil SAP', 'PMaaS : gestion de projet en tant que service', 'Externalisation IT'], demoOf: 'Démo {p}',
+  },
+  sr: {
+    call: 'Zakažite razgovor', demo: 'Zakažite demo',
+    introCall: 'Ukratko nam recite šta vam treba. Termin potvrđujemo u roku od jednog radnog dana.',
+    introDemo: 'Recite nam nešto o svom tržištu i portfoliju, a mi ćemo pripremiti demo. Odgovaramo u roku od jednog radnog dana.',
+    name: 'Ime i prezime', company: 'Kompanija', email: 'Poslovna e-adresa', phone: 'Telefon (opciono)', topic: 'Tema', choose: 'Izaberite',
+    when: 'Željeni dan i vreme', whenPh: 'npr. utorak posle podne (CET)', note: 'Napomena (opciono)', notePh: 'Sistemi, obim, rokovi',
+    consent: 'Saglasan/saglasna sam da se moji podaci koriste za odgovor na ovaj upit, kako je opisano u <a href="/sr/privacy/">politici privatnosti</a>.',
+    send: 'Pošaljite upit', sending: 'Šalje se…', okT: 'Hvala.', okP: 'Javićemo vam se u roku od jednog radnog dana.',
+    err: 'Nešto nije u redu. Pokušajte ponovo ili nam pišite na info@inda-group.com.', close: 'Zatvori', other: 'Drugo',
+    services: ['Temenos T24/Transact', 'SAP konsalting', 'PMaaS: upravljanje projektima kao usluga', 'IT outsourcing'], demoOf: 'Demo: {p}',
   },
 }[lang];
 const products = ['CashHub', 'PortLine', 'StoreMate'];

@@ -10,7 +10,7 @@ import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
 
 interface Props {
-  lang: 'en' | 'de' | 'es' | 'fr';
+  lang: 'en' | 'de' | 'es' | 'fr' | 'sr';
   path: string;
   title: string;
   description: string;
@@ -19,11 +19,13 @@ interface Props {
 const { lang, path, title, description, notFound = false } = Astro.props;
 
 const SITE = 'https://inda-group.com/';
-const LANGS = ['en', 'de', 'es', 'fr'] as const;
-const LOCALE = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
+const LANGS = ['en', 'de', 'es', 'fr', 'sr'] as const;
+// Serbian is written in Latin script: the URL prefix is /sr/, the language tag sr-Latn.
+const TAG = (l: string) => (l === 'sr' ? 'sr-Latn' : l);
+const LOCALE = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', sr: 'sr_RS' };
 const prefix = (l: string) => (l === 'en' ? '' : `${l}/`);
 const url = SITE + prefix(lang) + path;
 // Review copies (/dev) are never indexed. Set PUBLIC_NOINDEX=0 for the live site.
 const noindex = import.meta.env.PUBLIC_NOINDEX !== '0';
 ---
-<!DOCTYPE html><html lang={lang} data-brand="inda"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>{!notFound && LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE + prefix(l) + path} />)}{!notFound && <link rel="alternate" hreflang="x-default" href={SITE + path} />}{noindex && <meta name="robots" content="noindex, nofollow" />}<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content="website"><meta property="og:locale" content={LOCALE[lang]}><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script is:inline>try{var d=document.documentElement,t=localStorage.getItem('inda-theme'),z=localStorage.getItem('inda-text');if(t)d.dataset.theme=t;if(z)d.dataset.text=z;}catch(e){}</script><script is:inline>try{localStorage.removeItem('inda-pt-mode')}catch(e){}try{if(sessionStorage.getItem('inda-pt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-enter');sessionStorage.removeItem('inda-pt')}catch(e){}</script><meta name="theme-color" content="#0D0E12"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><slot name="head" /></head> <body>  <Header lang={lang} path={notFound ? '' : path} /> <slot /> <Footer lang={lang} /> <BookingModal lang={lang} /> <script is:inline src="/js/page-transition.js"></script> </body> </html>
+<!DOCTYPE html><html lang={TAG(lang)} data-brand="inda"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>{!notFound && LANGS.map((l) => <link rel="alternate" hreflang={TAG(l)} href={SITE + prefix(l) + path} />)}{!notFound && <link rel="alternate" hreflang="x-default" href={SITE + path} />}{noindex && <meta name="robots" content="noindex, nofollow" />}<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content="website"><meta property="og:locale" content={LOCALE[lang]}><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script is:inline>try{var d=document.documentElement,t=localStorage.getItem('inda-theme'),z=localStorage.getItem('inda-text');if(t)d.dataset.theme=t;if(z)d.dataset.text=z;}catch(e){}</script><script is:inline>try{localStorage.removeItem('inda-pt-mode')}catch(e){}try{if(sessionStorage.getItem('inda-pt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-enter');sessionStorage.removeItem('inda-pt')}catch(e){}</script><meta name="theme-color" content="#0D0E12"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><slot name="head" /></head> <body>  <Header lang={lang} path={notFound ? '' : path} /> <slot /> <Footer lang={lang} /> <BookingModal lang={lang} /> <script is:inline src="/js/page-transition.js"></script> </body> </html>

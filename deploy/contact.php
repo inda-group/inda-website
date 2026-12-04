@@ -28,7 +28,7 @@ $rawType = $clean('type', 30);
 $type = $rawType === 'newsletter' ? 'newsletter' : 'contact';
 $booking = in_array($rawType, ['call', 'demo'], true) ? $rawType : '';
 // Route: newsletter, careers (the "Careers" topic in any language) or sales (everything else).
-$CAREERS = ['careers', 'karriere', 'empleo', 'carrières'];
+$CAREERS = ['careers', 'karriere', 'empleo', 'carrières', 'karijera'];
 $route = $type === 'newsletter' ? 'newsletter'
   : (in_array(mb_strtolower($clean('interest', 120)), $CAREERS, true) ? 'careers' : 'sales');
 $TO = $ROUTES[$route] ?? $ROUTES['default'] ?? '';

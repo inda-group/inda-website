@@ -9,12 +9,13 @@ import en from '../partials/header.en.html?raw';
 import de from '../partials/header.de.html?raw';
 import es from '../partials/header.es.html?raw';
 import fr from '../partials/header.fr.html?raw';
+import sr from '../partials/header.sr.html?raw';
 
-const { lang, path } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr'; path: string };
+const { lang, path } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr'; path: string };
 const prefix = (l: string) => (l === 'en' ? '' : `${l}/`);
 const self = `/${prefix(lang)}${path}`;
 
-let html = ({ en, de, es, fr } as Record<string, string>)[lang];
+let html = ({ en, de, es, fr, sr } as Record<string, string>)[lang];
 html = html.replace(/\{\{LANG:(\w\w)\}\}/g, (_, l) => `/${prefix(l)}${path}`);
 
 // Drawer: mark the link to this page
