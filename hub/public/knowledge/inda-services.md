@@ -5,7 +5,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 
 ## Banking — core systems, data and risk
 - **Temenos T24/Transact.** Temenos experts as a service: on-demand professionals for implementation, customisation, upgrades and ongoing support of the Temenos core banking platform.
-- **Other core banking systems.** Consultants for Oracle FLEXCUBE, Avaloq, IN2 core and iSend: implementation support, configuration and integration.
+- **Other core banking systems.** Consultants for Oracle Banking, Avaloq, IN2 core and iSend: implementation support, configuration and integration.
 - **Data migration.** Temenos data migration specialists who move data from one system or platform to another, with data integrity and minimal disruption.
 - **Temenos Data Hub.** TDH engineers for Temenos reporting, analytics and insights.
 - **Financial crime mitigation.** Experts in the Temenos FCM product family: avoiding regulatory fines, detecting fraud, reducing reputational risk.

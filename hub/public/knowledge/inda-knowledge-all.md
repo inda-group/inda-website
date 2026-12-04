@@ -100,7 +100,7 @@ INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a t
 - Temenos T24/Transact · Temenos Data Hub (TDH) · Temenos FCM
 - Project Management as a Service (the area) · PMO as a Managed Service (the offer) · UAT as a Managed Service
 - Insight (the name of the blog)
-- Oracle FLEXCUBE (never "iFlex" or "FlexCube")
+- Oracle Banking (FLEXCUBE is the old name; never "iFlex")
 - Avaloq · IN2 core · iSend
 - SAP S/4HANA, ECC, SCM, IBP, BW, BPC, SAC
 
@@ -132,7 +132,6 @@ Until INDA confirms: "partner of Temenos / SAP". "Certified Temenos talent pool"
 
 ### Leadership
 - **Ivana Jovanović** — Managing Director. Leads INDA; before that, two decades in project and programme delivery, including Temenos, Asseco SEE and Tellabs.
-- **Nemanja Živić** — IT Director. Runs INDA's IT: the systems and tools teams rely on, in-house and on client projects.
 - **Dragana Nerandžić** — Sales and partnerships. Before that, two decades in marketing leadership at Carlsberg, Beiersdorf and Telenor.
 
 ### Languages
@@ -160,7 +159,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 
 ### Banking — core systems, data and risk
 - **Temenos T24/Transact.** Temenos experts as a service: on-demand professionals for implementation, customisation, upgrades and ongoing support of the Temenos core banking platform.
-- **Other core banking systems.** Consultants for Oracle FLEXCUBE, Avaloq, IN2 core and iSend: implementation support, configuration and integration.
+- **Other core banking systems.** Consultants for Oracle Banking, Avaloq, IN2 core and iSend: implementation support, configuration and integration.
 - **Data migration.** Temenos data migration specialists who move data from one system or platform to another, with data integrity and minimal disruption.
 - **Temenos Data Hub.** TDH engineers for Temenos reporting, analytics and insights.
 - **Financial crime mitigation.** Experts in the Temenos FCM product family: avoiding regulatory fines, detecting fraud, reducing reputational risk.

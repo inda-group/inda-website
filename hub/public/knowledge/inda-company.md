@@ -15,7 +15,6 @@
 
 ## Leadership
 - **Ivana Jovanović** — Managing Director. Leads INDA; before that, two decades in project and programme delivery, including Temenos, Asseco SEE and Tellabs.
-- **Nemanja Živić** — IT Director. Runs INDA's IT: the systems and tools teams rely on, in-house and on client projects.
 - **Dragana Nerandžić** — Sales and partnerships. Before that, two decades in marketing leadership at Carlsberg, Beiersdorf and Telenor.
 
 ## Languages

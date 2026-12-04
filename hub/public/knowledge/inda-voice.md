@@ -27,7 +27,7 @@ INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a t
 - Temenos T24/Transact · Temenos Data Hub (TDH) · Temenos FCM
 - Project Management as a Service (the area) · PMO as a Managed Service (the offer) · UAT as a Managed Service
 - Insight (the name of the blog)
-- Oracle FLEXCUBE (never "iFlex" or "FlexCube")
+- Oracle Banking (FLEXCUBE is the old name; never "iFlex")
 - Avaloq · IN2 core · iSend
 - SAP S/4HANA, ECC, SCM, IBP, BW, BPC, SAC
 
