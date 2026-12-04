@@ -1,12 +1,3 @@
-Unsplash License (free commercial use). Photographers credited here.
-maritime-hero.jpg	https://unsplash.com/photos/oL3wEM0JEwQ	Albert Stoynov
-maritime-detail.jpg	https://unsplash.com/photos/MHXJ9p64Jw8	Nathan Cima
-oil-gas-hero.jpg	https://unsplash.com/photos/1f3kODRtpxQ	Anthony Maw
-oil-gas-detail.jpg	https://unsplash.com/photos/qvCvkdiHXZU	Kay Mayer
-utilities-hero.jpg	https://unsplash.com/photos/VuR4oHZ3ucc	American Public Power Assoc.
-utilities-detail.jpg	https://unsplash.com/photos/y1k79lB0oIU	Energie-portal.sk
-transport-hero.jpg	https://unsplash.com/photos/c_4eaGRDSVU	Adrian Sulyok
-transport-detail.jpg	https://unsplash.com/photos/oh0DITWoHi4	Marcin Jozwiak
-airlines-hero.jpg	https://unsplash.com/photos/R2JFJtO9al8	Nikita Pishchugin
-airlines-detail.jpg	https://unsplash.com/photos/Tl48ayMgPwE	Mantas Sinkevičius
-banking-hero.jpg, banking-detail.jpg, retail-hero.jpg, retail-detail.jpg, pharma-hero.jpg, pharma-detail.jpg	Midjourney, generated for INDA by Born Design (Dec 2026)
+All industry photos: Midjourney, generated for INDA by Born Design (Dec 2026), except:
+maritime-hero.jpg	https://unsplash.com/photos/oL3wEM0JEwQ	Albert Stoynov (Unsplash License)
+maritime-detail.jpg	https://unsplash.com/photos/MHXJ9p64Jw8	Nathan Cima (Unsplash License)
