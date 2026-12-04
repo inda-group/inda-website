@@ -61,6 +61,13 @@ def cases_html(l, slugs, similar):
     return (f' <section class="section section--surface" id="cases"> <div class="wrap"> <div class="head-row"> <div><p class="eyebrow">{u["proof"]}</p><h2>{h}</h2></div> <p class="lead">{note}</p> </div> '
             f'<div class="grid {grid} ind-cases">{arts}</div> </div> </section>')
 
+BANKING_TECH = ['Temenos T24/Transact', 'Oracle Banking', 'IN2', 'Temenos Data Hub', 'FCM', 'TPH', 'Temenos SaaS', 'Azure']
+
+def tech_html(l, slug, tech):
+    u = UI[l]; tags = ''.join(f'<li>{x}</li>' for x in tech)
+    return (f' <section class="section ind-tech"> <div class="wrap ind-tech__grid"> <figure class="ind-tech__photo"><img src="/media/industries/{slug}-detail.jpg" alt="" loading="lazy" width="1200" height="900"></figure>'
+            f' <div><p class="eyebrow">{u["tech"]}</p><h2>{u["techh"]}</h2><ul class="tags mt-2">{tags}</ul></div> </div> </section>')
+
 def quotes_tag(l, slug):
     e, c = QUOTE[l]
     return f' <Testimonials industry="{slug}" lang="{l}" eyebrow="{e}" caseLabel="{c}" />'
@@ -98,7 +105,7 @@ import Testimonials from '../../../{'../' if l != 'en' else ''}components/Testim
  <main> <section class="hero hero--dark ind-hero"> <div class="hero__media" aria-hidden="true"><img src="/media/industries/{slug}-hero.jpg" alt="" loading="eager" width="2000" height="1125"></div> <div class="wrap"> <div class="hero__inner"> <p class="eyebrow"><a href="/{pre}industries/">{F[l]["eyebrow"]}</a> · {nm}</p> <h1>{t["h1"]}</h1> <p class="lead">{t["lead"]}</p> <div class="btn-row"> <a class="btn" href="/{pre}contact/" data-book="call">{book}</a> <a class="btn btn--ghost" href="#help">{u["jump"]}</a> </div> </div> </div> </section>
  <section class="section section--surface"> <div class="wrap split"> <div><p class="eyebrow">{u["dealing"]}</p><h2>{u["obstacles"]}</h2></div> <ul class="ticks">{ch}</ul> </div> </section>
  <section class="section" id="help" style="scroll-margin-top:110px"> <div class="wrap"> <p class="eyebrow">{u["help"]}</p> <h2>{u["helph"]}</h2> <div class="grid grid-2 mt-3">{cards}</div> </div> </section>
- <section class="section ind-tech"> <div class="wrap ind-tech__grid"> <figure class="ind-tech__photo"><img src="/media/industries/{slug}-detail.jpg" alt="" loading="lazy" width="1200" height="900"></figure> <div><p class="eyebrow">{u["tech"]}</p><h2>{u["techh"]}</h2><ul class="tags mt-2">{tags}</ul></div> </div> </section>
+{tech_html(l, slug, d["tech"])}
 {cases_html(l, d["cases"], d["similar"])}
 {quotes_tag(l, slug)}
 {others_html(l, slug)}
@@ -118,6 +125,7 @@ for l in LANGS:
     s = rd(src)
     if 'http-equiv="refresh"' in s:   # already converted: start from the generated banking page
         s = rd(f'{PAGES}/{pre}industries/banking/index.astro')
+        s = re.sub(r' <section class="section ind-tech">[\s\S]*?(?= <section class="cta-band">)', ' ', s)
         s = re.sub(r' <section class="section section--surface" id="cases">[\s\S]*?(?= <section class="cta-band">)', ' ', s)
         s = s.replace("import Testimonials", "//import Testimonials")
     else:
@@ -127,7 +135,7 @@ for l in LANGS:
     s = re.sub(r"(import Layout from '[^']*';)\n(//)?import Testimonials from '[^']*';", r'\1', s)
     up = '../../../' + ('../' if l != 'en' else '')
     s = s.replace(f"import Layout from '{up}layouts/Layout.astro';", f"import Layout from '{up}layouts/Layout.astro';\nimport Testimonials from '{up}components/Testimonials.astro';")
-    extra = cases_html(l, BANKING_CASES, False) + '\n' + quotes_tag(l, 'banking') + '\n' + others_html(l, 'banking') + '\n'
+    extra = tech_html(l, 'banking', BANKING_TECH) + '\n' + cases_html(l, BANKING_CASES, False) + '\n' + quotes_tag(l, 'banking') + '\n' + others_html(l, 'banking') + '\n'
     s = s.replace(' <section class="cta-band">', extra + ' <section class="cta-band">', 1)
     wr(f'{PAGES}/{pre}industries/banking/index.astro', s)
     # old address: redirect stub
