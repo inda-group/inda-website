@@ -9354,3 +9354,52 @@ html[data-theme="dark"] .contact-quick a {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+
+/* Home: the four service lines, side by side. */
+.svc-lines .card {
+  display: flex;
+  flex-direction: column;
+}
+.svc-lines .card p {
+  flex: 0 0 auto;
+}
+.svc-line__items {
+  list-style: none;
+  margin: 4px 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.svc-line__items li {
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.svc-lines .card .card__more {
+  margin-top: auto;
+}
+.svc-products {
+  margin: 28px 0 0;
+  color: var(--muted);
+}
+.svc-products span {
+  margin-right: 6px;
+}
+.svc-products a {
+  color: var(--ink);
+  font-weight: 500;
+}
+.svc-products + .btn-row {
+  margin-top: 28px;
+}
+html[data-theme="dark"] .svc-line__items li {
+  border-color: #ffffff24;
+}
+html[data-theme="dark"] .svc-products a {
+  color: #fff;
+}
