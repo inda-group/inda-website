@@ -87,7 +87,7 @@ Banks and financial institutions first: heads of core banking, programme directo
 INDA Group provides Temenos and core banking specialists, testing and programme leadership to banks and financial institutions across Europe, the Middle East and Africa, from Belgrade.
 
 **One paragraph**
-INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a team that brings 15+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
+INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a team that brings 10+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
 
 ### Tone
 - Plain, specific, calm. Short sentences.
@@ -120,7 +120,7 @@ Until INDA confirms: "partner of Temenos / SAP". "Certified Temenos talent pool"
 ### Legal
 - Name: Inda Group d.o.o. (trading as INDA Group)
 - Founded: 28 July 2015, Belgrade, Serbia
-- Experience: the team brings 15+ years of international project experience
+- Experience: the team brings 10+ years of international project experience
 - Figures used on the site: 45+ clients, 150+ projects delivered, 30+ countries
 - Registration no. (MB): 21124257
 - VAT / tax no. (PIB): 109084095
@@ -172,7 +172,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 
 ### Why INDA
 - Certified Temenos talent pool, with delivery records across multiple banks.
-- 15+ years of international project experience; 45+ clients, 150+ projects, 30+ countries.
+- 10+ years of international project experience; 45+ clients, 150+ projects, 30+ countries.
 - Flexible models: staff augmentation, project teams or managed service.
 - Faster start: shorter lead times than hiring.
 - Cost-effective and scalable, from Belgrade, in the client's time zone.

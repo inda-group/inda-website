@@ -9265,3 +9265,83 @@ html[data-theme="dark"] .rcard.is-active .rcard__list li {
     transition: none;
   }
 }
+
+/* Header: a plain Contact link beside the call button, so email and phone are one click away. */
+.header-contact {
+  font-size: 15px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 4px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.header-contact:hover,
+.header-contact:focus-visible {
+  color: var(--accent);
+}
+@media (max-width: 1180px) {
+  .header-contact {
+    display: none;
+  }
+}
+
+/* Contact page: direct email, phone and address, before the form. */
+.contact-quick {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.contact-quick a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  background: var(--paper, #fff);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.contact-quick a:hover,
+.contact-quick a:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px #0d0e1214;
+}
+.contact-quick__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact-quick__value {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.contact-quick__note {
+  font-size: 14px;
+  color: var(--muted);
+}
+.contact-quick__form {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+html[data-theme="dark"] .contact-quick a {
+  background: #ffffff08;
+  border-color: #ffffff1f;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .contact-quick {
+    grid-template-columns: 1fr;
+  }
+}

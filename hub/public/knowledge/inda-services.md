@@ -20,7 +20,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 
 ## Why INDA
 - Certified Temenos talent pool, with delivery records across multiple banks.
-- 15+ years of international project experience; 45+ clients, 150+ projects, 30+ countries.
+- 10+ years of international project experience; 45+ clients, 150+ projects, 30+ countries.
 - Flexible models: staff augmentation, project teams or managed service.
 - Faster start: shorter lead times than hiring.
 - Cost-effective and scalable, from Belgrade, in the client's time zone.

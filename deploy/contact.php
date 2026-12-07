@@ -90,7 +90,8 @@ if ($type === 'newsletter') {
   $body .= "Email:     $email\n";
   $body .= "Phone:     " . $clean('phone') . "\n";
   $body .= "Interest:  " . $clean('interest') . "\n";
-  $body .= ($booking ? "Preferred: " : "Start:     ") . $clean('start') . "\n\n";
+  $body .= $booking ? "Preferred: " . $clean('start') . "\n" : "";
+  $body .= "Country:   " . $clean('country') . "\n\n";
   $body .= "Message:\n$message\n\n";
   $body .= "Consent given: yes\nTime: " . date('c') . "\n";
   $back = 'sent=1';

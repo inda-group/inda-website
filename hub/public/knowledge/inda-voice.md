@@ -14,7 +14,7 @@ Banks and financial institutions first: heads of core banking, programme directo
 INDA Group provides Temenos and core banking specialists, testing and programme leadership to banks and financial institutions across Europe, the Middle East and Africa, from Belgrade.
 
 **One paragraph**
-INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a team that brings 15+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
+INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a team that brings 10+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
 
 ## Tone
 - Plain, specific, calm. Short sentences.
