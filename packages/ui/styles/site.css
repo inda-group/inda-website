@@ -9403,3 +9403,17 @@ html[data-theme="dark"] .svc-line__items li {
 html[data-theme="dark"] .svc-products a {
   color: #fff;
 }
+
+/* Regions map: new markets (Middle East, Africa) as an outlined marker, softer on the globe */
+.l-ex {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  opacity: 0.7;
+}
+.rcard__text {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.regions-map--globe .rcard__text {
+  color: var(--on-dark-muted);
+}
