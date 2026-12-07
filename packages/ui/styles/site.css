@@ -9451,3 +9451,8 @@ html[data-theme="dark"] .svc-products a {
 @media (max-width: 1100px) {
   .why .why__list li, .why .why__list li + li, .why .why__list li:nth-child(2n) { padding: 22px 0 24px; border-left: 0; border-bottom: 0; }
 }
+
+/* Header: Customer Portal login link */
+.header-portal { display: inline-flex; align-items: center; gap: 6px; }
+.header-portal svg { flex: none; opacity: .8; }
+@media (max-width: 1360px) { .header-portal { display: none; } }
