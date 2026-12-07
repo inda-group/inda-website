@@ -9345,3 +9345,12 @@ html[data-theme="dark"] .contact-quick a {
     grid-template-columns: 1fr;
   }
 }
+.site-header[data-tone="dark"] .header-contact {
+  color: var(--on-dark);
+}
+.site-header[data-tone="dark"] .header-contact:hover,
+.site-header[data-tone="dark"] .header-contact:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
