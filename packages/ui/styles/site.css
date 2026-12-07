@@ -9477,3 +9477,7 @@ html[data-theme="dark"] .svc-products a {
 .site-header .header-actions .menu-toggle:hover { border-color: transparent; background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .site-header[data-tone="dark"] .header-actions .lang__btn:hover,
 .site-header[data-tone="dark"] .header-actions .menu-toggle:hover { background: color-mix(in srgb, var(--on-dark) 12%, transparent); }
+
+/* Track record: a static country list (no region selection) */
+.rcard--static { cursor: default; }
+.rcard--static:hover { transform: none; }
