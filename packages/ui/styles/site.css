@@ -9423,3 +9423,6 @@ html[data-theme="dark"] .svc-products a {
 @media (min-width: 900px) {
   .hero--mark .hero__inner .eyebrow { white-space: nowrap; width: max-content; max-width: none; }
 }
+
+/* Home hero: longer headline set a little smaller */
+.hero--mark h1.h1--long { font-size: clamp(40px, 4.7vw, 68px); }
