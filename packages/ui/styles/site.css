@@ -9440,3 +9440,14 @@ html[data-theme="dark"] .svc-products a {
   }
   .hero--mark .hero-mark__stage > .hero-mark__grid { padding-top: 32px; }
 }
+
+/* What we bring to a partnership: full-width colour bars, stronger titles (brochure style) */
+.why .why__list { border-top: 0; gap: 0 24px; }
+.why .why__list li, .why .why__list li + li { border-left: 0; padding: 22px 0 8px; border-top: 4px solid var(--accent-2); }
+.why .why__list li:nth-child(5n+2), .why .why__list li:nth-child(5n+5) { border-top-color: var(--ink); }
+.why .why__list li:nth-child(5n+3) { border-top-color: #A6FF00; }
+.why .why__list li:before { display: none; }
+.why .why__list strong { font-weight: 600; font-size: 20px; }
+@media (max-width: 1100px) {
+  .why .why__list li, .why .why__list li + li, .why .why__list li:nth-child(2n) { padding: 22px 0 24px; border-left: 0; border-bottom: 0; }
+}
