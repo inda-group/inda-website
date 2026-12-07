@@ -9462,3 +9462,9 @@ html[data-theme="dark"] .svc-products a {
 .header-contact:hover, .header-contact:focus-visible { color: var(--ink); }
 .site-header[data-tone="dark"] .header-contact { color: color-mix(in srgb, var(--on-dark) 70%, transparent); }
 .site-header[data-tone="dark"] .header-contact:hover, .site-header[data-tone="dark"] .header-contact:focus-visible { color: var(--on-dark); }
+
+/* Header: user icon next to the menu button, opens the Customer Portal */
+.header-user { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); border-radius: var(--radius); }
+.header-user:hover, .header-user:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.site-header[data-tone="dark"] .header-user { color: color-mix(in srgb, var(--on-dark) 75%, transparent); }
+.site-header[data-tone="dark"] .header-user:hover { color: var(--on-dark); }
