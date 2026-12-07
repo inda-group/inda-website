@@ -9417,3 +9417,9 @@ html[data-theme="dark"] .svc-products a {
 .regions-map--globe .rcard__text {
   color: var(--on-dark-muted);
 }
+
+/* Home hero eyebrow: break only between items; one line on wider screens */
+.hero__inner .eyebrow .nw { white-space: nowrap; }
+@media (min-width: 900px) {
+  .hero--mark .hero__inner .eyebrow { white-space: nowrap; width: max-content; max-width: none; }
+}
