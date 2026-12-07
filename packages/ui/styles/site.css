@@ -9429,3 +9429,14 @@ html[data-theme="dark"] .svc-products a {
 @media (min-width: 1000px) {
   .hero--mark .hero__inner:has(> h1.h1--long) { width: min(660px, 52vw); max-width: none; }
 }
+
+/* Home hero on mobile: portraits above the text */
+@media (max-width: 980px) {
+  .hero--mark .hero-mark__stage { display: flex; flex-direction: column; }
+  .hero--mark .hero-mark__stage > .hero-portraits {
+    order: -1;
+    width: min(260px, 64vw);
+    margin: calc(var(--hh, 88px) + 16px) auto 36px;
+  }
+  .hero--mark .hero-mark__stage > .hero-mark__grid { padding-top: 32px; }
+}
