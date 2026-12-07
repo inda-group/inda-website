@@ -9468,3 +9468,12 @@ html[data-theme="dark"] .svc-products a {
 .header-user:hover, .header-user:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .site-header[data-tone="dark"] .header-user { color: color-mix(in srgb, var(--on-dark) 75%, transparent); }
 .site-header[data-tone="dark"] .header-user:hover { color: var(--on-dark); }
+
+/* Header: no boxes around language, user and menu; Book a call is the only framed element */
+.site-header .header-actions .lang__btn,
+.site-header .header-actions .menu-toggle { border-color: transparent; background: transparent; box-shadow: none; }
+.site-header .header-actions .lang__btn:hover,
+.site-header .header-actions .lang.is-open .lang__btn,
+.site-header .header-actions .menu-toggle:hover { border-color: transparent; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.site-header[data-tone="dark"] .header-actions .lang__btn:hover,
+.site-header[data-tone="dark"] .header-actions .menu-toggle:hover { background: color-mix(in srgb, var(--on-dark) 12%, transparent); }
