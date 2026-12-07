@@ -9456,3 +9456,9 @@ html[data-theme="dark"] .svc-products a {
 .header-portal { display: inline-flex; align-items: center; gap: 6px; }
 .header-portal svg { flex: none; opacity: .8; }
 @media (max-width: 1360px) { .header-portal { display: none; } }
+
+/* Header utility links (Customer Portal, Contact): quieter, same voice as the main nav */
+.header-contact { font-family: var(--font-head); font-weight: 400; font-size: 15px; color: var(--muted); }
+.header-contact:hover, .header-contact:focus-visible { color: var(--ink); }
+.site-header[data-tone="dark"] .header-contact { color: color-mix(in srgb, var(--on-dark) 70%, transparent); }
+.site-header[data-tone="dark"] .header-contact:hover, .site-header[data-tone="dark"] .header-contact:focus-visible { color: var(--on-dark); }
