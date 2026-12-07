@@ -9425,4 +9425,7 @@ html[data-theme="dark"] .svc-products a {
 }
 
 /* Home hero: longer headline set a little smaller */
-.hero--mark h1.h1--long { font-size: clamp(40px, 4.7vw, 68px); }
+.hero--mark h1.h1--long { font-size: clamp(36px, 4.4vw, 64px); overflow-wrap: normal; hyphens: manual; -webkit-hyphens: manual; }
+@media (min-width: 1000px) {
+  .hero--mark .hero__inner:has(> h1.h1--long) { width: min(660px, 52vw); max-width: none; }
+}
