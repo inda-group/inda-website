@@ -26,7 +26,7 @@ Banks and enterprises, primarily across Europe (16 countries so far). The Middle
 - Email: info@inda-group.com (marketing@inda-group.com for newsletter, analytics and social accounts)
 - Phone: +381 11 454 8792
 - LinkedIn: https://www.linkedin.com/company/inda-group-doo/
-- Instagram and Xing: links to follow.
+- X and Instagram: links to follow.
 
 ## Not yet confirmed (do not publish)
 Client names (INDA has no permission to name clients or vendors), partner status with Temenos or SAP, headcount. The three cases on the site are anonymous examples until INDA confirms them.

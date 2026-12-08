@@ -4925,8 +4925,8 @@ html[data-theme="dark"] .globe-glass .reeded {
 .hub-ch__item--linkedin .hub-ch__icon {
   background: #0a66c2;
 }
-.hub-ch__item--xing .hub-ch__icon {
-  background: #006567;
+.hub-ch__item--x .hub-ch__icon {
+  background: #0d0e12;
 }
 .hub-ch__item--instagram .hub-ch__icon {
   background: #0d0e12;
@@ -9481,3 +9481,9 @@ html[data-theme="dark"] .svc-products a {
 /* Track record: a static country list (no region selection) */
 .rcard--static { cursor: default; }
 .rcard--static:hover { transform: none; }
+
+/* Hub library: small preview left of each title */
+.lib-t { display: flex; align-items: center; gap: 14px; }
+.lib-thumb { flex: none; width: 56px; height: 44px; object-fit: contain; background: var(--surface, #F2F4F4); border: 1px solid var(--line); border-radius: 2px; }
+.lib-thumb--none { display: inline-block; }
+.lib-row--head > span:first-child { padding-left: 70px; }

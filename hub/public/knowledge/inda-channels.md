@@ -6,7 +6,7 @@
 - To change something: send the page link, what to change, and the new text or image. Changes go live after review, usually within two working days.
 
 ## Social media
-- LinkedIn first (company page), then Instagram and Xing.
+- LinkedIn first (company page), then X; Instagram optional.
 - Image sizes: LinkedIn post 1200 × 1200 or 1200 × 1500, link image 1200 × 627; Instagram 1080 × 1350, story 1080 × 1920.
 - Use the brand and voice files. One message per post; name the service and the bank's problem.
 
