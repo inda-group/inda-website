@@ -6,5 +6,6 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /hub/
 Disallow: /dev/
+Disallow: /card/
 
 Sitemap: https://inda-group.com/sitemap.xml

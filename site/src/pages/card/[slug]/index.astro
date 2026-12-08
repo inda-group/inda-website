@@ -1,0 +1,70 @@
+---
+// Digital business card: /card/<slug>/ — opened from the QR code on the printed card.
+// Not indexed, not in the sitemap. People are listed in src/data/cards.json.
+import cards from '../../../data/cards.json';
+import { ORG } from '../../../data/card-org.mjs';
+import logo from '../../../../../packages/ui/brand/classic-logo.svg?raw';
+
+export function getStaticPaths() {
+  return cards.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: (typeof cards)[number] };
+const name = `${c.first} ${c.last}`;
+const tel = (n: string) => 'tel:' + n.replace(/\s/g, '');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{name} · INDA Group</title>
+<meta name="description" content={`${name}, ${c.title} at INDA Group. Save the contact to your phone.`}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D0E12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+<style is:global>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0D0E12;color:#F0EEE9;font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;display:flex;justify-content:center}
+  main{width:min(440px,100%);padding:40px 24px 32px;display:flex;flex-direction:column;min-height:100vh}
+  .logo svg{width:150px;height:auto}
+  .logo svg g{fill:#fff}
+  .who{margin:56px 0 32px}
+  .role{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#00AEEF;margin:0 0 12px}
+  h1{font:300 40px/1.05 "Host Grotesk",sans-serif;letter-spacing:-.02em;margin:0;color:#fff}
+  .co{margin:12px 0 0;color:#a9adb8}
+  .save{display:block;text-align:center;padding:16px;border-radius:2px;background:#00AEEF;color:#0D0E12;font-weight:500;text-decoration:none;font-size:17px}
+  .save:active{opacity:.85}
+  ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #2a2e37}
+  li a{display:flex;justify-content:space-between;gap:16px;padding:16px 2px;border-bottom:1px solid #2a2e37;color:#F0EEE9;text-decoration:none}
+  li a span{color:#a9adb8;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+  li a b{font-weight:400;text-align:right}
+  footer{margin-top:auto;padding-top:40px;font-size:13px;color:#a9adb8}
+  footer a{color:#a9adb8}
+  .bar{height:4px;background:linear-gradient(90deg,#00AEEF 33%,#6D6E70 33% 66%,#A6CE38 66%);margin-bottom:16px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" aria-label="INDA Group home" set:html={logo}></a>
+  <div class="who">
+    <p class="role">{c.title}</p>
+    <h1>{c.first}<br>{c.last}</h1>
+    <p class="co">INDA Group · Belgrade</p>
+  </div>
+  <a class="save" href={`/card/${c.slug}/contact.vcf`} download={`${c.slug}.vcf`}>Save contact</a>
+  <ul>
+    {c.phones.map((p) => <li><a href={tel(p.number)}><span>{p.label}</span><b>{p.number}</b></a></li>)}
+    <li><a href={`mailto:${c.email}`}><span>Email</span><b>{c.email}</b></a></li>
+    <li><a href="/"><span>Web</span><b>inda-group.com</b></a></li>
+    <li><a href={c.linkedin || ORG.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span><b>{c.linkedin ? name : 'INDA Group'}</b></a></li>
+  </ul>
+  <footer>
+    <div class="bar"></div>
+    {ORG.name} · {ORG.street}, {ORG.zip} {ORG.city}, {ORG.country}<br>
+    <a href="/privacy/">Privacy policy</a>
+  </footer>
+</main>
+</body>
+</html>

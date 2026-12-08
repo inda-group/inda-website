@@ -36,6 +36,7 @@ DirectoryIndex index.html index.php
 ErrorDocument 404 /404.php
 AddType "text/markdown; charset=utf-8" .md
 AddType "text/plain; charset=utf-8" .txt
+AddType "text/vcard; charset=utf-8" .vcf
 RewriteEngine On
 RewriteBase /
 # HTTPS and one host name (no www), so search engines see one address per page

@@ -101,6 +101,29 @@ if ($type === 'newsletter') {
 $headers = "From: $SITE <$FROM>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $ok = mail($TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, "-f$FROM");
 if (!$ok) { fail(500, 'Sorry, the message could not be sent. Please email us directly.'); }
+
+// Thank-you email to the visitor (contact requests only; newsletter sign-ups get Brevo's confirmation instead).
+// Fixed text only, nothing the visitor typed, so the form cannot be used to send someone else arbitrary content.
+// Replies go to the team that received the request.
+if ($type === 'contact') {
+  $L = in_array($_POST['lang'] ?? '', ['en', 'de', 'es', 'fr', 'sr'], true) ? $_POST['lang'] : 'en';
+  $T = [
+    'en' => ['Thank you for contacting INDA Group',
+      "Hello,\n\nThank you for contacting INDA Group. We have received your request and will reply within one working day.\n\nIf you want to add something, simply reply to this email.\n\nKind regards,\nINDA Group"],
+    'de' => ['Vielen Dank für Ihre Anfrage an INDA Group',
+      "Guten Tag,\n\nvielen Dank für Ihre Anfrage an INDA Group. Wir haben sie erhalten und antworten Ihnen innerhalb eines Arbeitstages.\n\nWenn Sie etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.\n\nFreundliche Grüße\nINDA Group"],
+    'es' => ['Gracias por contactar con INDA Group',
+      "Hola:\n\nGracias por contactar con INDA Group. Hemos recibido su solicitud y le responderemos en un día laborable.\n\nSi desea añadir algo, basta con responder a este correo.\n\nUn saludo,\nINDA Group"],
+    'fr' => ['Merci d’avoir contacté INDA Group',
+      "Bonjour,\n\nMerci d’avoir contacté INDA Group. Nous avons bien reçu votre demande et vous répondrons sous un jour ouvré.\n\nPour ajouter une information, il suffit de répondre à cet e-mail.\n\nCordialement,\nINDA Group"],
+    'sr' => ['Hvala što ste kontaktirali INDA Group',
+      "Poštovani,\n\nhvala što ste kontaktirali INDA Group. Primili smo vaš upit i odgovorićemo vam u roku od jednog radnog dana.\n\nAko želite nešto da dodate, samo odgovorite na ovaj mejl.\n\nSrdačan pozdrav,\nINDA Group"],
+  ][$L];
+  $foot = "\n\n--\nInda Group d.o.o. · Miloja Đaka 35, 11000 Belgrade, Serbia\n+381 11 454 8792 · https://inda-group.com/\n";
+  $h = "From: INDA Group <$FROM>\r\nReply-To: $TO\r\nContent-Type: text/plain; charset=UTF-8\r\nAuto-Submitted: auto-replied\r\n";
+  @mail($email, '=?UTF-8?B?' . base64_encode($T[0]) . '?=', $T[1] . $foot, $h, "-f$FROM");
+}
+
 // Send the visitor back to the page they came from (works on staging subfolders too).
 $ref = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '/contact/';
 done_ok($ref . '?' . $back);

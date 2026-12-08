@@ -57,5 +57,13 @@ if (existsSync(join(OUT, '_private/brevo-config.php'))) {
   check('brevo-config.php returns an array with api_key', /'api_key' => '[^']+'/.test(read('_private/brevo-config.php')));
 }
 
+// Digital business cards
+for (const c of JSON.parse(readFileSync('site/src/data/cards.json', 'utf8'))) {
+  const v = existsSync(join(OUT, `card/${c.slug}/contact.vcf`)) ? read(`card/${c.slug}/contact.vcf`) : '';
+  check(`card ${c.slug}: page noindex + vCard`, /noindex/.test(read(`card/${c.slug}/index.html`)) && /^BEGIN:VCARD\r\nVERSION:3\.0/.test(v) && /END:VCARD/.test(v));
+}
+check('cards not in the sitemap', !/\/card\//.test(read('sitemap.xml')));
+check('contact.php sends a thank-you email', /Thank you for contacting INDA Group/.test(read('contact.php')));
+
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nAll agent-readiness checks passed.');

@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "dragana-nerandzic",
+    "first": "Dragana",
+    "last": "Nerandžić",
+    "title": "Regional Sales & Marketing Manager",
+    "email": "dnerandzic@inda-group.com",
+    "phones": [
+      { "label": "Mobile", "type": "CELL", "number": "+381 65 506 2071" },
+      { "label": "Office", "type": "WORK", "number": "+381 11 2406 864" }
+    ],
+    "linkedin": ""
+  },
+  {
+    "slug": "ivana-jovanovic",
+    "first": "Ivana",
+    "last": "Jovanović",
+    "title": "Managing Director",
+    "email": "ijovanovic@inda-group.com",
+    "phones": [
+      { "label": "Office", "type": "WORK", "number": "+381 11 454 8792" }
+    ],
+    "linkedin": ""
+  }
+]

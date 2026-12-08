@@ -1,0 +1,11 @@
+// Company details shared by all digital business cards (/card/<slug>/).
+export const ORG = {
+  name: 'Inda Group d.o.o.',
+  street: 'Miloja Đaka 35',
+  city: 'Belgrade',
+  zip: '11000',
+  country: 'Serbia',
+  url: 'https://inda-group.com/',
+  phone: '+381 11 454 8792',
+  linkedin: 'https://www.linkedin.com/company/inda-group-doo/',
+};

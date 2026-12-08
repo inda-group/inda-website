@@ -13,7 +13,7 @@ export default function sitemap() {
         const today = new Date().toISOString().slice(0, 10);
         const urls = pages
           .map((p) => p.pathname)
-          .filter((p) => !/(^|\/)(404|index-2)\/?$/.test(p) && !p.startsWith('404'))
+          .filter((p) => !/(^|\/)(404|index-2)\/?$/.test(p) && !p.startsWith('404') && !p.startsWith('card/'))
           .filter((p) => {
             try {
               const html = readFileSync(`${out}${p}index.html`, 'utf8');
