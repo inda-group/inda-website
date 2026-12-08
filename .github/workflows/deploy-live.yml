@@ -103,7 +103,9 @@ jobs:
           HUB: ${{ inputs.hub && '1' || '' }}
           HUB_USER: ${{ secrets.HUB_USER }}
           HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
-        run: node scripts/build-live.mjs
+        run: |
+          node scripts/build-live.mjs
+          node scripts/test-agentic.mjs
 
       - name: Back up the current site
         env:
@@ -151,6 +153,15 @@ jobs:
             C=$(curl -s -o /dev/null -w '%{http_code}' "$U"); echo "$C $U"
           done
           curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://inda-group.com/consulting.html
+          # Agents: Markdown on Accept: text/markdown, HTML for browsers, Markdown 404
+          H=$(curl -sS -D - -o /tmp/md -H 'Accept: text/markdown' https://inda-group.com/)
+          echo "$H" | grep -i '^content-type' ; echo "$H" | grep -i '^vary'
+          echo "$H" | grep -qi '^content-type: text/markdown' || { echo "::error::Home page does not answer Markdown"; exit 1; }
+          echo "$H" | grep -qi '^vary:.*accept\b' || { echo "::error::Vary: Accept missing"; exit 1; }
+          curl -sS -o /dev/null -w '%{http_code} %{content_type} (HTML expected)\n' -H 'Accept: text/html' https://inda-group.com/
+          curl -sS -o /dev/null -w '%{http_code} %{content_type} (404 Markdown expected)\n' -H 'Accept: text/markdown' https://inda-group.com/__agent-404-check
+          curl -sS -o /dev/null -w '%{http_code} %{content_type} llms.txt\n' https://inda-group.com/llms.txt
+          curl -sS -o /dev/null -w '%{http_code} portal\n' https://inda-group.com/portal/
           # Hub must ask for a password (401), never be open
           if [ "${{ inputs.hub }}" = "true" ]; then
             C=$(curl -s -o /dev/null -w '%{http_code}' https://inda-group.com/hub/); echo "$C https://inda-group.com/hub/ (expect 401)"

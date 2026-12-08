@@ -33,7 +33,9 @@ writeFileSync('out/live/.htaccess', `
 # The server also hosts /portal/ (PHP Customer Portal), /Dokumentacija/ and /dev/: left as they are.
 Options -Indexes
 DirectoryIndex index.html index.php
-ErrorDocument 404 /404.html
+ErrorDocument 404 /404.php
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
 RewriteEngine On
 RewriteBase /
 # HTTPS and one host name (no www), so search engines see one address per page
@@ -44,10 +46,26 @@ RewriteRule ^ https://inda-group.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?] [NC]
 RewriteRule ^index\\.html$ / [R=301,L]
 ${redirects}
+# Markdown for agents: "Accept: text/markdown" (without text/html) gets the page's index.md
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.md -f
+RewriteRule ^(.*/)?$ $1index.md [L]
 <Files ".ftp-deploy-sync-state.json">
   Require all denied
 </Files>
 <IfModule mod_headers.c>
+  # Pages exist as HTML and Markdown: caches must key on Accept
+  <FilesMatch "\\.(html|md)$">
+    Header merge Vary Accept
+  </FilesMatch>
+  # Agent discovery on the home page (RFC 8288)
+  <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain"'
+    Header append Link '</index.md>; rel="alternate"; type="text/markdown"'
+    Header append Link '</sitemap.xml>; rel="sitemap"; type="application/xml"'
+  </If>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\\.html$">
@@ -63,6 +81,20 @@ if (!existsSync('out/live/robots.txt')) throw new Error('robots.txt missing from
 if (!existsSync('out/live/sitemap.xml')) throw new Error('sitemap.xml was not generated');
 const index = readFileSync('out/live/index.html', 'utf8');
 if (/name="robots" content="noindex/.test(index)) throw new Error('Live build still has noindex.');
+
+// 404 with a Markdown body for agents (Accept: text/markdown), the HTML page for everyone else
+writeFileSync('out/live/404.php', `<?php
+http_response_code(404);
+header('Vary: Accept');
+$a = $_SERVER['HTTP_ACCEPT'] ?? '';
+if (stripos($a, 'text/markdown') !== false && stripos($a, 'text/html') === false) {
+  header('Content-Type: text/markdown; charset=utf-8');
+  readfile(__DIR__ . '/404.md');
+} else {
+  header('Content-Type: text/html; charset=utf-8');
+  readfile(__DIR__ . '/404.html');
+}
+`);
 
 writeFileSync('out/live/contact.php', readFileSync('deploy/contact.php', 'utf8')
   .replaceAll('{{SITE}}', 'inda-group.com')

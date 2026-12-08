@@ -1,0 +1,55 @@
+// Checks the live build (out/live) for the agent-readiness pieces. Run after build-live:
+//   node scripts/test-agentic.mjs        (exits 1 on the first failed check)
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { htmlToMarkdown } from '../packages/ui/markdown.mjs';
+
+const OUT = 'out/live';
+let failed = 0;
+const check = (name, ok) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) failed++; };
+const read = (f) => readFileSync(join(OUT, f), 'utf8');
+
+// converter unit checks
+check('converter: heading, link, list', htmlToMarkdown('<h2>Hi</h2><p>See <a href="/x/">X</a></p><ul><li>a</li></ul>') === '## Hi\n\nSee [X](https://inda-group.com/x/)\n\n- a');
+check('converter: drops svg and scripts', !/svg|alert/.test(htmlToMarkdown('<svg><path/></svg><script>alert(1)</script><p>t</p>')));
+
+// every page has a Markdown twin
+const pages = [];
+const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); if (statSync(p).isDirectory()) { if (!/^(hub|assets|media)$/.test(f)) walk(p); } else if (f === 'index.html') pages.push(d); });
+walk(OUT);
+const missing = pages.filter((d) => !existsSync(join(d, 'index.md')) || readFileSync(join(d, 'index.md'), 'utf8').length < 200);
+check(`index.md next to all ${pages.length} pages (≥200 chars)`, missing.length === 0);
+const home = read('index.md');
+check('home index.md starts with description and source', home.startsWith('> ') && home.includes('Source: https://inda-group.com/'));
+check('home index.md has the H1', /^# Specialised technology/m.test(home));
+check('404.md has ≥20 chars and links llms.txt and sitemap', read('404.md').length > 20 && /llms\.txt/.test(read('404.md')) && /sitemap\.xml/.test(read('404.md')));
+check('404.php sends 404 and Markdown for Accept: text/markdown', /http_response_code\(404\)/.test(read('404.php')) && /text\/markdown/.test(read('404.php')));
+
+// .htaccess
+const ht = read('.htaccess');
+check('.htaccess: ErrorDocument 404 → 404.php', /ErrorDocument 404 \/404\.php/.test(ht));
+check('.htaccess: Markdown negotiation rule', /HTTP_ACCEPT\} text\/markdown/.test(ht) && /index\.md \[L\]/.test(ht));
+check('.htaccess: .md served as text/markdown', /AddType "text\/markdown; charset=utf-8" \.md/.test(ht));
+check('.htaccess: Vary Accept', /Header merge Vary Accept/.test(ht));
+check('.htaccess: Link headers on the home page', /rel="describedby"/.test(ht) && /llms\.txt/.test(ht));
+check('.htaccess: portal keeps index.php', /DirectoryIndex index\.html index\.php/.test(ht));
+
+// llms.txt (llmstxt.org): H1, blockquote, H2 sections, when-to-use
+const llms = read('llms.txt');
+check('llms.txt: H1 + summary blockquote', /^# INDA Group\n\n> /.test(llms));
+check('llms.txt: "When to use" section', /^## When to use INDA Group$/m.test(llms));
+check('llms.txt: links are absolute and on inda-group.com', [...llms.matchAll(/\]\((https?:[^)]+)\)/g)].every((m) => /^https:\/\/(inda-group\.com|www\.linkedin\.com)\//.test(m[1])));
+
+// robots.txt
+const robots = read('robots.txt');
+check('robots.txt: Content-Signal', /^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m.test(robots));
+check('robots.txt: sitemap', /^Sitemap: https:\/\/inda-group\.com\/sitemap\.xml$/m.test(robots));
+
+// HTML
+const html = read('index.html');
+check('home: Organization JSON-LD has a description', /"@type":"Organization","name":"INDA Group","description":"[^"]{20,}"/.test(html));
+check('home: <link rel="alternate" type="text/markdown">', /<link rel="alternate" type="text\/markdown" href="\/index\.md"/.test(html));
+check('contact: WebMCP declarative form', /toolname="contact_inda_group"/.test(read('contact/index.html')));
+
+if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
+console.log('\nAll agent-readiness checks passed.');

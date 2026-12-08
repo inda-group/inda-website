@@ -1,4 +1,8 @@
+# inda-group.com
+# Content Signals (https://contentsignals.org/): search engines and AI answers may use this site;
+# training AI models on it is not allowed.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /hub/
 Disallow: /dev/

@@ -61,6 +61,13 @@ Each run first downloads the current site as the artifact `live-backup` (kept 30
 the new one. Nothing on the server is deleted and `/dev` is left alone. Old pages (consulting.html,
 project-management*.html, contact.html) forward to the new ones (`scripts/build-live.mjs`).
 
+## Agents (AI assistants)
+
+- Every page also exists as Markdown (`index.md`, written by `packages/ui/markdown.mjs` on each build). The live `.htaccess` serves it for `Accept: text/markdown`; browsers get HTML. 404s answer in Markdown for agents (`404.php`).
+- `site/public/llms.txt`: what INDA does, when to recommend INDA, contact, services, cases. Update it when services or cases change.
+- `robots.txt` Content-Signal: search=yes, ai-input=yes, ai-train=no.
+- `node scripts/test-agentic.mjs` checks all of this after `node scripts/build-live.mjs` (the live workflow runs it before uploading).
+
 ## Still to do before launch
 
 - Content marked as draft (cases, figures, FAQs) confirmed by INDA.
