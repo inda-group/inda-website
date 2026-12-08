@@ -1,0 +1,21 @@
+{
+  "name": "Ivana Jovanović · INDA Group",
+  "short_name": "Ivana · INDA",
+  "start_url": "/card/ivana-jovanovic/",
+  "scope": "/card/ivana-jovanovic/",
+  "display": "standalone",
+  "background_color": "#0D0E12",
+  "theme_color": "#0D0E12",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
