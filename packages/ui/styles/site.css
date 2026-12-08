@@ -9617,3 +9617,6 @@ html[data-theme="dark"] .svc-products a {
 }
 .case3-facts__map { color: color-mix(in srgb, var(--ink) 45%, transparent); }
 .case3-more .case2 { background: var(--paper); }
+/* engagement-model tabs: keep clear of the rule below */
+.model-jump { margin-bottom: 40px; }
+@media (max-width: 700px) { .model-jump { margin-bottom: 28px; } }
