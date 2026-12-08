@@ -47,6 +47,12 @@ GA4 tags in GTM follow Consent Mode on their own.
 (double opt-in). The Brevo API key is not in this repository: it goes in a `brevo-config.php`
 outside the web folder on the server (see the comments at the top of `contact.php`).
 
+## Search and sharing
+
+- `sitemap.xml` is written on every build (`packages/ui/sitemap.mjs`) with the live addresses. After launch, submit `https://inda-group.com/sitemap.xml` in Google Search Console.
+- `site/public/robots.txt` allows everything and points to the sitemap. The /dev copy gets its own robots.txt that blocks indexing.
+- Share image for LinkedIn and X: `site/public/media/og-inda.jpg` (1200 × 630). A page can use its own with `image="/media/…"` on `<Layout>`.
+
 ## Still to do before launch
 
 - Content marked as draft (cases, figures, FAQs) confirmed by INDA.
