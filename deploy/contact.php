@@ -41,13 +41,14 @@ if ($type === 'contact' && (empty($_POST['consent']) || $clean('name') === '' ||
 // Newsletter: Brevo double opt-in. The API key lives OUTSIDE the web root in brevo-config.php:
 //   <?php return ['api_key' => 'xkeysib-…', 'list_id' => 2, 'template_id' => 1,
 //                 'redirect' => 'https://inda-group.com/insights/?confirmed=1'];
+// On hosting where FTP cannot reach above the web root, the live build writes it to _private/ (web access denied).
 // Without that file the signup is emailed to $TO instead, as before.
 if ($type === 'newsletter' && empty($_POST['consent'])) {
   fail(400, 'Please go back and tick the newsletter box.');
 }
 if ($type === 'newsletter') {
   $cfg = null;
-  foreach ([dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/brevo-config.php', dirname(__DIR__) . '/brevo-config.php'] as $f) {
+  foreach ([dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/brevo-config.php', dirname(__DIR__) . '/brevo-config.php', __DIR__ . '/_private/brevo-config.php'] as $f) {
     if (is_readable($f)) { $cfg = include $f; break; }
   }
   if (is_array($cfg) && !empty($cfg['api_key']) && function_exists('curl_init')) {

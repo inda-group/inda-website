@@ -51,5 +51,11 @@ check('home: Organization JSON-LD has a description', /"@type":"Organization","n
 check('home: <link rel="alternate" type="text/markdown">', /<link rel="alternate" type="text\/markdown" href="\/index\.md"/.test(html));
 check('contact: WebMCP declarative form', /toolname="contact_inda_group"/.test(read('contact/index.html')));
 
+// Brevo config, when present, must not be reachable from the web
+if (existsSync(join(OUT, '_private/brevo-config.php'))) {
+  check('_private/ denied to the web', /Require all denied/.test(read('_private/.htaccess')));
+  check('brevo-config.php returns an array with api_key', /'api_key' => '[^']+'/.test(read('_private/brevo-config.php')));
+}
+
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nAll agent-readiness checks passed.');

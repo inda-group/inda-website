@@ -101,6 +101,9 @@ jobs:
           PUBLIC_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
           PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}
           HUB: ${{ inputs.hub && '1' || '' }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_TEMPLATE_ID: ${{ vars.BREVO_TEMPLATE_ID }}
           HUB_USER: ${{ secrets.HUB_USER }}
           HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
         run: |
