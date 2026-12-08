@@ -1,0 +1,131 @@
+# Publishes the website to inda-group.com (web root). Manual only.
+# Before the first run, add these secrets (Settings → Secrets and variables → Actions → Secrets):
+#   LIVE_FTP_SERVER, LIVE_FTP_USERNAME, LIVE_FTP_PASSWORD   FTP account whose folder is the web root of inda-group.com
+# Every run first downloads the current site from the server and keeps it as a build artifact
+# ("live-backup", 30 days), then uploads the new site. Nothing on the server is deleted; /dev is left alone.
+name: Deploy LIVE (inda-group.com)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type inda-group.com to publish the website live'
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ inputs.confirm == 'inda-group.com' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Connect (FTPS) to the web root
+        env:
+          FTP_SERVER: ${{ secrets.LIVE_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.LIVE_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.LIVE_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # Tidy the secrets: no spaces or line breaks, server without ftp:// or a path
+          FTP_SERVER=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
+          FTP_USERNAME=$(printf '%s' "$FTP_USERNAME" | tr -d '[:space:]')
+          echo "::add-mask::$FTP_SERVER"
+          echo "::add-mask::$FTP_USERNAME"
+          echo "FTP_USER=$FTP_USERNAME" >> "$GITHUB_ENV"
+          # Shared hosting: the TLS certificate carries the server's own name, not ftp.<domain>.
+          # Find that name (reverse DNS, or the mail server's greeting on the same machine),
+          # check it points to the same server, and use it so FTPS can be verified.
+          IP=$(getent ahostsv4 "$FTP_SERVER" | awk 'NR==1{print $1}')
+          CANDIDATES="$FTP_SERVER $(getent hosts "$IP" | awk '{print $2}' || true)"
+          for PORT in 587 25 465; do
+            B=$(timeout 8 bash -c "exec 3<>/dev/tcp/$IP/$PORT && head -1 <&3" 2>/dev/null || true)
+            [ -z "$B" ] && [ "$PORT" = 465 ] && B=$(timeout 8 openssl s_client -quiet -connect "$IP:465" </dev/null 2>/dev/null | head -1 || true)
+            H=$(printf '%s' "$B" | awk '/^220/{print $2}' | tr -d '\r')
+            [ -n "$H" ] && CANDIDATES="$CANDIDATES $H"
+          done
+          FOUND=""
+          for H in $CANDIDATES; do
+            [ "$(getent ahostsv4 "$H" | awk 'NR==1{print $1}')" = "$IP" ] || continue
+            if curl -sS --max-time 20 --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$H/" -o /dev/null 2>/dev/null; then FOUND="$H"; break; fi
+          done
+          if [ -z "$FOUND" ]; then
+            # The host (WHG) signs FTPS with its own *.whgi.net certificate. Reach this same server (same IP
+            # as ftp.astsa.net) under a whgi.net name, so the certificate is still fully checked.
+            H="inda-ftp.whgi.net"
+            echo "$IP $H" | sudo tee -a /etc/hosts >/dev/null
+            if curl -sS --max-time 20 --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$H/" -o /dev/null; then FOUND="$H"; fi
+          fi
+          if [ -z "$FOUND" ]; then
+            echo "::error::No verified FTPS connection (tried: $CANDIDATES). Set FTP_SERVER to the server host name from cPanel."; exit 1
+          fi
+          echo "FTPS verified with the server's own name."
+          FTP_SERVER="$FOUND"
+          echo "::add-mask::$FTP_SERVER"
+          echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
+          PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
+          PUBLIC_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
+          PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}
+        run: node scripts/build-live.mjs
+
+      - name: Back up the current site
+        env:
+          LFTP_PASSWORD: ${{ secrets.LIVE_FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p backup
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 20
+          set net:timeout 30
+          mirror --parallel=2 --verbose=1 --exclude-glob dev/ --exclude-glob .well-known/ --exclude-glob cgi-bin/ ./ ./backup/
+          bye
+          LFTP
+          echo "Backed up $(find backup -type f | wc -l) files."
+          test -n "$(find backup -type f | head -1)" || { echo "::error::Backup is empty — wrong FTP folder? Nothing uploaded."; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-backup
+          path: backup/
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Upload (FTPS)
+        env:
+          LFTP_PASSWORD: ${{ secrets.LIVE_FTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 20
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-max 30
+          set net:timeout 30
+          mirror --reverse --only-newer --parallel=2 --verbose=1 --exclude-glob dev/ ./out/live/ ./
+          bye
+          LFTP
+
+      - name: Check the live site
+        run: |
+          sleep 5
+          for U in https://inda-group.com/ https://inda-group.com/sitemap.xml https://inda-group.com/robots.txt https://inda-group.com/contact/; do
+            C=$(curl -s -o /dev/null -w '%{http_code}' "$U"); echo "$C $U"
+          done
+          curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://inda-group.com/consulting.html

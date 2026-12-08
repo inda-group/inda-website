@@ -53,6 +53,14 @@ outside the web folder on the server (see the comments at the top of `contact.ph
 - `site/public/robots.txt` allows everything and points to the sitemap. The /dev copy gets its own robots.txt that blocks indexing.
 - Share image for LinkedIn and X: `site/public/media/og-inda.jpg` (1200 × 630). A page can use its own with `image="/media/…"` on `<Layout>`.
 
+## Publishing live (inda-group.com)
+
+Actions → **Deploy LIVE (inda-group.com)** → Run workflow, type `inda-group.com` to confirm.
+It needs the secrets `LIVE_FTP_SERVER`, `LIVE_FTP_USERNAME`, `LIVE_FTP_PASSWORD` (FTP account of the web root).
+Each run first downloads the current site as the artifact `live-backup` (kept 30 days), then uploads
+the new one. Nothing on the server is deleted and `/dev` is left alone. Old pages (consulting.html,
+project-management*.html, contact.html) forward to the new ones (`scripts/build-live.mjs`).
+
 ## Still to do before launch
 
 - Content marked as draft (cases, figures, FAQs) confirmed by INDA.
