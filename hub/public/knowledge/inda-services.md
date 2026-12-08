@@ -23,4 +23,4 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 - 10+ years of international project experience; 45+ clients, 150+ projects, 30+ countries.
 - Flexible models: staff augmentation, project teams or managed service.
 - Faster start: shorter lead times than hiring.
-- Cost-effective and scalable, from Belgrade, in the client's time zone.
+- Cost-effective and scalable, in the client's time zone.

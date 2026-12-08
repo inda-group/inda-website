@@ -4,17 +4,17 @@
 Banks and financial institutions first: heads of core banking, programme directors, CIOs and procurement. Then enterprises on SAP, and integrators and consultancies that need specialists.
 
 ## Key messages
-1. **Core banking expertise, on demand.** The main line: home page, ads, first slide.
+1. **Specialised technology, consulting & delivery.** The main line: home page, ads, first slide.
 2. **We have the people for that issue.** Every service starts from the bank's problem; INDA has specialists for it.
 3. **The specialists, or the whole workstream.** Two ways in: people who join your team, or an INDA team that owns the issue (project or managed service).
-4. **From Belgrade, in your time zone.** Nearshore, CET, English (German on request), cost-effective.
+4. **In your time zone.** Nearshore from Serbia, CET, English (German on request), cost-effective.
 
 ## Company descriptions (copy as they are)
 **One sentence**
-INDA Group provides Temenos and core banking specialists, testing and programme leadership to banks and financial institutions across Europe, the Middle East and Africa, from Belgrade.
+INDA Group is a Serbia-based international technology consulting company with over 10 years of experience in banking technology, enterprise solutions and complex IT project delivery.
 
 **One paragraph**
-INDA Group is a Belgrade-based technology consultancy, founded in 2015, with a team that brings 10+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
+INDA Group is a Serbia-based technology consultancy, founded in 2015, with a team that brings 10+ years of international project experience. We give banks and financial institutions the specialists their core banking programmes need: Temenos T24/Transact consultants, data migration and Data Hub engineers, financial crime mitigation experts, testers and programme managers. Our people join your team, or we take on a whole workstream as a project or managed service. We also deliver SAP consulting and specialised IT outsourcing.
 
 ## Tone
 - Plain, specific, calm. Short sentences.

@@ -19,7 +19,7 @@
 English first, then German, French, Italian, Spanish and Swedish, and later, for the region, Serbian and Macedonian. No Russian.
 
 ## Where we work
-Banks and enterprises across Europe, the Middle East and Africa, delivered from Belgrade (CET).
+Banks and enterprises, primarily across Europe (16 countries so far). The Middle East and Africa are new markets we are exploring. Working hours: CET.
 
 ## Contact
 - Website: https://inda-group.com
