@@ -9487,3 +9487,51 @@ html[data-theme="dark"] .svc-products a {
 .lib-thumb { flex: none; width: 56px; height: 44px; object-fit: contain; background: var(--surface, #F2F4F4); border: 1px solid var(--line); border-radius: 2px; }
 .lib-thumb--none { display: inline-block; }
 .lib-row--head > span:first-child { padding-left: 70px; }
+
+/* Track record: cases v2 (result first, colour by service line, featured case) */
+.case2-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 28px; }
+.case2-filter button { font: 500 14px var(--font-body); padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.case2-filter button:hover { border-color: var(--ink); }
+.case2-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.case2-list { display: grid; gap: 24px; }
+.case2-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.is-filtered .case2-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.case2 { --line: var(--accent-2); position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 24px; border-top: 4px solid var(--line); background: var(--surface); }
+.case2[data-line="sap"] { --line: #A6FF00; }
+.case2[data-line="data"] { --line: var(--ink); }
+.case2[data-line="team"] { --line: var(--accent); }
+.case2[hidden] { display: none; }
+.case2__line { margin: 0; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.case2__metric { margin: 4px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+.case2__metric b { font-family: var(--font-head); font-weight: 400; font-size: clamp(44px, 4.4vw, 64px); line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.case2__metric span { font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 30ch; }
+.case2 h3 { margin: 8px 0 0; font-size: 20px; line-height: 1.3; }
+.case2__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.case2__tags li { font: 500 12px var(--font-mono); padding: 4px 8px; border: 1px solid var(--line, var(--line)); border-color: color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 2px; color: var(--ink); }
+.case2__desc, .case2__result { display: none; margin: 0; }
+.case2 .case__meta { margin: auto 0 0; padding-top: 12px; }
+/* featured */
+.case2--feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; row-gap: 12px; padding: 0; background: var(--surface); }
+.case2--feature > * { grid-column: 2; margin-right: 40px; }
+.case2--feature .case2__line { margin-top: 36px; }
+.case2--feature .case2__metric { grid-column: 1; grid-row: 1 / span 9; margin: 0; padding: 40px; justify-content: flex-end; background: var(--ink); color: #fff; min-height: 340px; margin-right: 0; }
+.case2--feature .case2__metric b { color: #fff; font-size: clamp(64px, 7vw, 112px); }
+.case2--feature .case2__metric span { color: color-mix(in srgb, #fff 75%, transparent); font-size: 17px; }
+.case2--feature h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.case2--feature .case2__desc, .case2--feature .case2__result { display: block; font-size: 16px; line-height: 1.6; }
+.case2--feature .case2__result { padding-top: 12px; border-top: 1px solid var(--line); font-weight: 500; }
+.case2--feature .case__meta { margin: 0; }
+.case2--feature .case__more { margin-bottom: 36px; }
+@media (max-width: 1000px) {
+  .case2-grid { grid-template-columns: minmax(0, 1fr); }
+  .case2--feature { grid-template-columns: minmax(0, 1fr); }
+  .case2--feature > * { grid-column: 1; margin: 0 24px; }
+  .case2--feature .case2__metric { grid-row: auto; order: -1; margin: 0; min-height: 0; padding: 32px 24px; }
+}
+.case2--feature > * { margin-right: 48px; }
+@media (max-width: 1000px) {
+  .case2--feature > * { margin-left: 24px !important; margin-right: 24px !important; }
+  .case2--feature > .case2__metric { margin: 0 !important; }
+  .case2--feature .case2__line { margin-top: 24px; }
+  .case2--feature .case__more { margin-bottom: 28px; }
+}
