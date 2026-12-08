@@ -74,6 +74,12 @@ jobs:
           set net:timeout 30
           pwd
           cls -1 --sort=name
+          echo "===== .htaccess ====="
+          cat .htaccess
+          echo "===== portal/ ====="
+          cls -1 portal/
+          echo "===== portal/.htaccess ====="
+          cat portal/.htaccess
           bye
           LFTP
           echo "-----"
