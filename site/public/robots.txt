@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /hub/
+Disallow: /dev/
 
 Sitemap: https://inda-group.com/sitemap.xml

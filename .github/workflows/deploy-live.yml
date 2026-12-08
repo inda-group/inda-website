@@ -12,6 +12,10 @@ on:
         description: 'Type inda-group.com to publish the website live'
         required: true
         type: string
+      hub:
+        description: 'Also publish the Communication Hub at inda-group.com/hub/ (password: HUB_USER / HUB_PASSWORD)'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-live
@@ -75,12 +79,30 @@ jobs:
           echo "::add-mask::$FTP_SERVER"
           echo "FTP_HOST=$FTP_SERVER" >> "$GITHUB_ENV"
 
+      - name: Find the server path of the web root (for the hub password file)
+        if: ${{ inputs.hub }}
+        env:
+          FTP_PASSWORD: ${{ secrets.LIVE_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEY=$(openssl rand -hex 16); NAME="_where_$KEY.php"
+          printf '<?php if (($_GET["k"] ?? "") === "%s") { echo __DIR__; }' "$KEY" > "$NAME"
+          curl -sS --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" -T "$NAME" "ftp://$FTP_HOST/"
+          DIR=$(curl -fsS --max-time 15 "https://inda-group.com/$NAME?k=$KEY" || true)
+          curl -sS --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/" -Q "-DELE $NAME" -o /dev/null
+          case "$DIR" in /*) ;; *) echo "::error::Could not find the server path; the hub is not uploaded without its password."; exit 1;; esac
+          echo "HUB_DIR=$DIR/hub" >> "$GITHUB_ENV"
+          echo "Web root found; hub password file goes in hub/."
+
       - name: Build
         env:
           PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
           PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
           PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.LINKEDIN_PARTNER_ID }}
+          HUB: ${{ inputs.hub && '1' || '' }}
+          HUB_USER: ${{ secrets.HUB_USER }}
+          HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
         run: node scripts/build-live.mjs
 
       - name: Back up the current site
@@ -129,3 +151,8 @@ jobs:
             C=$(curl -s -o /dev/null -w '%{http_code}' "$U"); echo "$C $U"
           done
           curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://inda-group.com/consulting.html
+          # Hub must ask for a password (401), never be open
+          if [ "${{ inputs.hub }}" = "true" ]; then
+            C=$(curl -s -o /dev/null -w '%{http_code}' https://inda-group.com/hub/); echo "$C https://inda-group.com/hub/ (expect 401)"
+            [ "$C" = "401" ] || { echo "::error::Hub is not password-protected!"; exit 1; }
+          fi
