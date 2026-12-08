@@ -122,7 +122,10 @@ return [
 
 // ---------- hub (optional): HUB=1 → out/live/hub, password-protected, never indexed ----------
 if (process.env.HUB === '1') {
-  const { HUB_USER, HUB_PASSWORD, HUB_DIR } = process.env;
+  // Trim: a space or line break pasted into the GitHub secret would otherwise become part of the login.
+  const HUB_USER = (process.env.HUB_USER || '').trim();
+  const HUB_PASSWORD = (process.env.HUB_PASSWORD || '').trim();
+  const { HUB_DIR } = process.env;
   if (!HUB_USER || !HUB_PASSWORD || !HUB_DIR) {
     throw new Error('HUB_USER, HUB_PASSWORD and HUB_DIR are required: the hub is not uploaded without a password.');
   }

@@ -18,7 +18,9 @@ import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node:fs'
 
 const SITE_BASE = process.env.SITE_BASE || '/dev/';
 const HUB_BASE = process.env.HUB_BASE || '/dev/hub/';
-const { HUB_USER, HUB_PASSWORD, HUB_DIR } = process.env;
+const HUB_USER = (process.env.HUB_USER || '').trim();
+const HUB_PASSWORD = (process.env.HUB_PASSWORD || '').trim();
+const { HUB_DIR } = process.env;
 const SITE_ONLY = process.env.SITE_ONLY === '1';
 // SITE_USER / SITE_PASSWORD / SITE_DIR: optional password on the whole review copy (/dev).
 const { SITE_USER, SITE_PASSWORD, SITE_DIR } = process.env;
