@@ -3,7 +3,7 @@ export const ORG = {
   name: 'Inda Group d.o.o.',
   street: 'Miloja Đaka 35',
   city: 'Belgrade',
-  zip: '11000',
+  zip: '11040',
   country: 'Serbia',
   url: 'https://inda-group.com/',
   phone: '+381 11 2406 864',

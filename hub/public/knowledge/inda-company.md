@@ -4,7 +4,7 @@
 - Name: Inda Group d.o.o. (trading as INDA Group)
 - Founded: 28 July 2015, Belgrade, Serbia
 - Experience: the team brings 10+ years of international project experience
-- Figures used on the site: 45+ clients, 150+ projects delivered, 30+ countries
+- Figures used on the site: 45+ clients, 150+ projects delivered, 12+ countries
 - Registration no. (MB): 21124257
 - VAT / tax no. (PIB): 109084095
 

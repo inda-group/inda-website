@@ -6,8 +6,16 @@
     "title": "Regional Sales & Marketing Manager",
     "email": "dnerandzic@inda-group.com",
     "phones": [
-      { "label": "Mobile", "type": "CELL", "number": "+381 65 506 2071" },
-      { "label": "Office", "type": "WORK", "number": "+381 11 2406 864" }
+      {
+        "label": "Mobile",
+        "type": "CELL",
+        "number": "+381 65 506 2071"
+      },
+      {
+        "label": "Office",
+        "type": "WORK",
+        "number": "+381 11 2406 864"
+      }
     ],
     "linkedin": ""
   },
@@ -18,7 +26,16 @@
     "title": "Managing Director",
     "email": "ijovanovic@inda-group.com",
     "phones": [
-      { "label": "Office", "type": "WORK", "number": "+381 11 2406 864" }
+      {
+        "label": "Mobile",
+        "type": "CELL",
+        "number": "+381 64 349 8479"
+      },
+      {
+        "label": "Office",
+        "type": "WORK",
+        "number": "+381 11 2406 864"
+      }
     ],
     "linkedin": ""
   }
