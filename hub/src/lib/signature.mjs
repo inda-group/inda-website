@@ -10,8 +10,8 @@ const F = "font-family:'IBM Plex Sans',Arial,Helvetica,sans-serif";
 const L = "font-family:'IBM Plex Mono',Arial,Helvetica,sans-serif";
 const INK = '#0d0e12', BLUE = '#0078aa', MUTED = '#565a63', LINE = '#dfe4e4';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const tel = (n) => `<a href="tel:${n.replace(/\s/g, '')}" style="color:${INK};text-decoration:none">${esc(n).replace(/ /g, '&nbsp;')}</a>`;
-const link = (href, text, color = BLUE) => `<a href="${esc(href)}" style="color:${color};text-decoration:none">${esc(text)}</a>`;
+const tel = (n) => `<a href="tel:${n.replace(/\s/g, '')}" style="${F};color:${INK};text-decoration:none">${esc(n).replace(/ /g, '&nbsp;')}</a>`;
+const link = (href, text, color = BLUE) => `<a href="${esc(href)}" style="${F};color:${color};text-decoration:none">${esc(text)}</a>`;
 const SEP = ' &nbsp;·&nbsp; ';
 export const ADDRESS = `${ORG.street}, ${ORG.zip} ${ORG.city}, ${ORG.country}`;
 
@@ -27,7 +27,7 @@ function table(name, role, lines) {
 
 const companyLines = () => [
   link(ORG.url, 'inda-group.com') + SEP + link(ORG.linkedin, 'LinkedIn'),
-  `<span style="color:${MUTED}">${esc(ORG.name)} · ${esc(ADDRESS)}</span>`,
+  `<span style="${F};color:${MUTED}">${esc(ORG.name)} · ${esc(ADDRESS)}</span>`,
 ];
 
 // One person from cards.json
