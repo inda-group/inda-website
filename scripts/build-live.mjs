@@ -47,7 +47,13 @@ RewriteRule ^ https://inda-group.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?] [NC]
 RewriteRule ^index\\.html$ / [R=301,L]
 ${redirects}
-# Markdown for agents: "Accept: text/markdown" (without text/html) gets the page's index.md
+# Markdown for agents: the page's index.md when the client asks for text/markdown
+# either first in Accept (HTML only as a fallback), or without text/html at all
+RewriteCond %{HTTP_ACCEPT} ^text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !^text/markdown\\s*;\\s*q=0 [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.md -f
+RewriteRule ^(.*/)?$ $1index.md [L]
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteCond %{HTTP_ACCEPT} !text/html [NC]
 RewriteCond %{REQUEST_FILENAME} -d
@@ -63,9 +69,8 @@ RewriteRule ^(.*/)?$ $1index.md [L]
   </FilesMatch>
   # Agent discovery on the home page (RFC 8288)
   <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">
-    Header append Link '</llms.txt>; rel="describedby"; type="text/plain"'
-    Header append Link '</index.md>; rel="alternate"; type="text/markdown"'
-    Header append Link '</sitemap.xml>; rel="sitemap"; type="application/xml"'
+    # one "set" (not three "append"s): the Markdown rewrite runs this block twice
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"'
   </If>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -87,8 +92,20 @@ if (/name="robots" content="noindex/.test(index)) throw new Error('Live build st
 writeFileSync('out/live/404.php', `<?php
 http_response_code(404);
 header('Vary: Accept');
-$a = $_SERVER['HTTP_ACCEPT'] ?? '';
-if (stripos($a, 'text/markdown') !== false && stripos($a, 'text/html') === false) {
+// Markdown when text/markdown has a higher q than text/html (ties go to the one listed first)
+function q_of($accept, $type) {
+  foreach (explode(',', $accept) as $i => $part) {
+    $bits = array_map('trim', explode(';', $part));
+    if (strcasecmp($bits[0], $type) !== 0) continue;
+    $q = 1.0;
+    foreach (array_slice($bits, 1) as $b) if (stripos($b, 'q=') === 0) $q = (float) substr($b, 2);
+    return [$q, $i];
+  }
+  return [-1.0, PHP_INT_MAX];
+}
+[$mq, $mi] = q_of($_SERVER['HTTP_ACCEPT'] ?? '', 'text/markdown');
+[$hq, $hi] = q_of($_SERVER['HTTP_ACCEPT'] ?? '', 'text/html');
+if ($mq > 0 && ($mq > $hq || ($mq == $hq && $mi < $hi))) {
   header('Content-Type: text/markdown; charset=utf-8');
   readfile(__DIR__ . '/404.md');
 } else {

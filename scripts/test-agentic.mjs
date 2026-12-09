@@ -2,6 +2,7 @@
 //   node scripts/test-agentic.mjs        (exits 1 on the first failed check)
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { htmlToMarkdown } from '../packages/ui/markdown.mjs';
 
 const OUT = 'out/live';
@@ -29,10 +30,29 @@ check('404.php sends 404 and Markdown for Accept: text/markdown', /http_response
 const ht = read('.htaccess');
 check('.htaccess: ErrorDocument 404 → 404.php', /ErrorDocument 404 \/404\.php/.test(ht));
 check('.htaccess: Markdown negotiation rule', /HTTP_ACCEPT\} text\/markdown/.test(ht) && /index\.md \[L\]/.test(ht));
+check('.htaccess: Markdown when text/markdown is listed first (HTML as fallback)', /HTTP_ACCEPT\} \^text\/markdown \[NC\]/.test(ht) && /!\^text\/markdown\\s\*;\\s\*q=0/.test(ht));
 check('.htaccess: .md served as text/markdown', /AddType "text\/markdown; charset=utf-8" \.md/.test(ht));
 check('.htaccess: Vary Accept', /Header merge Vary Accept/.test(ht));
 check('.htaccess: Link headers on the home page', /rel="describedby"/.test(ht) && /llms\.txt/.test(ht));
 check('.htaccess: portal keeps index.php', /DirectoryIndex index\.html index\.php/.test(ht));
+
+// 404.php content negotiation, run through PHP when it is installed
+if (spawnSync('php', ['-v']).status === 0) {
+  const neg = (accept) => {
+    const r = spawnSync('php', ['-r', `$_SERVER['HTTP_ACCEPT']=${JSON.stringify(accept)}; ob_start(); include 'out/live/404.php'; echo substr(ob_get_clean(), 0, 30);`]);
+    return /^# Page not found/.test(r.stdout.toString()) ? 'md' : 'html';
+  };
+  for (const [accept, want] of [
+    ['text/markdown', 'md'],
+    ['text/markdown, */*;q=0.1', 'md'],
+    ['text/markdown, text/html;q=0.5', 'md'],
+    ['text/html;q=0.5, text/markdown', 'md'],
+    ['text/html, text/markdown', 'html'],
+    ['text/markdown;q=0.2, text/html', 'html'],
+    ['text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'html'],
+    ['', 'html'],
+  ]) check(`404.php: Accept "${accept}" → ${want}`, neg(accept) === want);
+} else console.log('skip 404.php negotiation (no php)');
 
 // llms.txt (llmstxt.org): H1, blockquote, H2 sections, when-to-use
 const llms = read('llms.txt');
