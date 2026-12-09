@@ -8,7 +8,7 @@ All data on the pages is sample data. Every place where real data or a PHP actio
 | File | Page | Connects to |
 |---|---|---|
 | `index.html` | Login | `login.php` (keep the existing `csrf_token` and session logic) |
-| `overview.html` | Overview: counts, projects, latest activity | client's projects, requests, documents |
+| `overview.html` | Overview: projects table | client's projects, requests, documents |
 | `project.html` | One project: status, phases, team, documents | project by id; documents through a `download.php` that checks the session |
 | `requests.html` | Request list + new request form | requests table; form posts with `csrf_token` |
 | `account.html` | Profile, notifications, password, users of the client company | user record; users card only for the client's admin |
@@ -25,7 +25,7 @@ All data on the pages is sample data. Every place where real data or a PHP actio
 
 ## Building blocks (portal.css)
 
-`card`, `grid grid--3`, `grid grid--2`, `stat`, `table` (inside `table-wrap` for mobile scrolling), `badge`, `progress`, `list`, `timeline` (`li.done`, `li.now`), `person` + `avatar`, `tabs`, `field`, `form-grid`, `btn`, `btn--ghost`, `btn--full`.
+`card`, `grid grid--3`, `grid grid--2`, `stat`, `table` (inside `table-wrap` for mobile scrolling), `badge`, `list`, `timeline` (`li.done`, `li.now`), `person` + `avatar`, `tabs`, `field`, `form-grid`, `btn`, `btn--ghost`, `btn--full`.
 
 Fonts load from Google Fonts (Host Grotesk, IBM Plex Sans, IBM Plex Mono), the same as inda-group.com.
 On screens under 900 px the sidebar becomes a slide-in menu (the "Menu" button in the top bar).

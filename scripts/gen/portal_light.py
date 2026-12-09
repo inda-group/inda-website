@@ -118,37 +118,18 @@ LOGIN = HEAD.format(title="Log in") + f"""<body>
 </html>
 """
 
-OVERVIEW = """      <!-- PHP: numbers come from the client's projects and requests. -->
-      <div class="grid grid--3">
-        <div class="card stat"><p class="label">Active projects</p><b>2</b><span>1 in testing, 1 in delivery</span></div>
-        <div class="card stat"><p class="label">Open requests</p><b>3</b><span>1 waiting for your reply</span></div>
-        <div class="card stat"><p class="label">New documents</p><b>4</b><span>Since your last visit</span></div>
-      </div>
-
-      <div class="grid grid--2" style="margin-top:16px">
-        <section class="card">
-          <div class="card__head"><h2>Projects</h2><a href="project.html">All projects</a></div>
-          <!-- PHP: loop over projects -->
-          <div class="table-wrap"><table class="table">
-            <thead><tr><th>Project</th><th>Phase</th><th>Progress</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td><a href="project.html">T24 to Transact upgrade</a><br><span class="num">PRJ-2041</span></td><td>UAT, cycle 2</td><td style="min-width:120px"><div class="progress"><i style="width:68%"></i></div><span class="num">68%</span></td><td><span class="badge badge--progress">In progress</span></td></tr>
-              <tr><td><a href="project.html">Temenos Data Hub reports</a><br><span class="num">PRJ-2057</span></td><td>Delivery</td><td><div class="progress"><i style="width:35%"></i></div><span class="num">35%</span></td><td><span class="badge badge--open">On track</span></td></tr>
-            </tbody>
-          </table></div>
-        </section>
-
-        <section class="card">
-          <h2>Latest activity</h2>
-          <!-- PHP: last 5 events (documents, request replies, phase changes) -->
-          <ul class="list">
-            <li><span>UAT cycle 2 report uploaded</span><span class="meta">Today</span></li>
-            <li><span>Reply on REQ-318</span><span class="meta">Yesterday</span></li>
-            <li><span>Data Hub sprint 3 closed</span><span class="meta">5 Dec</span></li>
-            <li><span>Steering committee minutes</span><span class="meta">2 Dec</span></li>
-          </ul>
-        </section>
-      </div>
+OVERVIEW = """      <section class="card">
+        <h2>Projects</h2>
+        <!-- PHP: loop over the client's projects -->
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Project</th><th>ID</th><th>Phase</th><th>Updated</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><a href="project.html">T24 to Transact upgrade</a></td><td class="num">PRJ-2041</td><td>UAT, cycle 2</td><td class="num">09.12.2026</td><td><span class="badge badge--progress">In progress</span></td></tr>
+            <tr><td><a href="project.html">Temenos Data Hub reports</a></td><td class="num">PRJ-2057</td><td>Delivery</td><td class="num">05.12.2026</td><td><span class="badge badge--open">On track</span></td></tr>
+            <tr><td><a href="project.html">Data migration, phase 1</a></td><td class="num">PRJ-1988</td><td>Closed</td><td class="num">30.09.2026</td><td><span class="badge badge--done">Done</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
 """
 
 PROJECT = """      <div class="tabs"><a href="#" aria-current="true">Summary</a><a href="#documents">Documents</a><a href="#team">Team</a></div>
@@ -157,8 +138,7 @@ PROJECT = """      <div class="tabs"><a href="#" aria-current="true">Summary</a>
         <section class="card">
           <div class="card__head"><h2>Status</h2><span class="badge badge--progress">In progress</span></div>
           <p>UAT cycle 2 is running: 1,140 of 1,680 test cases executed, 23 open defects (2 high). Cut-over rehearsal planned for 19 January.</p>
-          <div class="progress" style="margin:16px 0 4px"><i style="width:68%"></i></div>
-          <p class="num" style="font-family:var(--font-mono);font-size:13px;color:var(--muted)">68% complete · planned go-live 9 February 2027</p>
+          <p>Planned go-live: 9 February 2027.</p>
 
           <h3 style="margin:24px 0 12px">Phases</h3>
           <!-- PHP: phases with state done / now / next -->
