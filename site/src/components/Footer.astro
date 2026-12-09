@@ -15,7 +15,7 @@ const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr' };
 const env = import.meta.env;
 const cfg = JSON.stringify(JSON.stringify({
   gtm: env.PUBLIC_GTM_ID || '',
-  ga4: env.PUBLIC_GA4_ID || '',
+  ga4: env.PUBLIC_GA4_ID || 'G-L1HVXM0MVT', // INDA Group GA4 stream; the ID is public, so it is the default if the build variable is missing
   meta: env.PUBLIC_META_PIXEL_ID || '',
   li: env.PUBLIC_LINKEDIN_PARTNER_ID || '',
   key: 'consent-inda-v1',
