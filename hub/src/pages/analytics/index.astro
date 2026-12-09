@@ -20,7 +20,7 @@ const REPORT_EMBED = 'https://lookerstudio.google.com/embed/reporting/6d411008-1
 </div> </section>
 <section class="section section--surface" id="report"> <div class="wrap"> <div class="head-row"> <div><p class="eyebrow">Live report</p><h2>The numbers, right here.</h2></div> <p class="lead">One Looker Studio report with Analytics and Search Console together: visits, leads, top pages, sources and search queries for the last 28 days. It updates by itself.</p> </div>
 {REPORT_EMBED ? (
-<div class="an-embed"><iframe src={REPORT_EMBED} title="INDA website report" loading="lazy" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+<div class="an-embed"><iframe src={REPORT_EMBED} title="INDA website report" allowfullscreen></iframe></div>
 ) : (
 <div class="hub-planned"> <div> <p class="eyebrow">To switch it on (10 minutes, as marketing@)</p> <ol class="hub-list">
 <li>Open lookerstudio.google.com → Create → Report.</li>
