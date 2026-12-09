@@ -9699,3 +9699,8 @@ html[data-theme="dark"] .svc-products a {
 @media (max-width: 860px) { .hub-sigs { grid-template-columns: 1fr; } }
 .hub-sig__box :is(table, tr, td) { border: 0; background: none; padding: 0; width: auto; margin: 0; }
 .hub-sig__box td { vertical-align: top; }
+
+/* Hub: business card phone previews (9 Dec) */
+.hub-phones { display: flex; gap: 28px; flex-wrap: wrap; margin: 4px 0 16px; }
+.hub-phone { display: grid; gap: 10px; width: 200px; text-decoration: none; color: inherit; font-size: 14px; }
+.hub-phone img { width: 100%; height: auto; border-radius: 26px; border: 6px solid #1c1f26; box-shadow: 0 10px 30px rgba(13,14,18,.18); }

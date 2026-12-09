@@ -70,11 +70,11 @@ const tel = (n: string) => 'tel:' + n.replace(/\s/g, '');
   </div>
   <section class="qr" aria-label="QR code">
     <div class="qr__switch" role="group" aria-label="QR code type">
-      <button type="button" aria-pressed="true" data-qr="link" data-note="Scan with the phone camera to open the card and save the contact.">Link</button>
-      <button type="button" aria-pressed="false" data-qr="contact" data-note="Scan with the phone camera to save the contact. Works without internet.">Contact</button>
+      <button type="button" aria-pressed="true" data-qr="contact" data-note="Scan with the phone camera: the contact goes straight into the address book. Works without internet.">Contact</button>
+      <button type="button" aria-pressed="false" data-qr="link" data-note="Scan with the phone camera to open this card.">Link</button>
     </div>
-    <img id="qr" src={`/card/${c.slug}/qr-link.svg`} width="280" height="280" alt={`QR code: ${name}'s card`}>
-    <p id="qr-note">Scan with the phone camera to open the card and save the contact.</p>
+    <img id="qr" src={`/card/${c.slug}/qr-contact.svg`} width="280" height="280" alt={`QR code: ${name}'s contact`}>
+    <p id="qr-note">Scan with the phone camera: the contact goes straight into the address book. Works without internet.</p>
   </section>
   <a class="save" href={`/card/${c.slug}/contact.vcf`} download={`${c.slug}.vcf`}>Save contact</a>
   <ul>
