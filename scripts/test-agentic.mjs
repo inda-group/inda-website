@@ -3,6 +3,8 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
 import { htmlToMarkdown } from '../packages/ui/markdown.mjs';
 
 const OUT = 'out/live';
@@ -84,6 +86,47 @@ for (const c of JSON.parse(readFileSync('site/src/data/cards.json', 'utf8'))) {
 }
 check('cards not in the sitemap', !/\/card\//.test(read('sitemap.xml')));
 check('contact.php sends a thank-you email', /Thank you for contacting INDA Group/.test(read('contact.php')));
+
+// /.well-known: Agent Skills index (v0.2.0) and ARD ai-catalog
+const idx = JSON.parse(read('.well-known/agent-skills/index.json'));
+check('agent-skills: $schema 0.2.0', idx.$schema === 'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+check('agent-skills: entries complete', idx.skills.length > 0 && idx.skills.every((k) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(k.name) && k.type === 'skill-md' && k.description && k.url && /^sha256:[0-9a-f]{64}$/.test(k.digest)));
+for (const k of idx.skills) {
+  const f = readFileSync(join(OUT, k.url));
+  check(`agent-skills: ${k.name} digest matches SKILL.md bytes`, k.digest === 'sha256:' + createHash('sha256').update(f).digest('hex'));
+  check(`agent-skills: ${k.name} frontmatter name/description match the index`, f.toString().startsWith(`---\nname: ${k.name}\ndescription: ${k.description}\n---\n`) && k.description.length <= 1024);
+}
+const cat = JSON.parse(read('.well-known/ai-catalog.json'));
+check('ai-catalog: specVersion, host, entries', typeof cat.specVersion === 'string' && cat.specVersion && cat.host?.displayName && cat.host?.identifier && cat.entries.length > 0);
+check('ai-catalog: entries well formed', cat.entries.every((e) => e.identifier.startsWith('urn:air:inda-group.com:') && e.displayName && /^[a-z]+\/[a-z0-9.+-]+$/.test(e.type) && (('url' in e) !== ('data' in e)) && e.representativeQueries.length >= 2 && e.representativeQueries.length <= 5));
+check('ai-catalog: every url exists in the build', cat.entries.every((e) => existsSync(join(OUT, e.url.replace('https://inda-group.com/', '')))));
+check('ai-catalog: no MCP server or API advertised', !/mcp|openapi/i.test(JSON.stringify(cat.entries.map((e) => e.type))));
+check('.htaccess: CORS on discovery files', /ai-catalog\\\.json\|index\\\.json/.test(ht) && /Access-Control-Allow-Origin "\*"/.test(ht));
+check('.htaccess: .json as application/json', /AddType "application\/json; charset=utf-8" \.json/.test(ht));
+check('home: <link rel="ai-catalog">', /<link rel="ai-catalog" href="\/\.well-known\/ai-catalog\.json"/.test(html));
+
+// WebMCP: run webmcp.js against a stub document.modelContext
+{
+  const reg = [];
+  const fetched = [];
+  const ctx = {
+    document: { modelContext: { registerTool: (t, o) => { reg.push([t, o]); return Promise.resolve(); } } },
+    navigator: {}, location: { pathname: '/de/services/', origin: 'https://inda-group.com', href: '' },
+    AbortController, setTimeout: (f) => f(), addEventListener: () => {}, Promise,
+    fetch: (u) => { fetched.push(u); return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve('# md') }); },
+  };
+  vm.runInNewContext(read('js/webmcp.js'), ctx);
+  const names = reg.map(([t]) => t.name);
+  check('webmcp: three tools registered with an AbortSignal', names.join() === 'get_inda_group_overview,get_inda_group_page,open_inda_group_contact_form' && reg.every(([t, o]) => t.description && t.inputSchema?.type === 'object' && typeof t.execute === 'function' && o.signal));
+  check('webmcp: read tools marked readOnlyHint', reg.slice(0, 2).every(([t]) => t.annotations?.readOnlyHint === true));
+  const page = await reg[1][0].execute({ path: '/services/sap-consulting/' });
+  check('webmcp: page tool fetches index.md', fetched.includes('/services/sap-consulting/index.md') && page.markdown === '# md');
+  let rejected = false; await reg[1][0].execute({ path: 'https://evil.example/' }).catch(() => { rejected = true; });
+  check('webmcp: page tool rejects other origins', rejected);
+  const opened = await reg[2][0].execute({});
+  check('webmcp: contact tool opens the form in the page language', opened.opened === 'https://inda-group.com/de/contact/#book' && ctx.location.href === opened.opened);
+  check('home: loads webmcp.js', /<script src="\/js\/webmcp\.js" defer><\/script>/.test(html));
+}
 
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nAll agent-readiness checks passed.');

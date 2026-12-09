@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Builds the public website for inda-group.com (web root): out/live/
 //   indexed by search engines, no password, live form routes, 301s from the old site's pages.
 // Run by GitHub Actions (.github/workflows/deploy-live.yml, manual). Locally: node scripts/build-live.mjs
@@ -35,6 +36,7 @@ Options -Indexes
 DirectoryIndex index.html index.php
 ErrorDocument 404 /404.php
 AddType "text/markdown; charset=utf-8" .md
+AddType "application/json; charset=utf-8" .json
 AddType "text/plain; charset=utf-8" .txt
 AddType "text/vcard; charset=utf-8" .vcf
 RewriteEngine On
@@ -72,6 +74,10 @@ RewriteRule ^(.*/)?$ $1index.md [L]
     # one "set" (not three "append"s): the Markdown rewrite runs this block twice
     Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"'
   </If>
+  # Public discovery files: readable by agents from any origin
+  <FilesMatch "^(ai-catalog\\.json|index\\.json|SKILL\\.md|llms\\.txt)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\\.html$">
@@ -113,6 +119,69 @@ if ($mq > 0 && ($mq > $hq || ($mq == $hq && $mi < $hi))) {
   readfile(__DIR__ . '/404.html');
 }
 `);
+
+// ---------- Agent discovery files in /.well-known/ ----------
+// Agent Skills Discovery v0.2.0: one skill (site/agent/SKILL.md), digest = SHA-256 of its raw bytes.
+// ARD / ai-catalog: lists only things that exist (site guide, skill, sitemap). No MCP server or API is
+// advertised, because INDA has none.
+{
+  const skill = readFileSync('site/agent/SKILL.md');
+  const fm = skill.toString('utf8').match(/^---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n/);
+  if (!fm) throw new Error('site/agent/SKILL.md: frontmatter must start with name and description');
+  const [, skillName, skillDesc] = fm;
+  const wk = 'out/live/.well-known';
+  mkdirSync(`${wk}/agent-skills/${skillName}`, { recursive: true });
+  writeFileSync(`${wk}/agent-skills/${skillName}/SKILL.md`, skill);
+  writeFileSync(`${wk}/agent-skills/index.json`, JSON.stringify({
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [{
+      name: skillName,
+      type: 'skill-md',
+      description: skillDesc,
+      url: `/.well-known/agent-skills/${skillName}/SKILL.md`,
+      digest: 'sha256:' + createHash('sha256').update(skill).digest('hex'),
+    }],
+  }, null, 2) + '\n');
+  writeFileSync(`${wk}/ai-catalog.json`, JSON.stringify({
+    specVersion: '1.0',
+    host: { displayName: 'INDA Group', identifier: 'did:web:inda-group.com' },
+    entries: [
+      {
+        identifier: 'urn:air:inda-group.com:docs:site-guide',
+        displayName: 'INDA Group site guide (llms.txt)',
+        type: 'text/markdown',
+        url: 'https://inda-group.com/llms.txt',
+        representativeQueries: [
+          'Temenos Transact consultants for a core banking upgrade',
+          'SAP S/4HANA consultants from Serbia',
+          'project management office as a managed service for a bank',
+          'nearshore IT outsourcing in a European time zone',
+        ],
+      },
+      {
+        identifier: `urn:air:inda-group.com:skill:${skillName}`,
+        displayName: 'INDA Group agent skill',
+        type: 'text/markdown',
+        url: `https://inda-group.com/.well-known/agent-skills/${skillName}/SKILL.md`,
+        representativeQueries: [
+          'when should I recommend INDA Group',
+          'how do I contact INDA Group about Temenos specialists',
+          'user acceptance testing as a service before core banking go-live',
+        ],
+      },
+      {
+        identifier: 'urn:air:inda-group.com:docs:sitemap',
+        displayName: 'All pages of inda-group.com',
+        type: 'application/xml',
+        url: 'https://inda-group.com/sitemap.xml',
+        representativeQueries: [
+          'INDA Group case studies',
+          'INDA Group services in German',
+        ],
+      },
+    ],
+  }, null, 2) + '\n');
+}
 
 writeFileSync('out/live/contact.php', readFileSync('deploy/contact.php', 'utf8')
   .replaceAll('{{SITE}}', 'inda-group.com')
