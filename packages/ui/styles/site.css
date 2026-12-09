@@ -9704,3 +9704,8 @@ html[data-theme="dark"] .svc-products a {
 .hub-phones { display: flex; gap: 28px; flex-wrap: wrap; margin: 4px 0 16px; }
 .hub-phone { display: grid; gap: 10px; width: 200px; text-decoration: none; color: inherit; font-size: 14px; }
 .hub-phone img { width: 100%; height: auto; border-radius: 26px; border: 6px solid #1c1f26; box-shadow: 0 10px 30px rgba(13,14,18,.18); }
+
+/* Hub: font pack download (9 Dec) */
+.hub-fontpack { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; }
+.hub-fontpack p { margin: 0 0 10px; }
+@media (max-width: 860px) { .hub-fontpack { grid-template-columns: 1fr; } }
