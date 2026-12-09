@@ -15,7 +15,7 @@ INDA Group bankama i finansijskim institucijama obezbeđuje specijaliste koji su
 
 **01 Core banking**
 - Temenos T24/Transact: implementacija, prilagođavanje, nadogradnje, podrška
-- Oracle FLEXCUBE, Avaloq, IN2 core, iSend
+- Oracle Banking, Avaloq, IN2 core, iSend
 - Tim sertifikovanih Temenos stručnjaka
 
 **02 Bankarski podaci i rizik**
@@ -44,9 +44,9 @@ Projektni INDA tim koji preuzima tok posla, sa jasnim obimom, ili kao upravljana
 ## Brojevi
 
 01 **Od 2015.** Iz Beograda, radimo širom Evrope, Bliskog istoka i Afrike.
-02 **15+ godina** međunarodnog projektnog iskustva u timu.
+02 **10+ godina** međunarodnog projektnog iskustva u timu.
 03 **45+ klijenata** Banke, finansijske institucije i kompanije.
-04 **150+ projekata** Isporučeno u 30+ zemalja.
+04 **150+ projekata** Isporučeno u 12+ zemalja.
 
 Završna poruka: Core banking ekspertiza, kada vam zatreba.
 Podnožje: info@inda-group.com · +381 11 2406 864 · Miloja Đaka 35, 11040 Beograd · Skenirajte · inda-group.com

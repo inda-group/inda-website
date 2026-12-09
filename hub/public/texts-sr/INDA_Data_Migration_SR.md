@@ -49,7 +49,7 @@ Projektni INDA tim koji preuzima tok posla, sa jasnim obimom, ili kao upravljana
 ## Zašto INDA
 
 01 **Sertifikovani Temenos stručnjaci**
-Dokazani rezultati u više banaka. 15+ godina na međunarodnim projektima.
+Dokazani rezultati u više banaka. 10+ godina na međunarodnim projektima.
 
 02 **Fleksibilna saradnja**
 Ustupanje stručnjaka, projektni timovi ili upravljana usluga.

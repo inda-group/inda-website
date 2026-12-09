@@ -35,7 +35,7 @@ Specijalisti za implementaciju, prilagođavanje, nadogradnje i kontinuiranu podr
 - T24/Transact razvoj: Java, InfoBasic, TAFJ, TAFC
 
 **04 Drugi core banking sistemi**
-- Oracle FLEXCUBE
+- Oracle Banking
 - Avaloq
 - IN2 core
 - iSend
@@ -51,7 +51,7 @@ Projektni INDA tim koji preuzima tok posla, sa jasnim obimom, ili kao upravljana
 ## Zašto INDA
 
 01 **Sertifikovani Temenos stručnjaci**
-Dokazani rezultati u više banaka. 15+ godina na međunarodnim projektima.
+Dokazani rezultati u više banaka. 10+ godina na međunarodnim projektima.
 
 02 **Fleksibilna saradnja**
 Ustupanje stručnjaka, projektni timovi ili upravljana usluga.
