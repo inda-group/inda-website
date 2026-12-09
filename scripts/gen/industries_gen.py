@@ -46,11 +46,20 @@ def name_of(l, slug):
     a = [d['anchor'] for d in IND if d['slug'] == slug][0]
     return F[l]['names'][a][0]
 
+OTHERS_H2 = {'en': 'The same team, seven other industries.', 'de': 'Dasselbe Team, sieben weitere Branchen.',
+             'es': 'El mismo equipo, siete sectores más.', 'fr': 'La même équipe, sept autres secteurs.', 'sr': 'Isti tim, još sedam industrija.'}
+OTHERS_ALL = {'en': 'Eight industries, one way of working.', 'de': 'Acht Branchen, eine Arbeitsweise.',
+              'es': 'Ocho sectores, una forma de trabajar.', 'fr': 'Huit secteurs, une seule façon de travailler.', 'sr': 'Osam industrija, jedan način rada.'}
+
 def others_html(l, slug):
+    # photo tiles for the other seven industries + a dark "All industries" tile (thumbs: /media/industries/<slug>-thumb.jpg)
     pre, u = P(l), UI[l]
-    items = ''.join(f'<li><a href="/{pre}industries/{d["slug"]}/">{name_of(l, d["slug"])}</a></li>' for d in IND if d['slug'] != slug)
-    return (f' <section class="section ind-others"> <div class="wrap"> <div class="ind-others__head"><p class="eyebrow">{u["others"]}</p>'
-            f'<a class="ind-others__all" href="/{pre}industries/">{u["all"]}</a></div> <ul class="ind-others__list">{items}</ul> </div> </section>')
+    items = ''.join(f'<li><a class="ind-tile" href="/{pre}industries/{d["slug"]}/"><span class="ind-tile__img"><img src="/media/industries/{d["slug"]}-thumb.jpg" alt="" loading="lazy" width="640" height="360"></span>'
+                    f'<span class="ind-tile__name">{name_of(l, d["slug"])}</span></a></li>' for d in IND if d['slug'] != slug)
+    items += (f'<li><a class="ind-tile ind-tile--all" href="/{pre}industries/"><span class="ind-tile__all-sub">{OTHERS_ALL[l]}</span>'
+              f'<span class="ind-tile__name">{u["all"].rstrip(" →")}</span></a></li>')
+    return (f' <section class="section section--surface ind-others"> <div class="wrap"> <div class="ind-others__head"><p class="eyebrow">{u["others"]}</p><h2>{OTHERS_H2[l]}</h2></div>'
+            f' <ul class="ind-others__grid">{items}</ul> </div> </section>')
 
 def cases_html(l, slugs, similar):
     u = UI[l]
