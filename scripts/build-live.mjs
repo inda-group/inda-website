@@ -37,6 +37,7 @@ DirectoryIndex index.html index.php
 ErrorDocument 404 /404.php
 AddType "text/markdown; charset=utf-8" .md
 AddType "application/json; charset=utf-8" .json
+AddType "application/manifest+json" .webmanifest
 AddType "text/plain; charset=utf-8" .txt
 AddType "text/vcard; charset=utf-8" .vcf
 RewriteEngine On
