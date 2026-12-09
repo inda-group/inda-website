@@ -3,23 +3,38 @@ import HubLayout from '../../layouts/HubLayout.astro';
 ---
 <HubLayout path="agent-ready/"
   title={"Agent ready · INDA Communication Hub"}
-  description={"Can ChatGPT, Claude, Perplexity and Copilot find, read and cite inda-group.com? What we check and what is still open."}>
-<header class="hx-head"> <h1>Agent ready</h1> <p class="hx-lead">Can AI assistants (ChatGPT, Claude, Perplexity, Copilot) find, read and cite inda-group.com? What we check and what is still open.</p> <p class="hx-meta"><span class="chip chip--planned">Planned</span>Updated 1 Dec 2026</p> </header>
-<section class="section"> <div class="wrap hub-planned"> <div> <p class="eyebrow">What we check</p> <ul class="hub-list">
-<li>Pages readable without JavaScript: done, the site is static HTML</li>
-<li>Clear structure: one H1 per page, headings in order, header, main and footer landmarks</li>
-<li>Canonical URL, language and Open Graph tags on every page, with hreflang links between EN, DE, ES and FR: done</li>
-<li>robots.txt with rules for AI bots (GPTBot, ClaudeBot, PerplexityBot…) and a link to the sitemap</li>
-<li>sitemap.xml for all four languages</li>
-<li>Content Signals: whether AI may use the site for search and citing, and for training</li>
-<li>Useful 404 page with links back into the site: done</li>
-<li>Optional: Markdown versions of key pages, llms.txt (fits the Knowledge files)</li>
-<li>Not relevant for INDA: API, OAuth, MCP and commerce checks</li>
-</ul> <p class="eyebrow">How we test</p> <ul class="hub-list">
-<li><a href="https://isitagentready.com/" rel="noopener">isitagentready.com</a> and <a href="https://is-agentic.com/" rel="noopener">is-agentic.com</a>, on the live site, before launch and after each release</li>
-<li>Scores logged next to the monthly Analytics report; AI referrals (chatgpt.com, perplexity.ai…) show in GA4 under Referrals</li>
-</ul> </div> <div class="hub-waits"> <p class="eyebrow">Waiting for</p> <ul class="hub-list">
-<li>INDA's decision: may AI tools use the site's content for training, or only for search and citing?</li>
-<li>The live site (scanners test the public address, not /dev)</li>
+  description={"Can ChatGPT, Claude, Perplexity and Copilot find, read and cite inda-group.com? Checked: Is Agentic 100/100 on 9 Dec 2026."}>
+<header class="hx-head"> <h1>Agent ready</h1> <p class="hx-lead">Can AI assistants (ChatGPT, Claude, Perplexity, Copilot) find, read and cite inda-group.com? Checked on the live site: 100 out of 100.</p> <p class="hx-meta"><span class="chip chip--ready">Ready</span>Checked 9 Dec 2026</p> </header>
+
+<section class="section"> <div class="wrap">
+<div class="an-grid">
+<div class="an-card"> <p class="eyebrow">Is Agentic · 9 Dec 2026, 13:12 UTC</p> <b>100 / 100 · Strong technical baseline</b>
+<img src="/agent-ready/is-agentic-2026-12-09.jpg" alt="Is Agentic result for inda-group.com: 100 out of 100, snapshot 9 December 2026, 13:12 UTC" width="800" height="617" loading="lazy" style="width:100%;height:auto;margin-top:16px;border:1px solid color-mix(in srgb, var(--ink) 12%, transparent);border-radius:10px">
+<span class="hub-dl"><a href="https://is-agentic.com/scan/inda-group.com" target="_blank" rel="noopener">Open the scan ↗</a></span> </div>
+<div class="an-card"> <p class="eyebrow">What the scan confirmed</p> <b>Agents can reach, read and use the site</b>
+<dl class="an-facts">
+<dt>Access</dt><dd>Agents and AI crawlers can reach the site; no bot walls</dd>
+<dt>Content</dt><dd>Static HTML, plus every page as Markdown (ask for text/markdown or add index.md)</dd>
+<dt>Errors</dt><dd>Missing pages return a real 404 with links back into the site, also in Markdown</dd>
+<dt>Guide</dt><dd>llms.txt with a "When to use INDA Group" section</dd>
+<dt>Data</dt><dd>Organization JSON-LD with description, services and contact</dd>
+<dt>Rules</dt><dd>robots.txt Content Signals: search and citing yes, AI training no</dd>
+</dl> </div>
+</div>
+</div> </section>
+
+<section class="section"> <div class="wrap hub-planned"> <div> <p class="eyebrow">Also in place</p> <ul class="hub-list">
+<li>Canonical URL, hreflang (EN, DE, ES, FR, SR), Open Graph and sitemap.xml on every page</li>
+<li>Contact form exposed to browser agents (WebMCP: <code>contact_inda_group</code>); sending still needs the person's consent</li>
+<li>With the next release: an agent skill (<code>/.well-known/agent-skills/</code>), a resource catalog (<code>/.well-known/ai-catalog.json</code>) and read-only WebMCP tools on every page</li>
+</ul> <p class="eyebrow" style="margin-top:28px">Left out on purpose</p> <ul class="hub-list">
+<li>MCP Server Card, API catalog, DNS-AID, OAuth: INDA has no API, MCP server or agent to announce, so these would be false</li>
+<li>isitagentready.com reports them as missing; that is expected</li>
+</ul> <p class="eyebrow" style="margin-top:28px">How we test</p> <ul class="hub-list">
+<li><a href="https://is-agentic.com/" rel="noopener">is-agentic.com</a> and <a href="https://isitagentready.com/" rel="noopener">isitagentready.com</a> on the live site, after each release</li>
+<li>Scores logged here; AI referrals (chatgpt.com, perplexity.ai…) show in GA4 under Referrals</li>
+</ul> </div> <div class="hub-waits"> <p class="eyebrow">Still open</p> <ul class="hub-list">
+<li>Brand search: Google does not yet rank inda-group.com for "INDA Group Temenos" or "INDA Group core banking". The site is new; it should improve as Google indexes it (Search Console)</li>
+<li>Re-scan after the next release</li>
 </ul> </div> </div> </section>
 </HubLayout>
