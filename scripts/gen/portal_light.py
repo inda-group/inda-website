@@ -177,52 +177,19 @@ PROJECT = """      <div class="tabs"><a href="#" aria-current="true">Summary</a>
       </section>
 """
 
-REQUESTS = """      <div class="grid grid--2">
-        <section class="card">
-          <h2>Your requests</h2>
-          <!-- PHP: requests for this client, newest first -->
-          <div class="table-wrap"><table class="table">
-            <thead><tr><th>Request</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>Extra tester for UAT cycle 3<br><span class="num">REQ-321</span></td><td>Change</td><td class="num">09.12.2026</td><td><span class="badge badge--open">Open</span></td></tr>
-              <tr><td>Interest accrual differs after migration<br><span class="num">REQ-318</span></td><td>Issue</td><td class="num">08.12.2026</td><td><span class="badge badge--risk">Needs your reply</span></td></tr>
-              <tr><td>Access for two new users<br><span class="num">REQ-312</span></td><td>Question</td><td class="num">01.12.2026</td><td><span class="badge badge--progress">In progress</span></td></tr>
-              <tr><td>Report template for regulator<br><span class="num">REQ-297</span></td><td>Change</td><td class="num">18.11.2026</td><td><span class="badge badge--done">Closed</span></td></tr>
-            </tbody>
-          </table></div>
-        </section>
-
-        <section class="card" id="new">
-          <h2>New request</h2>
-          <!-- PHP: post to requests.php, add csrf_token, then show the alert--ok message. -->
-          <div class="alert alert--ok" hidden>Thank you. Your request REQ-322 is registered; we reply within one working day.</div>
-          <form method="post" action="requests.html">
-            <input type="hidden" name="csrf_token" value="">
-            <div class="field">
-              <label for="r-project">Project</label>
-              <select id="r-project" name="project"><option>T24 to Transact upgrade</option><option>Temenos Data Hub reports</option><option>Other</option></select>
-            </div>
-            <div class="field">
-              <label for="r-type">Type</label>
-              <select id="r-type" name="type"><option>Question</option><option>Issue</option><option>Change</option></select>
-            </div>
-            <div class="field">
-              <label for="r-title">Subject</label>
-              <input id="r-title" name="title" type="text" maxlength="120" required>
-            </div>
-            <div class="field">
-              <label for="r-text">Description</label>
-              <textarea id="r-text" name="description" required></textarea>
-              <small>Steps, expected and actual result, screenshots if you have them.</small>
-            </div>
-            <div class="field">
-              <label for="r-file">Attachment</label>
-              <input id="r-file" name="attachment" type="file">
-            </div>
-            <button class="btn btn--full" type="submit">Send request</button>
-          </form>
-        </section>
-      </div>
+REQUESTS = """      <section class="card">
+        <h2>Your requests</h2>
+        <!-- PHP: requests for this client, newest first -->
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Request</th><th>ID</th><th>Project</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Extra tester for UAT cycle 3</td><td class="num">REQ-321</td><td>T24 to Transact upgrade</td><td>Change</td><td class="num">09.12.2026</td><td><span class="badge badge--open">Open</span></td></tr>
+            <tr><td>Interest accrual differs after migration</td><td class="num">REQ-318</td><td>T24 to Transact upgrade</td><td>Issue</td><td class="num">08.12.2026</td><td><span class="badge badge--risk">Needs your reply</span></td></tr>
+            <tr><td>Access for two new users</td><td class="num">REQ-312</td><td>Temenos Data Hub reports</td><td>Question</td><td class="num">01.12.2026</td><td><span class="badge badge--progress">In progress</span></td></tr>
+            <tr><td>Report template for regulator</td><td class="num">REQ-297</td><td>Temenos Data Hub reports</td><td>Change</td><td class="num">18.11.2026</td><td><span class="badge badge--done">Closed</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
 """
 
 ACCOUNT = """      <div class="grid grid--2">
@@ -257,17 +224,15 @@ ACCOUNT = """      <div class="grid grid--2">
             <li><div class="person"><span class="avatar">TB</span><div>Thomas Brunner<br><span class="meta">Viewer</span></div></div></li>
             <li><div class="person"><span class="avatar">LM</span><div>Laura Meier<br><span class="meta">Viewer</span></div></div></li>
           </ul>
-          <p class="meta" style="margin-top:12px;color:var(--muted);font-size:13px">To add or remove a user, send a request.</p>
+          <p class="meta" style="margin-top:12px;color:var(--muted);font-size:13px">To add or remove a user, contact your INDA contact.</p>
         </section>
       </div>
 """
 
 pages = {
     "index.html": LOGIN,
-    "overview.html": shell("overview.html", "Overview", "Customer Portal", OVERVIEW,
-                           '<a class="btn" href="requests.html#new">New request</a>'),
-    "project.html": shell("project.html", "T24 to Transact upgrade", "Project · PRJ-2041", PROJECT,
-                          '<a class="btn btn--ghost" href="requests.html#new">Ask about this project</a>'),
+    "overview.html": shell("overview.html", "Overview", "Customer Portal", OVERVIEW),
+    "project.html": shell("project.html", "T24 to Transact upgrade", "Project · PRJ-2041", PROJECT),
     "requests.html": shell("requests.html", "Requests", "Support and changes", REQUESTS),
     "account.html": shell("account.html", "Account", "Your profile", ACCOUNT),
 }

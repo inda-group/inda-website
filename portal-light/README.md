@@ -10,7 +10,7 @@ All data on the pages is sample data. Every place where real data or a PHP actio
 | `index.html` | Login | `login.php` (keep the existing `csrf_token` and session logic) |
 | `overview.html` | Overview: projects table | client's projects, requests, documents |
 | `project.html` | One project: status, phases, team, documents | project by id; documents through a `download.php` that checks the session |
-| `requests.html` | Request list + new request form | requests table; form posts with `csrf_token` |
+| `requests.html` | Request list | requests table |
 | `account.html` | Profile, notifications, password, users of the client company | user record; users card only for the client's admin |
 | `assets/portal.css` | All styles | change colours only in `:root` |
 | `assets/inda-logo.svg`, `assets/favicon.svg` | Logo and icon | — |
