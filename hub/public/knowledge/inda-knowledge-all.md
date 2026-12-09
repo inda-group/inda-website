@@ -192,7 +192,7 @@ How it works: request (issue, platform version, seniority, start date) → CVs o
 - Use the brand and voice files. One message per post; name the service and the bank's problem.
 
 ### Privacy and accessibility
-- The site follows GDPR and Serbia's data protection law (ZZPL). Analytics, Meta Pixel and LinkedIn tracking load only after the visitor accepts cookies.
+- The site follows GDPR and Serbia's data protection law (ZZPL). Google Analytics loads only after the visitor accepts cookies.
 - Never put personal data of clients or candidates into posts, slides or AI tools without consent.
 - Accessibility target: WCAG 2.2 AA. Write alt text for every image, keep contrast high, never put text only inside images.
 

@@ -1,8 +1,47 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
+// Looker Studio embed URL (File → Embed report → Embed URL). Empty = the setup steps are shown instead.
+const REPORT_EMBED = '';
 ---
 <HubLayout path="analytics/"
   title={"Analytics · INDA Communication Hub"}
-  description={"What we measure, which actions count as a lead, and a short monthly report."}>
-<header class="hx-head"> <h1>Analytics</h1> <p class="hx-lead">What we measure, which actions count as a lead, and a short monthly report.</p> <p class="hx-meta"><span class="chip chip--planned">Planned</span>Updated 29 Nov 2026</p> </header>   <section class="section"> <div class="wrap hub-planned"> <div> <p class="eyebrow">What this page will hold</p> <ul class="hub-list"><li>Tools: Google Analytics 4, Meta Pixel, LinkedIn Insight Tag, all loaded only after cookie consent</li><li>What counts as a lead: contact form sent, newsletter sign-up, “Book a discovery call”, “Ask for CVs”, email and phone clicks</li><li>A one-page monthly report: visits, leads, top pages, where visitors come from</li><li>Retention: 14 months, Google signals off</li></ul> </div> <div class="hub-waits"> <p class="eyebrow">Waiting for</p> <ul class="hub-list"><li>GA4 Measurement ID</li><li>Meta Pixel ID and domain verification code</li><li>LinkedIn Insight Tag Partner ID</li></ul> </div> </div> </section>
+  description={"Google Analytics 4 and Search Console for inda-group.com, both on the marketing@inda-group.com Google account."}>
+<header class="hx-head"> <h1>Analytics</h1> <p class="hx-lead">Google Analytics 4 and Search Console for inda-group.com, both on the marketing@inda-group.com Google account. What we measure, what counts as a lead, and one live report.</p> <p class="hx-meta"><span class="chip chip--progress">In progress</span>Updated 9 Dec 2026</p> </header>
+<section class="section"> <div class="wrap"> <div class="head-row"> <div><p class="eyebrow">Connected</p><h2>Two Google tools, one account.</h2></div> <p class="lead">Sign in to Google as marketing@inda-group.com to open them. Both are linked to each other, so search data also shows in Analytics.</p> </div>
+<div class="an-grid">
+<div class="an-card"> <p class="eyebrow">Google Analytics 4 · live</p> <b>Visits, sources, leads</b>
+<dl class="an-facts"><dt>Account</dt><dd>INDA Group (417857945)</dd><dt>Property</dt><dd>inda-group.com (566433982)</dd><dt>Measurement ID</dt><dd>G-L1HVXM0MVT</dd><dt>Settings</dt><dd>Serbia time, EUR, 14-month retention, Google signals off</dd><dt>Consent</dt><dd>Loads only after a visitor accepts cookies (Consent Mode v2)</dd></dl>
+<span class="hub-dl"><a href="https://analytics.google.com/analytics/web/#/p566433982/reports/intelligenthome" target="_blank" rel="noopener">Open Analytics ↗</a></span> </div>
+<div class="an-card"> <p class="eyebrow">Search Console · live since 8 Dec</p> <b>How Google finds the site</b>
+<dl class="an-facts"><dt>Property</dt><dd>https://inda-group.com/ (URL prefix)</dd><dt>Verified</dt><dd>HTML file and meta tag on the site</dd><dt>Sitemap</dt><dd>inda-group.com/sitemap.xml, submitted (230 pages, 5 languages)</dd><dt>Linked</dt><dd>to the GA4 property above</dd><dt>Check</dt><dd>Pages indexed, search queries, errors</dd></dl>
+<span class="hub-dl"><a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Finda-group.com%2F" target="_blank" rel="noopener">Open Search Console ↗</a></span> </div>
+</div>
+<p class="note">Not used: Meta Pixel (dropped 9 Dec, INDA is on LinkedIn and X only). LinkedIn Insight Tag stays optional until LinkedIn ads start.</p>
+</div> </section>
+<section class="section section--surface" id="report"> <div class="wrap"> <div class="head-row"> <div><p class="eyebrow">Live report</p><h2>The numbers, right here.</h2></div> <p class="lead">One Looker Studio report with Analytics and Search Console together: visits, leads, top pages, sources and search queries for the last 28 days. It updates by itself.</p> </div>
+{REPORT_EMBED ? (
+<div class="an-embed"><iframe src={REPORT_EMBED} title="INDA website report" loading="lazy" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+) : (
+<div class="hub-planned"> <div> <p class="eyebrow">To switch it on (10 minutes, as marketing@)</p> <ol class="hub-list">
+<li>Open lookerstudio.google.com → Create → Report.</li>
+<li>Add data: Google Analytics → INDA Group → inda-group.com. Then Add data again: Search Console → https://inda-group.com/ → Site impression.</li>
+<li>Add four blocks: scorecards (users, sessions, key events), a time series, top pages, a table of search queries.</li>
+<li>Share → Manage access: the INDA team's Google accounts as viewers.</li>
+<li>File → Embed report → Enable embedding → copy the Embed URL and send it to Born Design. It appears on this page.</li>
+</ol> </div>
+<div class="hub-waits"> <p class="eyebrow">Good to know</p> <ul class="hub-list">
+<li>Google does not offer a widget of Analytics or Search Console itself; Looker Studio is Google's own way to show them on another page.</li>
+<li>Viewers see the report only when signed in with a Google account that has access, so the numbers stay private even inside the Hub.</li>
+</ul> </div> </div>
+)}
+</div> </section>
+<section class="section"> <div class="wrap hub-planned"> <div> <p class="eyebrow">What counts as a lead</p> <ul class="hub-list">
+<li>Contact form sent, “Book a call” and “Book a demo”, newsletter sign-up</li>
+<li>Clicks on the email address and the phone number</li>
+<li>Careers form sent (counted apart from sales leads)</li>
+</ul> </div>
+<div class="hub-waits"> <p class="eyebrow">Monthly</p> <ul class="hub-list">
+<li>First week of the month: visits, leads, top pages, sources, top search queries.</li>
+<li>One page, from the live report above.</li>
+</ul> </div> </div> </section>
 </HubLayout>

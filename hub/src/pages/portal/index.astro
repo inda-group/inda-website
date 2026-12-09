@@ -1,0 +1,29 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+---
+<HubLayout path="portal/"
+  title={"Customer portal · INDA Communication Hub"}
+  description={"inda-group.com/portal/: where INDA's clients log in to follow their projects, requests and documents. The new template in the V1 style."}>
+<header class="hx-head"> <h1>Customer portal</h1> <p class="hx-lead">inda-group.com/portal/: where INDA's clients log in to follow their projects, requests and documents. A new template in the V1 style is ready to connect to the existing PHP portal.</p> <p class="hx-meta"><span class="chip chip--progress">In progress</span>Updated 9 Dec 2026</p> </header>
+<section class="section"> <div class="wrap"> <div class="head-row"> <div><p class="eyebrow">Template · 5 pages</p><h2>Same look as the website.</h2></div> <p class="lead">Login, overview, one project, requests and account. Static HTML and one CSS file, no framework. Sample data only: every place where PHP puts real data is marked in the code.</p> </div>
+<div class="hub-mails hub-mails--wide">
+<div class="hub-mail"><a href="/portal/portal-index.jpg" target="_blank" rel="noopener"><img src="/portal/portal-index.jpg" alt="Portal login page" loading="lazy"></a><b>Login</b><p>Email and password. Keeps the existing session and CSRF logic.</p></div>
+<div class="hub-mail"><a href="/portal/portal-overview.jpg" target="_blank" rel="noopener"><img src="/portal/portal-overview.jpg" alt="Portal overview page" loading="lazy"></a><b>Overview</b><p>The client's projects in one table: phase, last update, status. Their INDA contact in the menu.</p></div>
+<div class="hub-mail"><a href="/portal/portal-project.jpg" target="_blank" rel="noopener"><img src="/portal/portal-project.jpg" alt="Portal project page" loading="lazy"></a><b>Project</b><p>Status, phases, the team and documents. Documents download only through a script that checks the login.</p></div>
+<div class="hub-mail"><a href="/portal/portal-requests.jpg" target="_blank" rel="noopener"><img src="/portal/portal-requests.jpg" alt="Portal requests page" loading="lazy"></a><b>Requests</b><p>The client's requests as a list. Account (profile, password, users of the client company) is the fifth page.</p></div>
+</div>
+<p class="mt-2"><span class="hub-dl"><a href="/portal/INDA_Customer_Portal_template.zip" download="INDA_Customer_Portal_template.zip">Template (HTML + CSS + README) ↓</a></span></p>
+</div> </section>
+<section class="section section--surface"> <div class="wrap hub-planned"> <div> <p class="eyebrow">Rules</p> <ul class="hub-list">
+<li>Address: https://inda-group.com/portal/. Clients get their login from INDA; there is no public sign-up.</li>
+<li>Hidden from search engines (noindex) and not linked in the site menu, only from emails and contracts.</li>
+<li>Client documents are served only after login. The <code>portal/storage/</code> folder must deny direct access.</li>
+<li>Every client sees only their own projects; the client's admin can manage their colleagues' accounts.</li>
+<li>Support for the portal: INDA IT. The design and the template: Born Design.</li>
+</ul> </div>
+<div class="hub-waits"> <p class="eyebrow">Next</p> <ul class="hub-list">
+<li>INDA IT connects the template to the existing PHP (README in the zip, step by step).</li>
+<li>Protect <code>portal/storage/</code> (one line: <code>Require all denied</code>) before more documents go there.</li>
+<li>Test with one real client account, then switch.</li>
+</ul> </div> </div> </section>
+</HubLayout>

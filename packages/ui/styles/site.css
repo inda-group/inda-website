@@ -9676,3 +9676,16 @@ html[data-theme="dark"] .svc-products a {
 /* engagement-model tabs: keep clear of the rule below */
 .model-jump { margin-bottom: 40px; }
 @media (max-width: 700px) { .model-jump { margin-bottom: 28px; } }
+
+/* Hub: analytics cards and report embed (9 Dec) */
+.an-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 20px; }
+.an-card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+.an-card .eyebrow { margin: 0; }
+.an-card b { font-size: 20px; font-weight: 500; }
+.an-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 4px 0 8px; font-size: 15px; }
+.an-facts dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.an-facts dd { margin: 0; }
+.an-embed { position: relative; aspect-ratio: 16 / 10; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.an-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 900px) { .an-grid { grid-template-columns: minmax(0, 1fr); } .an-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .an-facts dd { margin-bottom: 8px; } }
+.hub-mails--wide .hub-mail img { aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; }
