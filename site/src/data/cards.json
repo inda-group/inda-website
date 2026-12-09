@@ -38,5 +38,25 @@
       }
     ],
     "linkedin": ""
+  },
+  {
+    "slug": "stefana-pavlovic",
+    "first": "Stefana",
+    "last": "Pavlović",
+    "title": "Developer",
+    "email": "stefana.pavlovic@inda-group.com",
+    "phones": [
+      {
+        "label": "Mobile",
+        "type": "CELL",
+        "number": "+381 64 853 1994"
+      },
+      {
+        "label": "Office",
+        "type": "WORK",
+        "number": "+381 11 2406 864"
+      }
+    ],
+    "linkedin": ""
   }
 ]

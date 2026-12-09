@@ -1,0 +1,60 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import cards from '../../../../site/src/data/cards.json';
+import { personSignature, companySignature, signatureFile } from '../../lib/signature.mjs';
+// People come from site/src/data/cards.json (the same list as the business cards):
+// add a person or change a number there, and the card and the signature both update.
+const ascii = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj').replace(/Đ/g, 'Dj');
+const sigs = [
+  ...cards.map((c) => ({ id: c.slug, name: `${c.first} ${c.last}`, role: c.title, html: personSignature(c), file: `INDA_Signature_${ascii(c.first)}_${ascii(c.last)}.html` })),
+  { id: 'company', name: 'INDA Group (info@)', role: 'Shared mailbox', html: companySignature(), file: 'INDA_Signature_Company.html' },
+].map((s) => ({ ...s, href: 'data:text/html;charset=utf-8,' + encodeURIComponent(signatureFile(`Signature · ${s.name}`, s.html)) }));
+---
+<HubLayout path="signatures/"
+  title={"Email signatures · INDA Communication Hub"}
+  description={"Email signatures for INDA people and the info@ mailbox: copy with one click, paste into Gmail, Outlook or Apple Mail."}>
+<header class="hx-head"> <h1>Email signatures</h1> <p class="hx-lead">One signature per person, plus one for info@. Click Copy, then paste it into your mail program. Same details as the business cards, so they always match.</p> <p class="hx-meta"><span class="chip chip--ready">Ready</span>Updated 9 Dec 2026</p> </header>
+
+<section class="section" style="padding-top:24px"> <div class="wrap">
+<div class="hub-sigs">
+{sigs.map((s) => (
+  <div class="hub-sig">
+    <p class="eyebrow">{s.name}</p>
+    <div class="hub-sig__box" set:html={s.html} />
+    <div id={`sig-${s.id}`} hidden set:html={s.html} />
+    <div class="hub-sig__btns">
+      <button class="btn btn--sm" type="button" data-sigcopy={`sig-${s.id}`}>Copy signature</button>
+      <a class="btn btn--sm btn--ghost" href={s.href} download={s.file}>HTML ↓</a>
+    </div>
+  </div>
+))}
+</div>
+<p class="hub-note" style="margin-top:20px;font-size:14px">New person or changed number or title: send it to Born Design. It goes into one list, and the signature and the digital business card update together on the next publish.</p>
+</div> </section>
+
+<section class="section section--surface"> <div class="wrap hub-planned"> <div>
+<p class="eyebrow">Put it in your mail program (once)</p>
+<ul class="hub-list">
+<li><b>Gmail</b> (browser): ⚙ → <b>See all settings</b> → <b>General</b> → <b>Signature</b> → <b>Create new</b> → paste → under <b>Signature defaults</b> choose it for new emails and for replies → <b>Save changes</b> at the bottom.</li>
+<li><b>Outlook</b> (new Outlook and outlook.com): ⚙ → <b>Account</b> → <b>Signatures</b> → <b>New signature</b> → paste → choose it as default for new messages and replies → <b>Save</b>.</li>
+<li><b>Outlook classic</b> (Windows): <b>File</b> → <b>Options</b> → <b>Mail</b> → <b>Signatures</b> → <b>New</b> → paste → set <b>New messages</b> and <b>Replies/forwards</b> → <b>OK</b>.</li>
+<li><b>Apple Mail</b> (Mac): <b>Mail</b> → <b>Settings</b> → <b>Signatures</b> → choose the account → <b>+</b> → paste. Untick <b>Always match my default message font</b>, otherwise the layout is lost.</li>
+<li><b>iPhone Mail</b>: open this page on the phone, tap <b>Copy signature</b>, then <b>Settings</b> → <b>Apps</b> → <b>Mail</b> → <b>Signature</b> → paste. If the formatting disappears, shake the phone right after pasting and tap <b>Undo</b>: the formatted version comes back.</li>
+<li>If Copy does not work in your browser: download <b>HTML ↓</b>, open the file, select all (Ctrl/Cmd+A), copy and paste.</li>
+</ul>
+<p class="eyebrow" style="margin-top:28px">Srpski</p>
+<ul class="hub-list">
+<li><b>Gmail</b> (pregledač): ⚙ → <b>See all settings</b> → <b>General</b> → <b>Signature</b> → <b>Create new</b> → nalepite → u <b>Signature defaults</b> izaberite potpis za nove poruke i odgovore → <b>Save changes</b> na dnu.</li>
+<li><b>Outlook</b> (novi Outlook i outlook.com): ⚙ → <b>Account</b> → <b>Signatures</b> → <b>New signature</b> → nalepite → podrazumevani za nove poruke i odgovore → <b>Save</b>.</li>
+<li><b>Outlook classic</b> (Windows): <b>File</b> → <b>Options</b> → <b>Mail</b> → <b>Signatures</b> → <b>New</b> → nalepite → podesite <b>New messages</b> i <b>Replies/forwards</b> → <b>OK</b>.</li>
+<li><b>Apple Mail</b> (Mac): <b>Mail</b> → <b>Settings</b> → <b>Signatures</b> → nalog → <b>+</b> → nalepite. Isključite <b>Always match my default message font</b>.</li>
+<li><b>iPhone Mail</b>: otvorite ovu stranu na telefonu, tapnite <b>Copy signature</b>, pa <b>Settings</b> → <b>Apps</b> → <b>Mail</b> → <b>Signature</b> → nalepite. Ako formatiranje nestane, odmah protresite telefon i tapnite <b>Undo</b>.</li>
+</ul>
+</div> <div class="hub-waits"> <p class="eyebrow">Good to know</p> <ul class="hub-list">
+<li>The logo loads from inda-group.com, so some recipients see it only after they allow images.</li>
+<li>Fonts: Arial is used where IBM Plex is not installed. That is intended.</li>
+<li>One signature per mailbox. info@ uses the company signature.</li>
+</ul> </div> </div> </section>
+
+<script is:inline>document.addEventListener('click',async function(e){var b=e.target.closest('[data-sigcopy]');if(!b)return;var t=b.textContent,el=document.getElementById(b.dataset.sigcopy),h=el.innerHTML,p=el.textContent.replace(/\s+/g,' ').trim();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([p],{type:'text/plain'})})]);b.textContent='Copied ✓';}catch(err){try{var d=document.createElement('div');d.contentEditable='true';d.innerHTML=h;d.style.cssText='position:fixed;left:-9999px';document.body.appendChild(d);var r=document.createRange();r.selectNodeContents(d);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();d.remove();b.textContent='Copied ✓';}catch(e2){b.textContent='Use HTML ↓';}}setTimeout(function(){b.textContent=t},2200);});</script>
+</HubLayout>
