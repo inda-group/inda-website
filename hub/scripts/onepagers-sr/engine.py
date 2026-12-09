@@ -114,7 +114,7 @@ def overlay_html(L, spec, offsets):
         divs.append(f'<div data-i="{idx[0]}" data-max="{limit:.2f}" data-maxh="{maxh:.2f}" style="{";".join(style)}">{body}</div>')
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}
 @page{{size:595.276pt 841.89pt;margin:0}}html,body{{margin:0;width:595.276pt;height:841.89pt;background:transparent;overflow:hidden;position:relative}}
-div{{position:absolute;font-kerning:normal;text-rendering:geometricPrecision}}</style></head><body>{"".join(divs)}</body></html>'''
+div{{position:absolute;font-kerning:normal;text-rendering:geometricPrecision}}*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>{"".join(divs)}</body></html>'''
 
 # ---------- 3. strip text and merge ----------
 COLOUR_OPS = {'rg', 'RG', 'g', 'G', 'k', 'K', 'cs', 'CS', 'sc', 'SC', 'scn', 'SCN', 'gs'}
