@@ -1,11 +1,13 @@
 // Email signatures for INDA, built from the same data as the digital business cards
 // (site/src/data/cards.json for people, site/src/data/card-org.mjs for the company).
 // Table HTML with inline styles: pastes cleanly into Gmail, Outlook and Apple Mail.
-// No monospace: Plex Mono is rarely installed and falls back to Courier New. Sans with Arial fallback only.
+// Fallback is Arial everywhere: Courier New made the role label look like a typewriter.
 // The logo loads from https://inda-group.com/email/inda-logo.png.
 import { ORG } from '../../../site/src/data/card-org.mjs';
 
 const F = "font-family:'IBM Plex Sans',Arial,Helvetica,sans-serif";
+// Role label: IBM Plex Mono where installed, otherwise Arial (never Courier New), same spaced caps
+const L = "font-family:'IBM Plex Mono',Arial,Helvetica,sans-serif";
 const INK = '#0d0e12', BLUE = '#0078aa', MUTED = '#565a63', LINE = '#dfe4e4';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tel = (n) => `<a href="tel:${n.replace(/\s/g, '')}" style="color:${INK};text-decoration:none">${esc(n).replace(/ /g, '&nbsp;')}</a>`;
@@ -16,7 +18,7 @@ export const ADDRESS = `${ORG.street}, ${ORG.zip} ${ORG.city}, ${ORG.country}`;
 function table(name, role, lines) {
   return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;${F};color:${INK}">
 <tr><td style="padding:0 0 10px 0"><div style="${F};font-size:15px;line-height:20px;font-weight:500;color:${INK}">${esc(name)}</div>
-<div style="${F};font-size:12px;line-height:18px;color:${BLUE}">${esc(role)}</div></td></tr>
+<div style="${L};font-size:10px;line-height:16px;letter-spacing:1.2px;font-weight:500;text-transform:uppercase;color:${BLUE}">${esc(role)}</div></td></tr>
 <tr><td style="padding:0 0 10px 0;border-top:1px solid ${LINE};line-height:0;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:0 0 8px 0"><a href="${ORG.url}"><img src="${ORG.url}email/inda-logo.png" width="105" height="20" alt="INDA Group" style="display:block;border:0;width:105px;height:20px"></a></td></tr>
 <tr><td style="${F};font-size:12px;line-height:18px;color:${INK}">${lines.join('<br>\n')}</td></tr>
