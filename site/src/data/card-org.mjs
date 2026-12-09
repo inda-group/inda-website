@@ -6,6 +6,6 @@ export const ORG = {
   zip: '11000',
   country: 'Serbia',
   url: 'https://inda-group.com/',
-  phone: '+381 11 454 8792',
+  phone: '+381 11 2406 864',
   linkedin: 'https://www.linkedin.com/company/inda-group-doo/',
 };

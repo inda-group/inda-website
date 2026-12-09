@@ -9,7 +9,7 @@
 - VAT / tax no. (PIB): 109084095
 
 ## Office
-- Inda Group d.o.o., Miloja Đaka 35, 11000 Belgrade, Serbia (the only address; no other office)
+- Inda Group d.o.o., Miloja Đaka 35, 11040 Belgrade, Serbia (the only address; no other office)
 
 ## Leadership
 - **Ivana Jovanović** — Managing Director. Leads INDA; before that, two decades in project and programme delivery, including Temenos, Asseco SEE and Tellabs.
@@ -23,8 +23,8 @@ Banks and enterprises, primarily across Europe (16 countries so far). The Middle
 
 ## Contact
 - Website: https://inda-group.com
-- Email: info@inda-group.com (marketing@inda-group.com for newsletter, analytics and social accounts)
-- Phone: +381 11 454 8792
+- Email: info@inda-group.com (marketing@inda-group.com for newsletter, analytics and social accounts; hr@inda-group.com for job applications)
+- Phone: +381 11 2406 864
 - LinkedIn: https://www.linkedin.com/company/inda-group-doo/
 - X and Instagram: links to follow.
 

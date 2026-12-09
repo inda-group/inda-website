@@ -1,5 +1,5 @@
 {
   "_note": "Where form messages go. dev = review copy at /dev (everything to marketing@). live = inda-group.com: confirm the addresses with INDA before launch.",
   "dev":  { "default": "marketing@inda-group.com" },
-  "live": { "default": "snp@inda-group.com", "sales": "snp@inda-group.com", "careers": "info@inda-group.com", "newsletter": "marketing@inda-group.com" }
+  "live": { "default": "snp@inda-group.com", "sales": "snp@inda-group.com", "careers": "hr@inda-group.com", "newsletter": "marketing@inda-group.com" }
 }

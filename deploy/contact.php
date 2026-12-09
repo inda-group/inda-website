@@ -119,7 +119,7 @@ if ($type === 'contact') {
     'sr' => ['Hvala što ste kontaktirali INDA Group',
       "Poštovani,\n\nhvala što ste kontaktirali INDA Group. Primili smo vaš upit i odgovorićemo vam u roku od jednog radnog dana.\n\nAko želite nešto da dodate, samo odgovorite na ovaj mejl.\n\nSrdačan pozdrav,\nINDA Group"],
   ][$L];
-  $foot = "\n\n--\nInda Group d.o.o. · Miloja Đaka 35, 11000 Belgrade, Serbia\n+381 11 454 8792 · https://inda-group.com/\n";
+  $foot = "\n\n--\nInda Group d.o.o. · Miloja Đaka 35, 11040 Belgrade, Serbia\n+381 11 2406 864 · https://inda-group.com/\n";
   $h = "From: INDA Group <$FROM>\r\nReply-To: $TO\r\nContent-Type: text/plain; charset=UTF-8\r\nAuto-Submitted: auto-replied\r\n";
   @mail($email, '=?UTF-8?B?' . base64_encode($T[0]) . '?=', $T[1] . $foot, $h, "-f$FROM");
 }
