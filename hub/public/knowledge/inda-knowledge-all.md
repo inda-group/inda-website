@@ -140,7 +140,7 @@ Banks and enterprises, primarily across Europe (16 countries so far). The Middle
 
 ### Contact
 - Website: https://inda-group.com
-- Email: info@inda-group.com (marketing@inda-group.com for newsletter, analytics and social accounts; hr@inda-group.com for job applications)
+- Email: snp@inda-group.com (do not publish info@: spam; marketing@inda-group.com for newsletter, analytics and social accounts; hr@inda-group.com for job applications)
 - Phone: +381 11 2406 864
 - LinkedIn: https://www.linkedin.com/company/inda-group-doo/
 - X and Instagram: links to follow.
@@ -287,7 +287,7 @@ Bookings is included in Microsoft 365 Business Standard and Business Premium and
 
 ### 2. Create the booking page
 - Name: **INDA Group – Discovery call**
-- Business email: **info@inda-group.com**
+- Business email: **snp@inda-group.com**
 - Time zone: **Central European Time (Belgrade)**
 - Logo: the INDA logo PNG from the hub (Design system › Logo)
 - Language: English

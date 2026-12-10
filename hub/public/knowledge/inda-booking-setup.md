@@ -9,7 +9,7 @@ Bookings is included in Microsoft 365 Business Standard and Business Premium and
 
 ## 2. Create the booking page
 - Name: **INDA Group – Discovery call**
-- Business email: **info@inda-group.com**
+- Business email: **snp@inda-group.com**
 - Time zone: **Central European Time (Belgrade)**
 - Logo: the INDA logo PNG from the hub (Design system › Logo)
 - Language: English

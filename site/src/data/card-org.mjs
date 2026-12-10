@@ -8,5 +8,5 @@ export const ORG = {
   url: 'https://inda-group.com/',
   phone: '+381 11 2406 864',
   linkedin: 'https://www.linkedin.com/company/inda-group-doo/',
-  email: 'info@inda-group.com',
+  email: 'snp@inda-group.com',
 };
