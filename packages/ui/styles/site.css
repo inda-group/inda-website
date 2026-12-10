@@ -8713,6 +8713,9 @@ html[data-theme="dark"] .regions-map--light .l-rg {
 .section--dark .inda-logo--v1 .inda-logo__word,
 html[data-theme="dark"] .inda-logo--v1 .inda-logo__mid,
 html[data-theme="dark"] .inda-logo--v1 .inda-logo__word { fill: #fff; }
+/* The menu panel (drawer) is white even when the header is dark: keep the logo in its normal colours there */
+html:not([data-theme="dark"]) .site-header[data-tone="dark"] .drawer .inda-logo--v1 .inda-logo__mid { fill: #6d6e70; }
+html:not([data-theme="dark"]) .site-header[data-tone="dark"] .drawer .inda-logo--v1 .inda-logo__word { fill: #0d0e12; }
 
 /* Mega menu: tighter left tabs and dropdown items (1 Dec) */
 .mega__inner--tabs {
