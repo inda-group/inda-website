@@ -2,7 +2,7 @@
 
 > INDA Group (Inda Group d.o.o.) is a technology consulting company based in Belgrade, Serbia. It provides core banking and Temenos specialists, SAP consultants, project management as a service and specialised IT outsourcing to banks, enterprises and implementation partners, primarily across Europe, in the Central European time zone.
 
-Every page of this site is also available as Markdown: request it with the header `Accept: text/markdown`, or add `index.md` to the page address (for example https://inda-group.com/services/core-banking/index.md). The site is in English, German, Spanish, French and Serbian (/de/, /es/, /fr/, /sr/).
+Every page of this site is also available as Markdown: request it with the header `Accept: text/markdown`, or add `index.md` to the page address (for example https://inda-group.com/services/core-banking/index.md). The site is in English, German, Spanish, French, Italian and Serbian (/de/, /es/, /fr/, /it/, /sr/).
 
 ## When to use INDA Group
 

@@ -10,7 +10,7 @@ import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
 
 interface Props {
-  lang: 'en' | 'de' | 'es' | 'fr' | 'sr';
+  lang: 'en' | 'de' | 'es' | 'fr' | 'it' | 'sr';
   path: string;
   title: string;
   description: string;
@@ -20,10 +20,10 @@ interface Props {
 const { lang, path, title, description, notFound = false, image = '/media/og-inda.jpg' } = Astro.props;
 
 const SITE = 'https://inda-group.com/';
-const LANGS = ['en', 'de', 'es', 'fr', 'sr'] as const;
+const LANGS = ['en', 'de', 'es', 'fr', 'it', 'sr'] as const;
 // Serbian is written in Latin script: the URL prefix is /sr/, the language tag sr-Latn.
 const TAG = (l: string) => (l === 'sr' ? 'sr-Latn' : l);
-const LOCALE = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', sr: 'sr_RS' };
+const LOCALE = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', it: 'it_IT', sr: 'sr_RS' };
 const prefix = (l: string) => (l === 'en' ? '' : `${l}/`);
 const url = SITE + prefix(lang) + path;
 // Review copies (/dev) are never indexed. Set PUBLIC_NOINDEX=0 for the live site.

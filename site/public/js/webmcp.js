@@ -4,7 +4,7 @@
 (function () {
   var mc = document.modelContext || navigator.modelContext;
   if (!mc || typeof mc.registerTool !== 'function') return;
-  var m = location.pathname.match(/^\/(de|es|fr|sr)\//);
+  var m = location.pathname.match(/^\/(de|es|fr|it|sr)\//);
   var prefix = m ? '/' + m[1] : '';
   var ctl = new AbortController();
   var md = function (path) {

@@ -9,9 +9,10 @@ import en from '../partials/footer.en.html?raw';
 import de from '../partials/footer.de.html?raw';
 import es from '../partials/footer.es.html?raw';
 import fr from '../partials/footer.fr.html?raw';
+import it from '../partials/footer.it.html?raw';
 import sr from '../partials/footer.sr.html?raw';
 
-const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr' };
+const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'it' | 'sr' };
 const env = import.meta.env;
 const cfg = JSON.stringify(JSON.stringify({
   gtm: env.PUBLIC_GTM_ID || '',
@@ -20,6 +21,6 @@ const cfg = JSON.stringify(JSON.stringify({
   li: env.PUBLIC_LINKEDIN_PARTNER_ID || '',
   key: 'consent-inda-v1',
 }));
-const html = ({ en, de, es, fr, sr } as Record<string, string>)[lang].replace('{{CONSENT_CFG}}', cfg);
+const html = ({ en, de, es, fr, it, sr } as Record<string, string>)[lang].replace('{{CONSENT_CFG}}', cfg);
 ---
 <Fragment set:html={html} />

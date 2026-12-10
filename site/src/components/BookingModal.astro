@@ -2,7 +2,7 @@
 // "Book a call" / "Register interest" (products) modal. Any link with data-book="call" or data-book="demo" opens it
 // (without JavaScript the link still goes to the contact page). The topic is pre-selected from the
 // page the visitor is on. Sends to the same contact.php as the contact page (snp@inda-group.com).
-const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'sr' };
+const { lang } = Astro.props as { lang: 'en' | 'de' | 'es' | 'fr' | 'it' | 'sr' };
 const pre = lang === 'en' ? '' : `${lang}/`;
 const T = {
   en: {
@@ -48,6 +48,17 @@ const T = {
     send: 'Envoyer la demande', sending: 'Envoi…', okT: 'Merci.', okP: 'Nous revenons vers vous sous un jour ouvré.',
     err: 'Une erreur s’est produite. Réessayez ou écrivez-nous à snp@inda-group.com.', close: 'Fermer', other: 'Autre',
     services: ['Temenos T24/Transact', 'Conseil SAP', 'PMaaS : gestion de projet en tant que service', 'Externalisation IT'], demoOf: 'Intérêt pour {p}',
+  },
+  it: {
+    call: 'Prenota una call', demo: 'Manifesta interesse',
+    introCall: 'Diteci in breve di cosa avete bisogno. Vi confermiamo un orario entro un giorno lavorativo.',
+    introDemo: 'Parlateci del vostro mercato e del vostro portafoglio: vi mostreremo come funzionerebbe per voi. Rispondiamo entro un giorno lavorativo.',
+    name: 'Nome', company: 'Azienda', email: 'Email aziendale', phone: 'Telefono (facoltativo)', topic: 'Argomento', choose: 'Scegliete un argomento',
+    when: 'Giorno e orario preferiti', whenPh: 'es. martedì pomeriggio (CET)', note: 'Nota (facoltativa)', notePh: 'Sistemi, ambito, tempistiche',
+    consent: 'Acconsento all’uso dei miei dati per rispondere a questa richiesta, come descritto nell’<a href="/it/privacy/">informativa sulla privacy</a>.',
+    send: 'Invia richiesta', sending: 'Invio in corso…', okT: 'Grazie.', okP: 'Vi ricontatteremo entro un giorno lavorativo.',
+    err: 'Si è verificato un errore. Riprovate oppure scriveteci a snp@inda-group.com.', close: 'Chiudi', other: 'Altro',
+    services: ['Temenos T24/Transact', 'Consulenza SAP', 'PMaaS: Project Management as a Service', 'IT Outsourcing'], demoOf: 'Interesse per {p}',
   },
   sr: {
     call: 'Zakažite razgovor', demo: 'Iskažite interesovanje',

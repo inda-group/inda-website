@@ -106,7 +106,7 @@ if (!$ok) { fail(500, 'Sorry, the message could not be sent. Please email us dir
 // Fixed text only, nothing the visitor typed, so the form cannot be used to send someone else arbitrary content.
 // Replies go to the team that received the request.
 if ($type === 'contact') {
-  $L = in_array($_POST['lang'] ?? '', ['en', 'de', 'es', 'fr', 'sr'], true) ? $_POST['lang'] : 'en';
+  $L = in_array($_POST['lang'] ?? '', ['en', 'de', 'es', 'fr', 'it', 'sr'], true) ? $_POST['lang'] : 'en';
   $T = [
     'en' => ['Thank you for contacting INDA Group',
       "Hello,\n\nThank you for contacting INDA Group. We have received your request and will reply within one working day.\n\nIf you want to add something, simply reply to this email.\n\nKind regards,\nINDA Group"],
@@ -116,6 +116,8 @@ if ($type === 'contact') {
       "Hola:\n\nGracias por contactar con INDA Group. Hemos recibido su solicitud y le responderemos en un día laborable.\n\nSi desea añadir algo, basta con responder a este correo.\n\nUn saludo,\nINDA Group"],
     'fr' => ['Merci d’avoir contacté INDA Group',
       "Bonjour,\n\nMerci d’avoir contacté INDA Group. Nous avons bien reçu votre demande et vous répondrons sous un jour ouvré.\n\nPour ajouter une information, il suffit de répondre à cet e-mail.\n\nCordialement,\nINDA Group"],
+    'it' => ['Grazie per aver contattato INDA Group',
+      "Buongiorno,\n\ngrazie per aver contattato INDA Group. Abbiamo ricevuto la sua richiesta e le risponderemo entro un giorno lavorativo.\n\nSe desidera aggiungere qualcosa, risponda semplicemente a questa email.\n\nCordiali saluti,\nINDA Group"],
     'sr' => ['Hvala što ste kontaktirali INDA Group',
       "Poštovani,\n\nhvala što ste kontaktirali INDA Group. Primili smo vaš upit i odgovorićemo vam u roku od jednog radnog dana.\n\nAko želite nešto da dodate, samo odgovorite na ovaj mejl.\n\nSrdačan pozdrav,\nINDA Group"],
   ][$L];
