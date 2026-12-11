@@ -69,7 +69,7 @@ How to engage: experts on demand (individual specialists in the client's team), 
 ## Optional
 
 - [About INDA Group](https://inda-group.com/about/)
-- [Insights](https://inda-group.com/insights/): articles on core banking migrations, DORA, UAT, S/4HANA and AI in IT
+- [Insights](https://inda-group.com/insights/): articles on core banking migrations, DORA, UAT, S/4HANA, AI in IT and project management (PMaaS)
 - [Careers](https://inda-group.com/careers/)
 - [Privacy policy](https://inda-group.com/privacy/)
 - [Sitemap](https://inda-group.com/sitemap.xml)
