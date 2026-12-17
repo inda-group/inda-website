@@ -12,6 +12,8 @@ BRAND = ROOT / 'hub/public/brand'
 GLASS = ROOT / 'hub/scripts/assets/glass-header.jpg'
 FONTS = ROOT / 'hub/scripts/assets/fonts'
 
+import sys
+LANGS = sys.argv[1:] or ['en', 'de', 'es', 'fr', 'it', 'sr']
 CASES = {
     'private-bank-austria-transact-upgrade': 'Transact_Upgrade_Austria',
     'private-bank-luxembourg-temenos-data-hub': 'Temenos_Data_Hub_Luxembourg',
@@ -23,6 +25,14 @@ T = {
                scan='Scan · inda-group.com', addr='Miloja Đaka 35, 11040 Belgrade', services='Services in this project', industry='Industry'),
     'sr': dict(doc='Studija slučaja', contact='Treba vam sličan projekat?', cta='Opišite nam problem. Vratićemo se sa ljudima.',
                scan='Skenirajte · inda-group.com', addr='Miloja Đaka 35, 11040 Beograd', services='Usluge u ovom projektu', industry='Industrija'),
+    'de': dict(doc='Fallstudie', contact='Sie planen ein ähnliches Projekt?', cta='Schildern Sie uns die Aufgabe. Wir melden uns mit den passenden Leuten.',
+               scan='Scannen · inda-group.com', addr='Miloja Đaka 35, 11040 Belgrad', services='Leistungen in diesem Projekt', industry='Branche'),
+    'es': dict(doc='Caso de éxito', contact='¿Busca detalles sobre un proyecto similar?', cta='Cuéntenos el reto. Volveremos con las personas adecuadas.',
+               scan='Escanee · inda-group.com', addr='Miloja Đaka 35, 11040 Belgrado', services='Servicios en este proyecto', industry='Sector'),
+    'fr': dict(doc='Étude de cas', contact='Un projet similaire en vue ?', cta='Décrivez-nous l’enjeu. Nous revenons vers vous avec les bonnes personnes.',
+               scan='Scannez · inda-group.com', addr='Miloja Đaka 35, 11040 Belgrade', services='Services dans ce projet', industry='Secteur'),
+    'it': dict(doc='Caso di studio', contact='Avete in mente un progetto simile?', cta='Raccontateci la sfida. Torneremo da voi con le persone giuste.',
+               scan='Scansionate · inda-group.com', addr='Miloja Đaka 35, 11040 Belgrado', services='Servizi in questo progetto', industry='Settore'),
 }
 
 def parse(path):
@@ -140,7 +150,7 @@ def render(d, lang):
 </section>
 <section class="foot"><div><p class="cta">{e(t["contact"])}</p><p class="cta2">{e(t["cta"])}</p>
 <div class="line">{logo}<span class="mono">info@inda-group.com</span><span class="mono">+381 11 2406 864</span><span class="mono">{e(t["addr"])}</span></div></div>
-<div class="qr"><div class="box">{qr_svg("https://inda-group.com/" + ("sr/" if lang == "sr" else "") + "track-record/")}</div><p class="mono">{e(t["scan"])}</p></div></section>
+<div class="qr"><div class="box">{qr_svg("https://inda-group.com/" + ("" if lang == "en" else lang + "/") + "track-record/")}</div><p class="mono">{e(t["scan"])}</p></div></section>
 </div></body></html>'''.replace('GLASS', GLASS.as_uri()).replace('FONTS/', FONTS.as_uri() + '/')
 
 def main():
@@ -149,8 +159,8 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page()
         for slug, name in CASES.items():
-            for lang in ('en', 'sr'):
-                src = SITE / ('sr/' if lang == 'sr' else '') / 'track-record' / slug / 'index.astro'
+            for lang in LANGS:
+                src = SITE / ('' if lang == 'en' else lang + '/') / 'track-record' / slug / 'index.astro'
                 d = parse(src); h = tmp / f'{name}_{lang}.html'; h.write_text(render(d, lang))
                 pg.goto(h.as_uri()); pg.wait_for_timeout(300)
                 over = pg.evaluate('document.querySelector(".page").scrollHeight > document.querySelector(".page").clientHeight || [...document.querySelectorAll(".body")].some(x=>x.scrollHeight>x.clientHeight)')
